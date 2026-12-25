@@ -87,11 +87,11 @@ main section:nth-child(2){align-self:start;width:100%;max-height:88vh}
 #middle #souvenirs{display:flex;flex-direction:column;gap:.45em;flex:1;padding:.55em 0}
 #middle #souvenirs .group{display:flex;gap:0;flex:1}
 #middle #souvenirs .group strong{color:var(--mint);font-size:.87em;padding-bottom:.18em}
-#middle #souvenirs .pick{display:grid;grid-template-columns:1.15em 2em minmax(0,1.35fr) 1.5em minmax(0,1fr);gap:.48em;padding:0 .2em;max-height:6.5vh;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:.96em}
+#middle #souvenirs .pick{display:grid;grid-template-columns:1.15em 2.4em minmax(0,1.35fr) 1.5em minmax(0,1fr);gap:.52em;padding:0 .2em;max-height:7.1vh;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:.96em}
 #middle #souvenirs .pick:last-child{border:0}
 #middle #souvenirs .pick:hover,#middle #souvenirs .chosenSou{background:#203a40}
 #middle #souvenirs .num{position:static;background:none;padding:0;font-size:.9em}
-#middle #souvenirs .pick img{width:min(1.95em,4vh)}
+#middle #souvenirs .pick img{width:min(2.34em,4.8vh)}
 #middle .augTop{font-size:1em;padding:.6em 0}
 #middle .augTop h2{margin:0}
 #middle #quickAug{gap:0 1em;padding:0 0 .45em}
@@ -115,7 +115,7 @@ main{grid-template-columns:35fr 37fr 28fr}
 #antiquesBox .row{font-size:10.7px;padding:.2em 0}
 }
 @media(max-width:900px),(max-height:540px){#middle #souvenirs .pick{min-height:40px;max-height:none}#middle #souvenirs .group{flex:auto}}
-#middle #souvenirs .group:has(.pick:nth-child(4)){flex:1.45}#middle #souvenirs .pick{max-height:none}#middle #quickAug button{padding-block:.6em}
+#middle #souvenirs .group:has(.pick:nth-child(4)){flex:1.45}#middle #souvenirs .pick{max-height:none}#middle #souvenirs .fallback{min-height:1.92em;font-size:1.08em}#middle #quickAug button{padding-block:.6em}
 @media(max-height:700px){#middle #quickAug button{padding-block:.23em}} #items .build .steps img{width:1.55em;height:1.13em;vertical-align:-.22em;object-fit:contain;border-radius:2px;margin-right:.28em}
 #items .steps span{white-space:nowrap}#items .build .steps{line-height:1.52}
 #items .antLabel{display:inline-block;margin-left:.68em;padding:.1em .45em;font-size:.73em;color:var(--gold);border:1px solid #816438;border-radius:4px;text-transform:uppercase;letter-spacing:.045em;font-style:normal}
@@ -151,3 +151,45 @@ header #guideInfo:hover,header #guideInfo:focus-visible{color:var(--mint);text-d
 @media(max-width:620px){.brandLine{gap:.35em}header #guideInfo{font-size:.68em}}
 
 #initialStatus{position:fixed;z-index:1000;left:50%;top:50%;transform:translate(-50%,-50%);max-width:90vw;padding:12px 18px;border:1px solid #39485d;border-radius:8px;background:#141d29;color:#e5e9ef;text-align:center}#initialStatus[hidden]{display:none}
+
+/* v37: alternate souvenir list replaces the primary list only on demand. */
+#souMode{font-size:.77em;line-height:1.15;padding:.3em .5em;white-space:nowrap;margin-left:auto;max-width:100%;flex-shrink:0}
+#souMode[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+#middle .head #souMode + small{margin-left:0}
+#middle #souvenirs.showAlternatives .group{flex:1;justify-content:flex-start}
+#middle #souvenirs.showAlternatives .pick{min-height:0;flex:0 1 4.1em}
+#middle #souvenirs .fallback{display:grid;place-items:center;min-height:1.6em;background:#1e2b3a;color:#aabed2;border:1px solid var(--line);border-radius:4px}
+@media(max-width:900px),(max-height:540px){#middle #souvenirs.showAlternatives .pick{min-height:40px}}
+@media(min-width:901px) and (max-width:1180px){#souMode{font-size:.72em;padding:.25em .35em}}
+
+/* Combined souvenir preview and independent roster completion controls. */
+#souMode{display:none}
+#middle #souvenirs{justify-content:flex-start;gap:.45em}
+#middle #souvenirs .group{flex:0 0 auto;min-height:0}
+#middle #souvenirs .group:last-child strong{color:var(--gold)}
+#middle #souvenirs .group .pick{flex:0 0 auto;min-height:2.5em}
+#middle #souvenirs .pick .fallback{width:min(2.34em,4.8vh);aspect-ratio:1}
+@media(max-height:700px) and (min-width:901px){#middle #souvenirs .group .pick{min-height:2.25em}#middle #souvenirs{gap:.15em}}
+#heroes .heroEntry{display:flex;min-width:0;gap:3px;align-items:stretch}
+#heroes .heroEntry .heroSelect{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.15}
+#heroes .heroEntry .heroComplete{flex:0 0 2em;justify-content:center;align-items:center;padding:0;align-self:stretch;font-size:1.05em;line-height:1;color:#aabed2;background:#192534;border:1px solid #39485d;border-radius:6px;cursor:pointer}
+#heroes .heroEntry .heroComplete[aria-pressed=true]{color:var(--mint);background:#233e41;border-color:#548b80}
+#heroes .heroEntry .heroComplete:hover,#heroes .heroEntry .heroComplete:focus-visible{border-color:var(--mint);color:var(--mint)}
+
+/* One hero tile, with independent actions inside it. */
+#heroes .heroEntry.integrated{gap:0;align-items:center;background:#1e2b3a;border:1px solid #39485d;border-radius:7px;min-width:0;padding-right:.45em}
+#heroes .heroEntry.integrated .heroSelect{background:transparent;border:0;border-radius:6px;min-width:0;padding-right:.25em;align-self:stretch}
+#heroes .heroEntry.integrated .heroSelect img{flex:none}
+#heroes .heroEntry.integrated .heroComplete{flex:0 0 1.55em;width:1.55em;height:1.55em;align-self:center;display:grid;place-items:center;gap:0;line-height:1;font-size:.92em;padding:0;border-radius:0;border:0;background:transparent;color:var(--mint)}
+#heroes .heroEntry.integrated .heroComplete[aria-pressed=true]{background:transparent;color:var(--mint)}
+#heroes .heroEntry.integrated .heroComplete:hover{color:#fff}#heroes .heroEntry.integrated .heroComplete:focus-visible{outline:1px solid var(--mint);outline-offset:1px}
+#heroes .heroEntry.integrated:hover,#heroes .heroEntry.integrated:focus-within{border-color:var(--gold)}
+#heroes .heroEntry.finishedEntry{background:#242424;border-color:#444}
+#heroes .heroEntry.finishedEntry .heroSelect.finished{background:transparent}
+
+/* Compact roster counters match the three group headings. */
+#rosterNote #counts{gap:.42em;align-items:center;font-size:1.15em}
+#rosterNote #ownedCount{color:var(--mint)}
+#rosterNote #lockedCount{color:var(--gold)}
+#rosterNote #completedCount{color:#adb8c6}
+#rosterNote #counts>span{color:#8290a1}

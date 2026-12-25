@@ -9,17 +9,21 @@ const pic=x=>'<img alt="" src="'+I[x]+'">', plus=' <span class=plus>+</span> ';
 const sub={'Vambrace':'2 Bracer','Vampire Fangs':'Morbid Mask + Voodoo Mask','Enchanted Quiver':'Broadsword + Staff of Wizardry','Quickening Charm':'Perseverance',"Fairy's Trinket":'Fluffy Hat + Mantle of Intelligence','Keen Optic':'Sage’s Mask + Mantle of Intelligence','Broom Handle':'Ring of Protection + Quelling Blade','Pelt of the Old Wolf':'Wind Lace + Ring of Protection + Talisman of Evasion'};
 
 const bubble=document.getElementById('souTip');
-let focusSou=null;
+let focusSou=null, showAlternatives=false;
+const souMode=document.getElementById('souMode');
+function alternativeRow(key){return souvenirAlternatives[H[hero][0]].find(row=>row[0]===key)}
+function visibleSouGroups(){const slug=H[hero][0];return [...S[slug],souvenirAlternatives[slug].map(row=>row[0])]}
+souMode.onclick=()=>{showAlternatives=!showAlternatives;recipes()};
 function hideSou(){bubble.hidden=true}
-function statText(x){let v=statsByHero[H[hero][0]][x];return v?'\n\n'+v.map(([l,w,c])=>'Lv. '+l+' · '+w+'% wins in '+c.toLocaleString('en-US')+' games').join('\n'):''}
+function statText(x){const alt=alternativeRow(x);if(alt)return '\n\nDotaTrack (25 Dec 2026) · '+alt[1]+'% wins in '+alt[2].toLocaleString('en-US')+' games · '+alt[3]+'% usage';let v=statsByHero[H[hero][0]][x];return v?'\n\n'+v.map(([l,w,c])=>'Lv. '+l+' · '+w+'% wins in '+c.toLocaleString('en-US')+' games').join('\n'):''}
 function bindSou(){
 
  hideSou();
  souvenirs.querySelectorAll('.pick').forEach((el,i)=>{
- const key=S[H[hero][0]].flat()[i];
+ const key=visibleSouGroups().flat()[i];
  el.tabIndex=0;el.setAttribute('aria-describedby','souTip');
  function reveal(){bubble.lang='en';
- bubble.firstChild.textContent=key;bubble.lastChild.textContent=descriptions[key]+statText(key)+augTip(key);bubble.hidden=false;
+ bubble.firstChild.textContent=key;bubble.lastChild.textContent=(descriptions[key]||'')+statText(key)+augTip(key);bubble.hidden=false;
  const r=el.getBoundingClientRect(),w=bubble.offsetWidth,h=bubble.offsetHeight;
  let left=r.left+(r.width-w)/2,top=r.top-h-9;
  if(top<7){top=r.bottom+9;if(top+h>innerHeight-7){left=r.right+w+15<innerWidth?r.right+8:r.left-w-8;top=r.top}}
@@ -28,14 +32,14 @@ function bindSou(){
  }
  el.setAttribute('role','button');
  el.onmouseenter=el.onfocus=reveal;
- el.onclick=()=>{hideSou();focusSou=focusSou===key?null:key;paintAug()};
+ el.onclick=()=>{if(alternativeRow(key)&&!augData[H[hero][0]]['5'][2][key]){reveal();return}hideSou();focusSou=focusSou===key?null:key;paintAug()};
  el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}};
 el.onmouseleave=el.onblur=hideSou;
  })
 }
 addEventListener('keydown',e=>{if(e.key==='Escape')hideSou()});addEventListener('resize',hideSou);addEventListener('scroll',hideSou);document.addEventListener('pointerdown',e=>{if(!e.target.closest('.pick'))hideSou()});
 function recipes(){const slug=H[hero][0];
-souvenirs.innerHTML=S[slug].map((group,j)=>'<div class=group><strong>'+(j?'During the run':'Starting picks')+'</strong>'+group.map((x,i)=>'<div class=pick><span class=num>'+(i+1)+'</span>'+(I[x]?pic(x):'<span class=fallback>'+x[0]+'</span>')+'<span class="souName">'+x+'</span><span class="souArrow" aria-hidden="true"></span><span class="souUpgrade"></span></div>').join('')+'</div>').join('');bindSou();paintAug()}
+souMode.textContent=showAlternatives?'Main picks':'Alternatives (4)';souMode.setAttribute('aria-pressed',String(showAlternatives));souvenirs.classList.toggle('showAlternatives',showAlternatives);souvenirs.innerHTML=visibleSouGroups().map((group,j)=>'<div class=group><strong>'+(j===visibleSouGroups().length-1?'Fallback picks':j?'During the run':'Starting picks')+'</strong>'+group.map((x,i)=>'<div class=pick><span class=num>'+(i+1)+'</span>'+(I[x]?pic(x):'<span class=fallback aria-hidden=true>'+x[0]+'</span>')+'<span class="souName">'+x+'</span><span class="souArrow" aria-hidden="true"></span><span class="souUpgrade"></span></div>').join('')+'</div>').join('');bindSou();paintAug()}
 function cost(j,l){return T.slice(j*8,j*8+l).reduce((a,t)=>a+t[1],0)}
 function total(){return levels.reduce((a,l,j)=>a+cost(j,l),0)}
 function suggest(){levels=paths.map(()=>0);let role=W[hero][active][0], first=[];
@@ -61,7 +65,7 @@ roles.replaceChildren();W[hero].forEach(([name],idx)=>{let b=document.createElem
 stat.textContent=hint;
 items.innerHTML=build.map((x,j)=>'<div class=build>'+pic(x)+'<div>'+(j===1?'<small>First priority after basic boots</small>':'')+x+(midwayHasOwn(R,x)?'<em class="antLabel">Antique</em>':'')+'<div class=steps>'+shopping[x].map(y=>'<span>'+(I[y]?pic(y):'')+y+'</span>').join(' <i>→</i> ')+'</div></div></div>').join('');
 
-records.innerHTML='<h3>'+hero+' · '+role+' · Difficulty 5</h3>'+games.map(([l,m])=>'<div class=record>Level '+l+' · Match '+m+'</div>').join('');recipes();suggest()}
+records.innerHTML='<h3>'+hero+' · '+role+'</h3>'+games.map(([l,m])=>'<div class=record>Level '+l+' · Match '+m+'</div>').join('');recipes();suggest()}
 
 const augEl=id=>document.getElementById(id);
 function augTip(key){
@@ -91,7 +95,7 @@ function showAugs(){
  add('h3','Only with the matching souvenir');
  if(!Object.keys(sou).length)add('small','No direct links in the available data.');
  for(const [name,rows] of Object.entries(sou).sort(([a],[b])=>Number(b===focusSou)-Number(a===focusSou)))for(const [a,n,w,type] of rows)line(name+' · '+a,type==='picks'?'Scroll':'',n.toLocaleString('en-US')+' '+type,w);
- add('p','');add('small','DotaTrack · D'+level+' · Ability score = usage × (win rate + 10) × games / (games + 100), using percentage points. Souvenir upgrades are shown separately because the samples differ. Listed items match your build. Win rates apply to the augment across items. Small samples are less reliable.')
+ add('p','');add('small','DotaTrack · Ability score = usage × (win rate + 10) × games / (games + 100), using percentage points. Souvenir upgrades are shown separately because the samples differ. Listed items match your build. Win rates apply to the augment across items. Small samples are less reliable.')
 }
 augEl('augOpen').onclick=()=>{showAugs();augEl('augBox').showModal()};
 
@@ -149,7 +153,7 @@ function paintAug(){
  e.onmouseleave=()=>[...wrap.children].forEach(el=>el.classList.remove('linked'));
  });
  souvenirs.querySelectorAll('.pick').forEach((el,i)=>{
- const name=S[k].flat()[i],a=sou[name];let text=el.lastChild;
+ const name=visibleSouGroups().flat()[i],a=sou[name];let text=el.lastChild;
  el.classList.toggle('chosenSou',focusSou===name);el.setAttribute('aria-pressed',String(focusSou===name));
  el.querySelector('.souArrow').textContent=a?'→':'';
  text.textContent=a?a.map(t=>{const parts=t[0].split(' & ');return t[0].length>23&&parts.length>1?parts[0]+' …':t[0]}).join(' · '):'—';
@@ -177,7 +181,9 @@ function adjacent(step){
  return null;
 }
 function refreshMark(){
- document.getElementById('completedCount').textContent=finished.size+' / '+names.length+' completed';
+ document.getElementById('ownedCount').textContent=names.filter(available).length;
+ document.getElementById('lockedCount').textContent=names.filter(n=>!owned.has(n)).length;
+ document.getElementById('completedCount').textContent=finished.size;
  const done=finished.has(hero);
  choose.classList.toggle('finished',done);
  markButton.setAttribute('aria-pressed',String(done));
@@ -185,19 +191,24 @@ function refreshMark(){
  markButton.title=done?'Mark as incomplete':'Mark as completed';
  prev.disabled=next.disabled=!adjacent(1);
 }
-markButton.onclick=()=>{
- if(finished.has(hero))finished.delete(hero);else finished.add(hero);
+function toggleCompleted(n){
+ if(!owned.has(n))return;
+ if(finished.has(n))finished.delete(n);else finished.add(n);
  try{localStorage.setItem(doneKey,JSON.stringify([...finished]))}catch{}
  refreshMark();
-};
-function show(n){if(!owned.has(n))return;if(hero!==n)focusSou=null;hero=n;refreshMark();let [slug,build]=H[n];choose.innerHTML=pic(n)+'<span class=heroLabel>'+n+'</span><span aria-hidden=true>▾</span>';use(0);links.innerHTML='<a target=_blank href="https://dotatrack.com/dark-carnival/'+(slug==='bex-bogg'?'bex':slug)+'?d=5">DotaTrack</a> · <a target=_blank href="https://shrinecodex.com/midway-of-madness/heroes/'+(slug==='bex-bogg'?'bex':slug)+'/guide">Core and upgrades</a> · <a target=_blank href="https://dotacounterpick.com/midway-of-madness/'+slug+'">Recipes and souvenirs</a> · Dota 2 icons © Valve / Dota Counter Pick';recipes();suggest()}
+ if(picker.open)listHeroes();
+}
+markButton.onclick=()=>toggleCompleted(hero);
+function show(n){if(!owned.has(n))return;if(hero!==n){focusSou=null;showAlternatives=false}hero=n;refreshMark();let [slug,build]=H[n];choose.innerHTML=pic(n)+'<span class=heroLabel>'+n+'</span><span aria-hidden=true>▾</span>';use(0);links.innerHTML='<a target=_blank href="https://dotatrack.com/dark-carnival/'+(slug==='bex-bogg'?'bex':slug)+'?d=5">DotaTrack</a> · <a target=_blank href="https://shrinecodex.com/midway-of-madness/heroes/'+(slug==='bex-bogg'?'bex':slug)+'/guide">Core and upgrades</a> · <a target=_blank href="https://dotacounterpick.com/midway-of-madness/'+slug+'">Recipes and souvenirs</a> · Dota 2 icons © Valve / Dota Counter Pick';recipes();suggest()}
 function listHeroes(){
  heroes.replaceChildren();
- document.getElementById('ownedCount').textContent=names.filter(available).length+' / '+names.length+' active';
+ document.getElementById('ownedCount').textContent=names.filter(available).length;
+ document.getElementById('lockedCount').textContent=names.filter(n=>!owned.has(n)).length;
+ document.getElementById('completedCount').textContent=finished.size;
  const query=search.value.trim().toLowerCase();
  const found=names.filter(n=>(n+' '+H[n][0]).toLowerCase().includes(query));
  if(!found.length){heroes.textContent='No heroes found';return}
- for(const [index,label] of ['Active','Locked','Completed'].entries()){
+ for(const [index,label] of ['Not completed','Locked','Completed'].entries()){
  const group=found.filter(n=>(finished.has(n)?2:owned.has(n)?0:1)===index);
  if(query&&!group.length)continue;
  const heading=document.createElement('div');heading.className='groupTitle g'+index;
@@ -205,17 +216,21 @@ function listHeroes(){
  for(const n of group){
  const b=document.createElement('button'),locked=!owned.has(n);
  b.dataset.name=n;
- b.className=locked?'locked':finished.has(n)?'finished':'';
- b.innerHTML=pic(n)+n+(locked?'<span class="coin">$</span>':finished.has(n)?'<span class="tick" aria-label="Completed">✓</span>':'');
+ b.className='heroSelect '+(locked?'locked':finished.has(n)?'finished':'');
+ b.innerHTML=pic(n)+n+(locked?'<span class="coin">$</span>':'');
  if(locked){b.title='Mark '+n+' as unlocked';b.setAttribute('aria-label',b.title)}
  b.onclick=()=>{if(!owned.has(n)){
  owned.add(n);saveOwned();refreshMark();
  listHeroes();
  return;
  }show(n);picker.close()};
- heroes.append(b)
+ const cell=document.createElement('div');cell.className='heroEntry'+(!locked?' integrated'+(finished.has(n)?' finishedEntry':''):'');cell.append(b);
+ if(!locked){
+  const check=document.createElement('button');const done=finished.has(n);check.type='button';check.className='heroComplete';check.dataset.hero=n;check.textContent=done?'☑':'☐';check.title=done?'Mark as incomplete':'Mark as completed';check.setAttribute('aria-label',(done?'Mark as incomplete':'Mark as completed')+': '+n);check.setAttribute('aria-pressed',String(done));check.onclick=()=>{toggleCompleted(n);const target=[...heroes.querySelectorAll('.heroComplete')].find(x=>x.dataset.hero===n);if(target)target.focus({preventScroll:true})};cell.append(check);
+ }
+ heroes.append(cell)
  }}}
-choose.onclick=()=>{search.value='';listHeroes();picker.showModal();search.focus()};search.oninput=listHeroes;search.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();heroes.querySelector('button:not(.locked)')?.click()}};prev.onclick=()=>show(adjacent(-1));next.onclick=()=>show(adjacent(1));info.onclick=()=>about.showModal();document.getElementById('guideInfo').onclick=()=>about.showModal();const budgetKey='midway.points.v1';
+choose.onclick=()=>{search.value='';listHeroes();picker.showModal();search.focus()};search.oninput=listHeroes;search.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();heroes.querySelector('.heroSelect:not(.locked)')?.click()}};prev.onclick=()=>show(adjacent(-1));next.onclick=()=>show(adjacent(1));info.onclick=()=>about.showModal();document.getElementById('guideInfo').onclick=()=>about.showModal();const budgetKey='midway.points.v1';
 try{const saved=localStorage.getItem(budgetKey);if(saved!==null&&/^\d+$/.test(saved)&&Number(saved)<=146)budget=Number(saved)}catch{}
 points.value=budget;
 points.oninput=()=>{if(points.value!==''){budget=Math.min(146,Math.max(0,Math.floor(+points.value)));try{localStorage.setItem(budgetKey,String(budget))}catch{}suggest()}};points.onchange=()=>points.value=budget;window.__midwayDebug("Initial hero render starting");show(available(hero)?hero:names.find(available)||names.find(n=>owned.has(n)));window.__midwayDebug("Initial hero rendered")
@@ -287,9 +302,12 @@ progressFile.onchange=async()=>{
 };
 function translated(v){
  const key=v.trim();
+ if(key==='Fallback picks')return 'Scelte di riserva';
+ if(key.startsWith('Mark as completed: '))return key.replace('Mark as completed: ','Segna come completato: ');
+ if(key.startsWith('Mark as incomplete: '))return key.replace('Mark as incomplete: ','Togli la spunta: ');
  if(midwayHasOwn(uiIT,key))return v.replace(key,uiIT[key]);
- if(key.startsWith('DotaTrack · D5 · Ability score'))return 'DotaTrack · D5 · Punteggio = utilizzo × (percentuale di vittorie + 10) × partite / (partite + 100). I souvenir sono separati perché i campioni differiscono. I dati riguardano il singolo augment. I campioni piccoli sono meno affidabili.';
- return v.replace(/^Active · /,'Attivi · ').replace(/^Completed · /,'Completati · ').replace(/^Locked · /,'Da comprare · ').replace(/ completed$/,' completati').replace(/ active$/,' attivi').replace(/^Only · /,'Solo · ').replace(/^Mark (.*) as unlocked$/,'Segna $1 come acquistato').replace('No recorded augment. Show fallbacks','Nessun dato. Mostra alternative').replace('In this build ·','Nella build ·').replace('Level ','Livello ').replace('Difficulty 5','Difficoltà 5').replace('% wins in ','% vittorie su ').replace('% wins','% vittorie').replace('% usage','% utilizzo').replace(/ games\b/g,' partite').replace(/ picks$/,' scelte').replace('Observed items','Oggetti osservati').replace('Requires ','Richiede ').replace('Picked in ','Scelto nel ').replace('% of offers','% delle offerte').replace('Win rate with Shard','Vittorie con Shard').replace('Take the first offer you can afford.','Prendilo alla prima offerta se hai oro sufficiente.').replace('Buy your first core item after boots, then take the next offer.','Dopo gli stivali acquista il primo oggetto principale, poi prendi lo Shard alla prossima offerta.').replace('Priority is based on pick rate for this hero. DotaTrack does not specify a stage.','Priorità stimata in base alle scelte per eroe. DotaTrack non specifica lo stage.');
+ if(key.startsWith('DotaTrack · Ability score'))return 'DotaTrack · Punteggio = utilizzo × (percentuale di vittorie + 10) × partite / (partite + 100). I souvenir sono separati perché i campioni differiscono. I dati riguardano il singolo augment. I campioni piccoli sono meno affidabili.';
+ return v.replace(/^Not completed · /,'Non completati · ').replace(/^Completed · /,'Completati · ').replace(/^Locked · /,'Da comprare · ').replace(/ Not completed$/,' Non completati').replace(/ completed$/,' completati').replace(/^Only · /,'Solo · ').replace(/^Mark (.*) as unlocked$/,'Segna $1 come acquistato').replace('No recorded augment. Show fallbacks','Nessun dato. Mostra alternative').replace('In this build ·','Nella build ·').replace('Level ','Livello ').replace('Difficulty 5','Difficoltà 5').replace('% wins in ','% vittorie su ').replace('% wins','% vittorie').replace('% usage','% utilizzo').replace(/ games\b/g,' partite').replace(/ picks$/,' scelte').replace('Observed items','Oggetti osservati').replace('Requires ','Richiede ').replace('Picked in ','Scelto nel ').replace('% of offers','% delle offerte').replace('Win rate with Shard','Vittorie con Shard').replace('Take the first offer you can afford.','Prendilo alla prima offerta se hai oro sufficiente.').replace('Buy your first core item after boots, then take the next offer.','Dopo gli stivali acquista il primo oggetto principale, poi prendi lo Shard alla prossima offerta.').replace('Priority is based on pick rate for this hero. DotaTrack does not specify a stage.','Priorità stimata in base alle scelte per eroe. DotaTrack non specifica lo stage.');
 }
 function translateNode(node){
  if(node.nodeType===1){
