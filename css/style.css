@@ -193,3 +193,19 @@ header #guideInfo:hover,header #guideInfo:focus-visible{color:var(--mint);text-d
 #rosterNote #lockedCount{color:var(--gold)}
 #rosterNote #completedCount{color:#adb8c6}
 #rosterNote #counts>span{color:#8290a1}
+
+/* Compact souvenir rows: 80% of previous icon size. Keep rows and augments in flow. */
+#middle #souvenirs{flex:1 0 auto;min-height:auto;gap:.32em;padding:.35em 0}
+#middle #souvenirs .group{flex:0 0 auto}
+#middle #souvenirs .group .pick{min-height:1.98em;grid-template-columns:1.15em 1.92em minmax(0,1.35fr) 1.5em minmax(0,1fr);gap:.48em;padding:1px .2em;flex:0 0 auto}
+#middle #souvenirs .pick img,#middle #souvenirs .pick .fallback{width:min(1.872em,3.84vh);height:auto;aspect-ratio:1;min-height:0;font-size:inherit;justify-self:center}
+#middle .augTop,#middle #quickAug,#middle .skillTitle,#middle #spellFlow{flex-shrink:0}
+@media(min-width:901px) and (min-height:541px){#middle{height:auto;min-height:88vh;max-height:none}}
+@media(min-width:901px) and (max-height:700px){#middle #souvenirs{gap:.15em;padding:.22em 0}#middle #souvenirs .group .pick{min-height:1.95em}}
+@media(max-width:900px),(max-height:540px){#middle #souvenirs .group .pick{min-height:32px}}
+#middle #souvenirs .group:has(.pick:nth-child(4)){flex:0 0 auto}
+/* Distribute surplus vertical space without shrinking any souvenir group. */
+#middle #souvenirs .group,#middle #souvenirs .group:has(.pick:nth-child(4)){flex:1 0 auto}
+#middle #souvenirs .group .pick{flex:1 0 auto}
+@media(min-width:901px) and (max-height:800px){#middle .augTop{padding:.32em 0}#middle #quickAug button{padding-block:.20em}#middle #quickAug{padding-bottom:.25em}#middle .skillTitle{padding-top:.30em}#middle #spellFlow{padding-bottom:.45em}}
+@media(min-width:901px) and (max-height:700px){#middle .augTop{padding:.20em 0}#middle #quickAug button{padding-block:.10em}#middle #quickAug{padding-bottom:.15em}#middle .skillTitle{padding-top:.20em}#middle #spellFlow{padding-bottom:.30em}}

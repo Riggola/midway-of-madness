@@ -11,8 +11,11 @@ const sub={'Vambrace':'2 Bracer','Vampire Fangs':'Morbid Mask + Voodoo Mask','En
 const bubble=document.getElementById('souTip');
 let focusSou=null, showAlternatives=false;
 const souMode=document.getElementById('souMode');
-function alternativeRow(key){return souvenirAlternatives[H[hero][0]].find(row=>row[0]===key)}
-function visibleSouGroups(){const slug=H[hero][0];return [...S[slug],souvenirAlternatives[slug].map(row=>row[0])]}
+const hasSouvenirAlternatives=typeof souvenirAlternatives!=="undefined" && souvenirAlternatives!==null;
+window.__midwayDebug(hasSouvenirAlternatives?"Souvenir alternatives dataset available":"WARNING: souvenir alternatives dataset missing; showing main picks only");
+function extraSouRows(slug){return hasSouvenirAlternatives && Array.isArray(souvenirAlternatives[slug])?souvenirAlternatives[slug]:[]}
+function alternativeRow(key){return extraSouRows(H[hero][0]).find(row=>row[0]===key)}
+function visibleSouGroups(){const slug=H[hero][0], extras=extraSouRows(slug);return extras.length?[...S[slug],extras.map(row=>row[0])]:S[slug]}
 souMode.onclick=()=>{showAlternatives=!showAlternatives;recipes()};
 function hideSou(){bubble.hidden=true}
 function statText(x){const alt=alternativeRow(x);if(alt)return '\n\nDotaTrack (25 Dec 2026) · '+alt[1]+'% wins in '+alt[2].toLocaleString('en-US')+' games · '+alt[3]+'% usage';let v=statsByHero[H[hero][0]][x];return v?'\n\n'+v.map(([l,w,c])=>'Lv. '+l+' · '+w+'% wins in '+c.toLocaleString('en-US')+' games').join('\n'):''}
@@ -39,7 +42,7 @@ el.onmouseleave=el.onblur=hideSou;
 }
 addEventListener('keydown',e=>{if(e.key==='Escape')hideSou()});addEventListener('resize',hideSou);addEventListener('scroll',hideSou);document.addEventListener('pointerdown',e=>{if(!e.target.closest('.pick'))hideSou()});
 function recipes(){const slug=H[hero][0];
-souMode.textContent=showAlternatives?'Main picks':'Alternatives (4)';souMode.setAttribute('aria-pressed',String(showAlternatives));souvenirs.classList.toggle('showAlternatives',showAlternatives);souvenirs.innerHTML=visibleSouGroups().map((group,j)=>'<div class=group><strong>'+(j===visibleSouGroups().length-1?'Fallback picks':j?'During the run':'Starting picks')+'</strong>'+group.map((x,i)=>'<div class=pick><span class=num>'+(i+1)+'</span>'+(I[x]?pic(x):'<span class=fallback aria-hidden=true>'+x[0]+'</span>')+'<span class="souName">'+x+'</span><span class="souArrow" aria-hidden="true"></span><span class="souUpgrade"></span></div>').join('')+'</div>').join('');bindSou();paintAug()}
+souMode.textContent=showAlternatives?'Main picks':'Alternatives (4)';souMode.setAttribute('aria-pressed',String(showAlternatives));souvenirs.classList.toggle('showAlternatives',showAlternatives);souvenirs.innerHTML=visibleSouGroups().map((group,j)=>'<div class=group><strong>'+(j>=S[slug].length?'Fallback picks':j?'During the run':'Starting picks')+'</strong>'+group.map((x,i)=>'<div class=pick><span class=num>'+(i+1)+'</span>'+(I[x]?pic(x):'<span class=fallback aria-hidden=true>'+x[0]+'</span>')+'<span class="souName">'+x+'</span><span class="souArrow" aria-hidden="true"></span><span class="souUpgrade"></span></div>').join('')+'</div>').join('');bindSou();paintAug()}
 function cost(j,l){return T.slice(j*8,j*8+l).reduce((a,t)=>a+t[1],0)}
 function total(){return levels.reduce((a,l,j)=>a+cost(j,l),0)}
 function suggest(){levels=paths.map(()=>0);let role=W[hero][active][0], first=[];
