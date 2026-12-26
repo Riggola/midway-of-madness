@@ -1,3 +1,4 @@
+Object.assign(uiIT,{"D5 shows how often each item appeared in wins. The six items come from separate runs. Role tabs keep the earlier builds. The D5 tab uses the first role for upgrades.": "D5 indica la presenza di ogni oggetto nelle vittorie. I sei oggetti provengono da partite diverse. Le schede per ruolo mantengono le build precedenti. D5 usa il primo ruolo per i potenziamenti.", "Crumpy shows pick rate when offered. The list shows seven opening choices. WR means win rate. Click a souvenir for all its recorded scrolls. A scroll shows picks per offer and WR. Ability upgrades below work independently.": "Crumpy mostra le scelte sulle offerte. La lista mostra sette scelte iniziali. WR indica le vittorie. Clicca un souvenir per tutte le pergamene registrate. Ogni pergamena mostra scelte sulle offerte e WR. Gli augment delle abilit\u00e0 sotto sono indipendenti.", "D5 ranking by hero = 60% win rate + 40% pick rate (usage for skills). Below 30 scroll picks or skill games, the score is multiplied by count / 30. Crumpy counts are unavailable. No role bonuses. These weights are set by the guide.": "Classifica D5 per eroe = 60% vittorie + 40% scelte (utilizzo per le abilità). Sotto 30 scelte della pergamena o partite con l’abilità, il punteggio viene moltiplicato per il numero di osservazioni diviso 30. Per Crumpy mancano i conteggi. Nessun bonus di ruolo. I pesi sono scelti dalla guida.", "Share of winning runs per item": "Presenza di ogni oggetto nelle vittorie", "D5 \u00b7 Individual items across winning runs": "D5 \u00b7 Singoli oggetti nelle vittorie", "Skill augments \u00b7 usage / WR": "Augment abilit\u00e0 \u00b7 uso / WR", "Scroll \u00b7 pick / WR": "Pergamena \u00b7 scelta / WR", "v42 \u00b7 Unofficial guide \u00b7 26 Dec 2026": "v42 \u00b7 Guida non ufficiale \u00b7 26 dic 2026", "D5 items, souvenirs and scrolls \u00b7 26 Dec 2026 \u00b7 Skills and Shard \u00b7 24 Dec": "Oggetti D5, souvenir e pergamene \u00b7 26 dic 2026 \u00b7 Abilit\u00e0 e Shard \u00b7 24 dic"});
 const midwayHasOwn=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
 
 window.__midwayDebug("Main script executing");
@@ -11,41 +12,84 @@ const sub={'Vambrace':'2 Bracer','Vampire Fangs':'Morbid Mask + Voodoo Mask','En
 const bubble=document.getElementById('souTip');
 let focusSou=null, showAlternatives=false;
 const souMode=document.getElementById('souMode');
-const hasSouvenirAlternatives=typeof souvenirAlternatives!=="undefined" && souvenirAlternatives!==null;
-window.__midwayDebug(hasSouvenirAlternatives?"Souvenir alternatives dataset available":"WARNING: souvenir alternatives dataset missing; showing main picks only");
-function extraSouRows(slug){return hasSouvenirAlternatives && Array.isArray(souvenirAlternatives[slug])?souvenirAlternatives[slug]:[]}
-function alternativeRow(key){return extraSouRows(H[hero][0]).find(row=>row[0]===key)}
-function visibleSouGroups(){const slug=H[hero][0], extras=extraSouRows(slug);return extras.length?[...S[slug],extras.map(row=>row[0])]:S[slug]}
-souMode.onclick=()=>{showAlternatives=!showAlternatives;recipes()};
 function hideSou(){bubble.hidden=true}
-function statText(x){const alt=alternativeRow(x);if(alt)return '\n\nDotaTrack (25 Dec 2026) · '+alt[1]+'% wins in '+alt[2].toLocaleString('en-US')+' games · '+alt[3]+'% usage';let v=statsByHero[H[hero][0]][x];return v?'\n\n'+v.map(([l,w,c])=>'Lv. '+l+' · '+w+'% wins in '+c.toLocaleString('en-US')+' games').join('\n'):''}
-function bindSou(){
-
- hideSou();
- souvenirs.querySelectorAll('.pick').forEach((el,i)=>{
- const key=visibleSouGroups().flat()[i];
- el.tabIndex=0;el.setAttribute('aria-describedby','souTip');
- function reveal(){bubble.lang='en';
- bubble.firstChild.textContent=key;bubble.lastChild.textContent=(descriptions[key]||'')+statText(key)+augTip(key);bubble.hidden=false;
- const r=el.getBoundingClientRect(),w=bubble.offsetWidth,h=bubble.offsetHeight;
- let left=r.left+(r.width-w)/2,top=r.top-h-9;
- if(top<7){top=r.bottom+9;if(top+h>innerHeight-7){left=r.right+w+15<innerWidth?r.right+8:r.left-w-8;top=r.top}}
- bubble.style.left=Math.max(6,Math.min(innerWidth-w-6,left))+'px';
- bubble.style.top=Math.max(6,Math.min(innerHeight-h-6,top))+'px'
- }
- el.setAttribute('role','button');
- el.onmouseenter=el.onfocus=reveal;
- el.onclick=()=>{if(alternativeRow(key)&&!augData[H[hero][0]]['5'][2][key]){reveal();return}hideSou();focusSou=focusSou===key?null:key;paintAug()};
- el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}};
-el.onmouseleave=el.onblur=hideSou;
- })
-}
 addEventListener('keydown',e=>{if(e.key==='Escape')hideSou()});addEventListener('resize',hideSou);addEventListener('scroll',hideSou);document.addEventListener('pointerdown',e=>{if(!e.target.closest('.pick'))hideSou()});
-function recipes(){const slug=H[hero][0];
-souMode.textContent=showAlternatives?'Main picks':'Alternatives (4)';souMode.setAttribute('aria-pressed',String(showAlternatives));souvenirs.classList.toggle('showAlternatives',showAlternatives);souvenirs.innerHTML=visibleSouGroups().map((group,j)=>'<div class=group><strong>'+(j>=S[slug].length?'Fallback picks':j?'During the run':'Starting picks')+'</strong>'+group.map((x,i)=>'<div class=pick><span class=num>'+(i+1)+'</span>'+(I[x]?pic(x):'<span class=fallback aria-hidden=true>'+x[0]+'</span>')+'<span class="souName">'+x+'</span><span class="souArrow" aria-hidden="true"></span><span class="souUpgrade"></span></div>').join('')+'</div>').join('');bindSou();paintAug()}
+const augEl=id=>document.getElementById(id);
+Object.assign(uiIT,{'Souvenir augments':'Augment dei souvenir','Only with this souvenir':'Solo con quel souvenir','Independent skills · usage / WR':'Abilità indipendenti · uso / WR','D5 · Individual items across winning runs':'D5 · Singoli oggetti nelle vittorie'});
+const d5=()=>liveD5[H[hero][0]];
+const tr42=(a,b)=>document.documentElement.lang==='it'?b:a;
+const pct42=x=>x+'%';
+const score42=(p,w,n)=>(0.6*w+0.4*p)*(n==null?1:Math.min(1,n/30));
+function role42(){return W[hero][active||1][0]}
+function ranked42(start){
+ let z=d5().sou;
+ function score(x){let v=z[x];return start?score42(v.cp,v.cw):score42(v.p,v.w,v.n)}
+ return Object.keys(z).filter(x=>!start||Number.isFinite(z[x].cp)&&Number.isFinite(z[x].cw)).sort((a,b)=>score(b)-score(a))
+}
+function upgrades42(x){return [...d5().sou[x].a].sort((a,b)=>score42(b[3],b[4],b[2])-score42(a[3],a[4],a[2]))}
+function visibleSouGroups(){return [ranked42(true).slice(0,7)]}
+function desc42(x){let v=d5().sou[x];return (tr42(descriptions[x],descriptionsIT[x])||v.desc||descriptions[x]||x)+'\n\n'+(v.cp!=null?'Crumpy · '+v.cp+'% · '+v.cw+'% WR\n':'')+tr42('End of run','Fine partita')+' · '+v.p+'% · '+v.w+'% WR · '+v.n+' '+tr42('games','partite')+'\n'+upgrades42(x).map(([l,o,t,p,w],i)=>'#'+(i+1)+' '+l+' · '+t+'/'+o+' ('+p+'%) · '+w+'% WR').join('\n')}
+function statText(x){return ''}
+function recipes(){
+ let groups=visibleSouGroups();souvenirs.replaceChildren();
+ groups.forEach((g,j)=>{
+ let box=document.createElement('div');box.className='group';souvenirs.append(box);
+ let head=document.createElement('strong');head.className='pairHead';const labels=tr42('<abbr title="How often players chose it when offered">Pick Rate</abbr><abbr title="Games won after choosing it">Win Rate</abbr>','<abbr title="Quante volte è stato scelto quando offerto">Scelte</abbr><abbr title="Percentuale di partite vinte dopo la scelta">Vittorie</abbr>');head.innerHTML='<span>Crumpy</span>'+labels+'<span>Augment</span>'+labels;box.append(head);
+ for(let [i,x] of g.entries()){
+ let v=d5().sou[x],a=upgrades42(x)[0],el=document.createElement('div');el.className='pick';el.tabIndex=0;el.setAttribute('role','button');
+ el.innerHTML='<span class=num></span>'+(I[x]?pic(x):'<span class=fallback></span>')+'<span class=souName></span><span class=souArrow></span><span class=souUpgrade></span>';
+ el.firstChild.textContent=i+1;if(!I[x]){el.children[1].hidden=true;el.classList.add('noIcon42')}
+ function label(node,title,nums){node.textContent=title;let b=document.createElement('small');b.textContent=nums;node.append(b)}
+ el.children[2].textContent=x;for(let value of [v.cp,v.cw]){let cell=document.createElement('small');cell.textContent=value+'%';el.insertBefore(cell,el.lastChild)}
+ el.children[3].textContent=a?'→':'';
+ const linked=el.lastChild;
+ if(!a)linked.textContent=tr42('No recorded scroll','Nessuna pergamena registrata');
+ for(const [idx,[l,o,t,p,w]] of upgrades42(x).entries()){
+ const line=document.createElement('span');line.className='affix42';
+ const rank=document.createElement('i');rank.textContent='#'+(idx+1);
+ const name=document.createElement('span');name.textContent=l[0].toUpperCase()+l.slice(1);
+ const nums=document.createElement('small');nums.textContent=p+'%';const win=document.createElement('small');win.textContent=w+'%';
+ line.append(rank,name,nums,win);linked.append(line)
+ }
+ el.onmouseenter=el.onfocus=()=>{bubble.firstChild.textContent=x;bubble.lastChild.textContent=desc42(x);bubble.hidden=false;let r=el.getBoundingClientRect();bubble.style.left=Math.max(4,Math.min(innerWidth-bubble.offsetWidth-5,r.left))+'px';bubble.style.top=Math.max(4,Math.min(innerHeight-bubble.offsetHeight-5,r.bottom+4))+'px'};
+ el.onmouseleave=el.onblur=hideSou;el.onclick=()=>{hideSou();focusSou=x;showAugs();augBox.showModal();augBox.scrollTop=0};el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}};box.append(el)
+ }
+ });paintAug()
+}
+function skill42(){
+ let [s,t]=augData[H[hero][0]]['5'],all=[...s,...t].filter(a=>a[0]!=='Other');
+ function score([name,l,n,p,w]){return score42(p,w,n)}
+ return all.sort((a,b)=>score(b)-score(a))
+}
+function showAugs(){
+ const body=augBody;body.replaceChildren();augTitle.textContent=hero+' · '+tr42('Details','Dettagli');
+ function add(tag,msg){let el=document.createElement(tag);el.textContent=msg;body.append(el);return el}
+ function detail(x){
+ add('h3',x);add('div',desc42(x)).style.whiteSpace='pre-line';
+ if(!upgrades42(x).length)add('small',tr42('No matching scroll in the sample.','Nessuna pergamena associata nel campione.'))
+ }
+ if(focusSou){detail(focusSou);add('p',tr42('Ranking applies only to this souvenir. Figures show picks / offers and win rate.','Priorità valida solo per questo souvenir. Dati mostrati in scelte / offerte e percentuale di vittorie.'));return}
+ add('p',tr42('Only use a linked scroll if you own its souvenir. Pick #1 first within that souvenir. Scroll figures show choices / offers and win rate.','Scegli una pergamena collegata solo se hai il souvenir. Preferisci la #1 di quel souvenir. I dati indicano scelte / offerte e percentuale di vittorie.'));
+ add('h3',tr42('Ability upgrades · independent of souvenirs','Abilità · indipendenti dai souvenir'));
+ skill42().forEach(([a,l,n,p,w],i)=>add('p','#'+(i+1)+' '+a+' · '+l+' — '+p+'% · '+w+'% WR · '+n));
+ add('h3',tr42('All Crumpy choices · pick / WR','Tutte le scelte di Crumpy · scelta / WR'));
+ for(let x of ranked42(true)){
+ let v=d5().sou[x],r=add('details','');let title=document.createElement('summary');title.textContent=x+' · '+v.cp+'% · '+v.cw+'% WR';r.append(title);let p=document.createElement('p');p.style.whiteSpace='pre-line';p.textContent=desc42(x);r.append(p)
+ }
+}
+souMode.textContent='All';uiIT['All']='Tutti';souMode.onclick=()=>{focusSou=null;showAugs();augBox.showModal();const list=augBody.querySelector('details');if(list)list.scrollIntoView({block:'start'})};
+augEl('augOpen').onclick=()=>{focusSou=null;showAugs();augBox.showModal();augBox.scrollTop=0};
+
+shopping['Ballista']=R.Ballista;shopping['Echo Sabre']=['Ogre Axe','Oblivion Staff'];
+for(const n of names){
+ const keys=Object.keys(liveD5[H[n][0]].items);
+ const boot=keys.find(x=>/Treads|Boots|Sabatons|Greaves/.test(x));
+ if(boot)keys.unshift(...keys.splice(keys.indexOf(boot),1));
+ W[n].unshift(['D5',keys,'Share of winning runs per item',[]])
+}
 function cost(j,l){return T.slice(j*8,j*8+l).reduce((a,t)=>a+t[1],0)}
 function total(){return levels.reduce((a,l,j)=>a+cost(j,l),0)}
-function suggest(){levels=paths.map(()=>0);let role=W[hero][active][0], first=[];
+function suggest(){levels=paths.map(()=>0);let role=role42(), first=[];
 const profiles={
 'Tank':[[4,3],[1,6],[0,6],[4,6],[3,4],[1,8],[3,6]],
 'Spell tank':[[4,3],[3,4],[1,6],[3,6],[4,6],[3,8]],
@@ -66,43 +110,10 @@ function use(i){active=i;let [role,build,hint,games]=W[hero][i];H[hero][1]=build
 heading.textContent=i?'Alternative build':'Item build';
 roles.replaceChildren();W[hero].forEach(([name],idx)=>{let b=document.createElement(W[hero].length>1?'button':'b');b.textContent=name;b.className=i===idx?'chosen':'';if(b.tagName==='BUTTON'){b.onclick=()=>use(idx);b.setAttribute('aria-pressed',idx===i)}roles.append(b)});
 stat.textContent=hint;
-items.innerHTML=build.map((x,j)=>'<div class=build>'+pic(x)+'<div>'+(j===1?'<small>First priority after basic boots</small>':'')+x+(midwayHasOwn(R,x)?'<em class="antLabel">Antique</em>':'')+'<div class=steps>'+shopping[x].map(y=>'<span>'+(I[y]?pic(y):'')+y+'</span>').join(' <i>→</i> ')+'</div></div></div>').join('');
+items.innerHTML=build.map((x,j)=>'<div class=build>'+pic(x)+'<div>'+(j===1&&i?'<small>First priority after basic boots</small>':'')+x+(midwayHasOwn(R,x)?'<em class="antLabel">Antique</em>':'')+'<div class=steps>'+shopping[x].map(y=>'<span>'+(I[y]?pic(y):'')+y+'</span>').join(' <i>→</i> ')+'</div></div></div>').join('');
 
-records.innerHTML='<h3>'+hero+' · '+role+'</h3>'+games.map(([l,m])=>'<div class=record>Level '+l+' · Match '+m+'</div>').join('');recipes();suggest()}
-
-const augEl=id=>document.getElementById(id);
-function augTip(key){
- return ['5'].map(l=>{
- const a=augData[H[hero][0]][l][2][key];
- return a?'\nD'+l+' · Augment — '+a.map(t=>t[0]).join(', '):''
- }).join('')
-}
-function showAugs(){
- const level='5',[skills,other,sou]=augData[H[hero][0]][level],build=W[hero][active][1],body=augEl('augBody');
- body.replaceChildren();
- augEl('augTitle').textContent=hero+' · Augment';
- function add(tag,msg,parent=body){const el=document.createElement(tag);el.textContent=msg;parent.append(el);return el}
- function line(label,detail,n,wr){
- const r=add('div','');r.className='augLine';
- const left=add('div',label,r);if(detail)add('small',detail,left);
- const right=add('div','',r);right.style.textAlign='right';add('strong',wr.toLocaleString('en-US')+'% wins',right);add('small',n,right)
- }
- function render(rows,ranked=false){let rank=0;
- for(const [ability,label,n,p,w,slots] of rows){
- const matches=slots.filter(x=>build.includes(x));
- line((ranked?'#'+(++rank)+'  ':'')+(ability==='Other'?'':ability+' · ')+label,matches.length?'In this build · '+matches.join(' / '):'',p+'% usage · '+n.toLocaleString('en-US')+' games',w)
- }}
- add('small','Pick the highest-ranked ability upgrade offered. These hero-wide estimates apply to all builds. Fallbacks are alternatives when the top picks are missing.');
- add('h3','Ability priority');render(skills.slice(0,4),true);
- if(other.length){add('h3','Fallbacks');render(other.slice(0,2))}
- add('h3','Only with the matching souvenir');
- if(!Object.keys(sou).length)add('small','No direct links in the available data.');
- for(const [name,rows] of Object.entries(sou).sort(([a],[b])=>Number(b===focusSou)-Number(a===focusSou)))for(const [a,n,w,type] of rows)line(name+' · '+a,type==='picks'?'Scroll':'',n.toLocaleString('en-US')+' '+type,w);
- add('p','');add('small','DotaTrack · Ability score = usage × (win rate + 10) × games / (games + 100), using percentage points. Souvenir upgrades are shown separately because the samples differ. Listed items match your build. Win rates apply to the augment across items. Small samples are less reliable.')
-}
-augEl('augOpen').onclick=()=>{showAugs();augEl('augBox').showModal()};
-
-
+[...items.children].forEach((el,j)=>{let pct=d5().items[build[j]];if(pct){let z=document.createElement('span');z.className='share42';z.textContent=pct+'%';el.append(z)}});
+records.innerHTML='<h3>'+hero+' · '+role+'</h3>'+(i?games:[]).map(([l,m])=>'<div class=record>Level '+l+' · Match '+m+'</div>').join('');if(!i)records.textContent='D5 · Individual items across winning runs';recipes();suggest()}
 function paintAug(){
  const row=augEl('shardRow'),d='5',offer=shardData[H[hero][0]][d];
  row.hidden=!offer||offer[2]<20;
@@ -124,7 +135,7 @@ function paintAug(){
  const k=H[hero][0],level='5',[skills,other,sou]=augData[k][level],build=W[hero][active][1];
  const wrap=augEl('quickAug'),els=[...items.querySelectorAll('.build')];
  wrap.replaceChildren();
- const core=skills.slice(0,4),extras=focusSou?(sou[focusSou]||[]).map(([label,n,w,type])=>[focusSou,label,n,type,w,[]]):other.slice(0,2);
+ const core=skill42().slice(0,4),extras=[];focusSou=null;
  const picks=[...core,...extras];
  for(const [ability,label,count,rate,wr,slots] of picks){
  const btn=document.createElement('button'),name=document.createElement('span'),val=document.createElement('b');
@@ -132,10 +143,10 @@ function paintAug(){
  const marker=document.createElement('i');
  marker.textContent=main?'#'+(i+1):focusSou?'✦':'↳';
  btn.className=main?'ranked':focusSou?'conditional':'backup';
- name.textContent=main?ability:focusSou?'Only · '+focusSou:ability==='Other'?'Fallback':ability;
+ name.textContent=main?ability.replace('Whirling Axes (Ranged) + Whirling Axes (Melee)','Whirling Axes'):focusSou?'Only · '+focusSou:ability==='Other'?'Fallback':ability;
  const parts=label.split(' & ');
  val.textContent=label.length>44&&parts.length>1?parts[0]+' …':label;btn.classList.toggle('longName',label.length+name.textContent.length>55);
- btn.append(marker);
+ let z=document.createElement('small');z.textContent=rate+'% · '+wr+'% WR';val.append(z);btn.append(marker);
  btn.append(name,val);wrap.append(btn);
  const hits=els.filter((e,i)=>slots.includes(build[i]));
  btn.title=rate+'% usage · '+wr+'% wins · '+count+' games'+(hits.length?'\nObserved items — '+build.filter(x=>slots.includes(x)).join(', '):'');
@@ -145,22 +156,11 @@ function paintAug(){
  btn.onmouseleave=btn.onblur=()=>hits.forEach(e=>e.classList.remove('linked'));
  btn.onclick=()=>{btn.onblur();augEl('augOpen').click()};
  }
- if(focusSou){
- const reset=document.createElement('button');reset.className='restore';reset.textContent=extras.length?'Show fallbacks ↩':focusSou+' · No recorded augment. Show fallbacks ↩';
- if(extras.length<2){if(!extras.length)reset.style.gridColumn='1/-1';reset.onclick=()=>{focusSou=null;paintAug()};wrap.append(reset)}
- }
  els.forEach((e,i)=>{
  const linked=picks.filter(r=>r[5].includes(build[i]));
  e.title=(midwayHasOwn(R,build[i])?('Antique · '+build[i]+statText(build[i])+'\n\n'):'')+linked.map(r=>(r[0]==='Other'?'':r[0]+' · ')+r[1]).join('\n');
  e.onmouseenter=()=>[...wrap.children].forEach((el,j)=>el.classList.toggle('linked',linked.includes(picks[j])));
  e.onmouseleave=()=>[...wrap.children].forEach(el=>el.classList.remove('linked'));
- });
- souvenirs.querySelectorAll('.pick').forEach((el,i)=>{
- const name=visibleSouGroups().flat()[i],a=sou[name];let text=el.lastChild;
- el.classList.toggle('chosenSou',focusSou===name);el.setAttribute('aria-pressed',String(focusSou===name));
- el.querySelector('.souArrow').textContent=a?'→':'';
- text.textContent=a?a.map(t=>{const parts=t[0].split(' & ');return t[0].length>23&&parts.length>1?parts[0]+' …':t[0]}).join(' · '):'—';
- text.classList.toggle('missing',!a);
  });
 }
 
@@ -253,7 +253,7 @@ function translatedGame(en,node,attr){
  const el=node.nodeType===1?node:node.parentElement;
  if(!el)return translated(en);
  // The shop, souvenir and augment catalogue keys always remain English internally.
- if(el.closest('#souvenirs .souName,#souTip > b'))return en;
+ if(el.closest('#souvenirs,#souTip,#augBody'))return en;
  let out=en;
  if(el.closest('#souTip > span')){
   for(const [key,d] of Object.entries(descriptions)){if(en.startsWith(d)){out=descriptionsIT[key]+en.slice(d.length);break}}
@@ -331,7 +331,7 @@ const watch=new MutationObserver(records=>{for(const r of records){if(r.type==='
 function setLocale(lang){
  locale=lang;document.documentElement.lang=lang;
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
- translateNode(document.body);
+ recipes();translateNode(document.body);
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{setLocale(b.dataset.lang);try{localStorage.setItem('midway.lang',locale)}catch{}});
 window.__midwayDebug("Initial language rendering starting");

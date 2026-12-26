@@ -209,3 +209,45 @@ header #guideInfo:hover,header #guideInfo:focus-visible{color:var(--mint);text-d
 #middle #souvenirs .group .pick{flex:1 0 auto}
 @media(min-width:901px) and (max-height:800px){#middle .augTop{padding:.32em 0}#middle #quickAug button{padding-block:.20em}#middle #quickAug{padding-bottom:.25em}#middle .skillTitle{padding-top:.30em}#middle #spellFlow{padding-bottom:.45em}}
 @media(min-width:901px) and (max-height:700px){#middle .augTop{padding:.20em 0}#middle #quickAug button{padding-block:.10em}#middle #quickAug{padding-bottom:.15em}#middle .skillTitle{padding-top:.20em}#middle #spellFlow{padding-bottom:.30em}}
+.share42{margin-left:auto;color:var(--mint);font-size:.92em}
+#middle #souvenirs .pick small,#middle #quickAug button b small{display:block;color:#a8bed2;font-size:.86em;font-weight:450;text-transform:none;white-space:nowrap;margin-top:2px}
+#middle #souvenirs .group .pick{min-height:3em;grid-template-columns:1em 1.9em minmax(0,1.15fr) 1em minmax(0,1fr)}
+#middle #souvenirs .souUpgrade{font-size:.88em}
+#middle #souvenirs .group strong{color:var(--mint)}
+#middle .augTop h2{font-size:1em}
+#augBody summary{cursor:pointer;padding:.5em 0;border-top:1px solid var(--line)}
+#middle #quickAug button{font-size:.84em}
+@media(min-width:901px) and (max-height:740px){#middle #souvenirs .group .pick{font-size:10.5px}#middle #quickAug button{font-size:10px}}
+#middle #souvenirs .group .pick{grid-template-columns:1em 1.8em minmax(0,1.1fr) 1em minmax(0,2.1fr);gap:.34em;min-height:3.6em}
+#middle #souvenirs .noIcon42 .fallback{display:none}
+#middle #souvenirs .noIcon42 .souName{grid-column:2/4}
+#middle #souvenirs .group .pairHead{display:grid;grid-template-columns:42% 58%;color:var(--mint);font-size:.82em}
+#middle #souvenirs .souUpgrade .affix42{display:grid;grid-template-columns:1.55em 1fr auto;align-items:center;gap:.22em;padding:.22em 0;line-height:1.12}
+#middle #souvenirs .souUpgrade .affix42 i{font-style:normal;color:var(--gold);font-weight:bold}
+#middle #souvenirs .souUpgrade .affix42 small{font-size:.92em;margin:0;font-variant-numeric:tabular-nums}
+#middle #souvenirs .affix42+.affix42{color:#bccbda;border-top:1px solid #293849}
+#middle #souvenirs .affix42+.affix42 i{color:#90a4ba}
+#middle #souvenirs .souUpgrade{font-size:.89em}
+#middle #souvenirs .pick{cursor:pointer}
+#middle #souvenirs .pick:hover{background:#203a40}
+#middle #souvenirs .group .pick{flex:1 0 auto}
+@media(min-width:901px) and (max-height:700px){#middle #souvenirs .group .pick{min-height:3.2em}}
+@media(max-width:900px){#middle #souvenirs .group .pick{min-height:60px}}
+
+#middle #souMode{display:inline-block;margin-left:auto} #middle .head #souMode+small{font-size:.75em}
+@media(min-width:901px) and (min-height:541px){
+#middle #souvenirs .group .pick{min-height:0;flex:1 1 auto}
+#middle #souvenirs .souUpgrade .affix42{padding:.12em 0}
+}
+#middle #souvenirs .group{--rate:3.3vw;--name:calc(47% - 6.6vw)}
+#middle #souvenirs .group .pairHead,#middle #souvenirs .group .pick{display:grid;grid-template-columns:1.42vw 2vw calc(var(--name) - 3.42vw) var(--rate) var(--rate) 1fr;gap:0;padding-inline:0}
+#middle #souvenirs .group .pairHead{grid-template-columns:var(--name) var(--rate) var(--rate) 1fr var(--rate) var(--rate);font-size:.84em}
+.pairHead abbr{text-decoration:none;cursor:help;text-align:right}
+.pairHead span:nth-child(4){padding-left:1.5vw}
+#middle #souvenirs .group .pick .souArrow{display:none}
+#middle #souvenirs .group .pick .souName{font-size:.91em;padding-left:.2vw}
+#middle #souvenirs .group .pick small{font-size:.75vw;text-align:right;margin:0;font-variant-numeric:tabular-nums}
+#middle #souvenirs .group .souUpgrade{padding-left:.6vw;font-size:.81vw}
+#middle #souvenirs .group .affix42{grid-template-columns:1.4vw 1fr var(--rate) var(--rate);gap:0}
+@media(max-width:900px){#middle #souvenirs .group{--rate:8vw;--name:calc(47% - 16vw)}#middle #souvenirs .group .pick small,#middle #souvenirs .group .souUpgrade{font-size:2.2vw}#middle #souvenirs .group .pick{grid-template-columns:3vw 5vw calc(var(--name) - 8vw) var(--rate) var(--rate) 1fr}#middle #souvenirs .group .affix42{grid-template-columns:4vw 1fr var(--rate) var(--rate)}}
+.pairHead abbr{font-size:.68vw;white-space:nowrap}@media(max-width:900px){.pairHead abbr{font-size:1.75vw}}
