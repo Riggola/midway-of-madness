@@ -251,3 +251,11 @@ header #guideInfo:hover,header #guideInfo:focus-visible{color:var(--mint);text-d
 #middle #souvenirs .group .affix42{grid-template-columns:1.4vw 1fr var(--rate) var(--rate);gap:0}
 @media(max-width:900px){#middle #souvenirs .group{--rate:8vw;--name:calc(47% - 16vw)}#middle #souvenirs .group .pick small,#middle #souvenirs .group .souUpgrade{font-size:2.2vw}#middle #souvenirs .group .pick{grid-template-columns:3vw 5vw calc(var(--name) - 8vw) var(--rate) var(--rate) 1fr}#middle #souvenirs .group .affix42{grid-template-columns:4vw 1fr var(--rate) var(--rate)}}
 .pairHead abbr{font-size:.68vw;white-space:nowrap}@media(max-width:900px){.pairHead abbr{font-size:1.75vw}}
+#items .build[role=button]{cursor:pointer}
+#items .build[role=button]:is(:hover,:focus-visible){background:#213448}
+#items .build .steps .before50{white-space:normal;color:var(--mint)}
+#recipe50{width:min(650px,95vw)}
+#recipe50 .flex{justify-content:space-between}
+#recipe50 p{border-bottom:1px solid var(--line);padding-bottom:.8em}
+#recipe50 b{color:var(--mint)}
+#recipe50 img{width:1.75em;height:1.3em;margin-right:.32em}

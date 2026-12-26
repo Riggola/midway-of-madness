@@ -35,7 +35,7 @@ function recipes(){
  let groups=visibleSouGroups();souvenirs.replaceChildren();
  groups.forEach((g,j)=>{
  let box=document.createElement('div');box.className='group';souvenirs.append(box);
- let head=document.createElement('strong');head.className='pairHead';const labels=tr42('<abbr title="How often players chose it when offered">Pick Rate</abbr><abbr title="Games won after choosing it">Win Rate</abbr>','<abbr title="Quante volte è stato scelto quando offerto">Scelte</abbr><abbr title="Percentuale di partite vinte dopo la scelta">Vittorie</abbr>');head.innerHTML='<span>Crumpy</span>'+labels+'<span>Augment</span>'+labels;box.append(head);
+ let head=document.createElement('strong');head.className='pairHead';const labels=tr42('<abbr title="How often players chose it when offered">Pick Rate</abbr><abbr title="Games won after choosing it">Win Rate</abbr>','<abbr title="Quante volte è stato scelto quando offerto">Scelte</abbr><abbr title="Percentuale di partite vinte dopo la scelta">Vittorie</abbr>');head.innerHTML='<span>Souvenir</span>'+labels+'<span>Augment</span>'+labels;box.append(head);
  for(let [i,x] of g.entries()){
  let v=d5().sou[x],a=upgrades42(x)[0],el=document.createElement('div');el.className='pick';el.tabIndex=0;el.setAttribute('role','button');
  el.innerHTML='<span class=num></span>'+(I[x]?pic(x):'<span class=fallback></span>')+'<span class=souName></span><span class=souArrow></span><span class=souUpgrade></span>';
@@ -103,13 +103,29 @@ for(let k of order){let j=k>>3;if(levels[j]===k%8&&total()+T[k][1]<=budget)level
 function draw(){tree.innerHTML='';paths.forEach((name,j)=>{let l=levels[j],d=document.createElement('div');d.className='branch';d.innerHTML='<div class=flex><b>'+name+'</b><span>'+cost(j,l)+' pt</span></div><div class=nodebar></div>';for(let i=0;i<8;i++){let [label,c]=T[j*8+i],b=document.createElement('button');b.textContent=c;b.className=i<l?'on':'';b.setAttribute('aria-pressed',i<l);b.title=name+' · '+label+' ('+c+' pt)';b.setAttribute('aria-label',b.title);b.onmouseenter=b.onfocus=()=>tip.textContent=original.get(b)?.title?.en||b.title;b.onclick=()=>{let v=i<l?i:i+1;if(total()-cost(j,l)+cost(j,v)>budget){tip.textContent='Not enough points. Clear nodes or increase your budget.';return}levels[j]=v;draw();tip.textContent=original.get(b)?.title?.en||b.title};d.lastChild.append(b)}tree.append(d)});spent.textContent=total()+' / '+budget+' pt';tip.textContent='Hover over a node to see its bonus.'}
 let active=0;
 
+Object.assign(uiIT,{'Recipe':'Ricetta','Buy directly':'Acquisto diretto'});
+const withScroll=new Set(["Quickening Charm", "Spell Prism", "Fairy's Trinket", "Timeless Relic", "2\u00d7 Bracer", "Vambrace", "Treads of Ermacor", "Consecrated Wraps", "Pipe of Insight", "Arcanist's Armor", "Falcon Blade", "Prince's Knife", "Devil's Will"]);
+const inline50={'Quickening Charm':'Perseverance','Vambrace':'2× Bracer',"Fairy's Trinket":'Fluffy Hat + Mantle of Intelligence',"Specialist's Array":'Blade of Alacrity + Broadsword','Consecrated Wraps':'Vitality Booster + Shawl + Crown','Mage Slayer':'Perseverance + Cloak + Blades of Attack + Orb of Venom','Dagon (Level 5)':'Dagon 1 → 2 → 3 → 4'};
+function item50(x){return '<span>'+(I[x]?pic(x):'')+x+'</span>'}
+function flow50(x){
+ return shopping[x].map(y=>inline50[y]?'<span class="before50">('+inline50[y]+' → </span>'+item50(y)+')':item50(y)).join(' <i> + </i> ')
+}
+function show50(x){
+ const box=document.getElementById('recipe50'),steps=document.getElementById('recipeSteps');
+ document.getElementById('recipeName').textContent=x;steps.replaceChildren();
+ function expand(y){
+  if(!shopping[y])return;
+  shopping[y].forEach(expand);
+  let row=document.createElement('p');row.innerHTML=shopping[y].map(item50).join(' + ')+(withScroll.has(y)?' + <span>Recipe</span>':'')+' → <b>'+item50(y)+'</b>';steps.append(row)
+ }
+ expand(x);box.showModal();box.scrollTop=0
+}
 function use(i){active=i;let [role,build,hint,games]=W[hero][i];H[hero][1]=build;H[hero][2]=build.filter(x=>midwayHasOwn(R,x));
 heading.textContent=i?'Alternative build':'Item build';
 roles.replaceChildren();W[hero].forEach(([name],idx)=>{let b=document.createElement(W[hero].length>1?'button':'b');b.textContent=name;b.className=i===idx?'chosen':'';if(b.tagName==='BUTTON'){b.onclick=()=>use(idx);b.setAttribute('aria-pressed',idx===i)}roles.append(b)});
-stat.textContent=hint;
-items.innerHTML=build.map((x,j)=>'<div class=build>'+pic(x)+'<div>'+(j===1?'<small>First priority after basic boots</small>':'')+x+(midwayHasOwn(R,x)?'<em class="antLabel">Antique</em>':'')+'<div class=steps>'+shopping[x].map(y=>'<span>'+(I[y]?pic(y):'')+y+'</span>').join(' <i>→</i> ')+'</div></div></div>').join('');
+items.innerHTML=build.map((x,j)=>'<div class=build>'+pic(x)+'<div>'+(j===1?'<small>First priority after basic boots</small>':'')+x+(midwayHasOwn(R,x)?'<em class="antLabel">Antique</em>':'')+'<div class=steps>'+flow50(x)+'</div></div></div>').join('');
 
-[...items.children].forEach((el,j)=>{let pct=d5().items[build[j]];if(pct){let z=document.createElement('span');z.className='share42';z.textContent=pct+'%';z.title='Share of hero wins with this item';el.append(z)}});
+[...items.children].forEach((el,j)=>{el.tabIndex=0;el.setAttribute('role','button');el.onclick=()=>show50(build[j]);el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}};let pct=d5().items[build[j]];if(pct){let z=document.createElement('span');z.className='share42';z.textContent=pct+'%';z.title='Share of hero wins with this item';el.append(z)}});
 records.innerHTML='<h3>'+hero+' · '+role+'</h3>'+games.map(([l,m])=>'<div class=record>Level '+l+' · Match '+m+'</div>').join('');recipes();suggest()}
 function paintAug(){
  const row=augEl('shardRow'),d='5',offer=shardData[H[hero][0]][d];
@@ -155,7 +171,7 @@ function paintAug(){
  }
  els.forEach((e,i)=>{
  const linked=picks.filter(r=>r[5].includes(build[i]));
- e.title=(midwayHasOwn(R,build[i])?('Antique · '+build[i]+statText(build[i])+'\n\n'):'')+linked.map(r=>(r[0]==='Other'?'':r[0]+' · ')+r[1]).join('\n');
+ e.title='Recipe ↗ · '+build[i]+'\n'+(midwayHasOwn(R,build[i])?('Antique · '+build[i]+statText(build[i])+'\n\n'):'')+linked.map(r=>(r[0]==='Other'?'':r[0]+' · ')+r[1]).join('\n');
  e.onmouseenter=()=>[...wrap.children].forEach((el,j)=>el.classList.toggle('linked',linked.includes(picks[j])));
  e.onmouseleave=()=>[...wrap.children].forEach(el=>el.classList.remove('linked'));
  });
@@ -260,7 +276,7 @@ function translatedGame(en,node,attr){
   return translated(swapNames(out));
  }
  let ui=translated(en);
- if(el.closest('#items,#shardRow,#quickAug,#augBody,#spellFlow,#souvenirs .souUpgrade')){
+ if(el.closest('#items,#recipe50,#shardRow,#quickAug,#augBody,#spellFlow,#souvenirs .souUpgrade')){
   // Avoid partial substitution of whole game titles in ordinary prose.
   if(el.closest('#quickAug button b,#souvenirs .souUpgrade')||el.closest('#augBody')||attr==='title')ui=swapEffects(ui);
   // Ability / item names take precedence where the text is itself a game name.
