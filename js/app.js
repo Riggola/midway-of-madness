@@ -1,4 +1,5 @@
-Object.assign(uiIT,{"D5 shows how often each item appeared in wins. The six items come from separate runs. Role tabs keep the earlier builds. The D5 tab uses the first role for upgrades.": "D5 indica la presenza di ogni oggetto nelle vittorie. I sei oggetti provengono da partite diverse. Le schede per ruolo mantengono le build precedenti. D5 usa il primo ruolo per i potenziamenti.", "Crumpy shows pick rate when offered. The list shows seven opening choices. WR means win rate. Click a souvenir for all its recorded scrolls. A scroll shows picks per offer and WR. Ability upgrades below work independently.": "Crumpy mostra le scelte sulle offerte. La lista mostra sette scelte iniziali. WR indica le vittorie. Clicca un souvenir per tutte le pergamene registrate. Ogni pergamena mostra scelte sulle offerte e WR. Gli augment delle abilit\u00e0 sotto sono indipendenti.", "D5 ranking by hero = 60% win rate + 40% pick rate (usage for skills). Below 30 scroll picks or skill games, the score is multiplied by count / 30. Crumpy counts are unavailable. No role bonuses. These weights are set by the guide.": "Classifica D5 per eroe = 60% vittorie + 40% scelte (utilizzo per le abilità). Sotto 30 scelte della pergamena o partite con l’abilità, il punteggio viene moltiplicato per il numero di osservazioni diviso 30. Per Crumpy mancano i conteggi. Nessun bonus di ruolo. I pesi sono scelti dalla guida.", "Share of winning runs per item": "Presenza di ogni oggetto nelle vittorie", "D5 \u00b7 Individual items across winning runs": "D5 \u00b7 Singoli oggetti nelle vittorie", "Skill augments \u00b7 usage / WR": "Augment abilit\u00e0 \u00b7 uso / WR", "Scroll \u00b7 pick / WR": "Pergamena \u00b7 scelta / WR", "v42 \u00b7 Unofficial guide \u00b7 26 Dec 2026": "v42 \u00b7 Guida non ufficiale \u00b7 26 dic 2026", "D5 items, souvenirs and scrolls \u00b7 26 Dec 2026 \u00b7 Skills and Shard \u00b7 24 Dec": "Oggetti D5, souvenir e pergamene \u00b7 26 dic 2026 \u00b7 Abilit\u00e0 e Shard \u00b7 24 dic"});
+uiIT['Share of hero wins with this item']='Presenza nelle vittorie dell’eroe, tutti i ruoli';
+Object.assign(uiIT,{"D5 is the difficulty. Each build has a role and example wins. Item percentages refer to all wins for this hero across roles.": "D5 indica la difficoltà. Ogni build ha un ruolo ed esempi di vittorie. Le percentuali degli oggetti si riferiscono a tutte le vittorie di questo eroe, per tutti i ruoli.", "Crumpy shows pick rate when offered. The list shows seven opening choices. WR means win rate. Click a souvenir for all its recorded scrolls. A scroll shows picks per offer and WR. Ability upgrades below work independently.": "Crumpy mostra le scelte sulle offerte. La lista mostra sette scelte iniziali. WR indica le vittorie. Clicca un souvenir per tutte le pergamene registrate. Ogni pergamena mostra scelte sulle offerte e WR. Gli augment delle abilit\u00e0 sotto sono indipendenti.", "D5 ranking by hero = 60% win rate + 40% pick rate (usage for skills). Below 30 scroll picks or skill games, the score is multiplied by count / 30. Crumpy counts are unavailable. No role bonuses. These weights are set by the guide.": "Classifica D5 per eroe = 60% vittorie + 40% scelte (utilizzo per le abilità). Sotto 30 scelte della pergamena o partite con l’abilità, il punteggio viene moltiplicato per il numero di osservazioni diviso 30. Per Crumpy mancano i conteggi. Nessun bonus di ruolo. I pesi sono scelti dalla guida.", "Share of winning runs per item": "Presenza di ogni oggetto nelle vittorie", "D5 \u00b7 Individual items across winning runs": "D5 \u00b7 Singoli oggetti nelle vittorie", "Skill augments \u00b7 usage / WR": "Augment abilit\u00e0 \u00b7 uso / WR", "Scroll \u00b7 pick / WR": "Pergamena \u00b7 scelta / WR", "v42 \u00b7 Unofficial guide \u00b7 26 Dec 2026": "v42 \u00b7 Guida non ufficiale \u00b7 26 dic 2026", "D5 items, souvenirs and scrolls \u00b7 26 Dec 2026 \u00b7 Skills and Shard \u00b7 24 Dec": "Oggetti D5, souvenir e pergamene \u00b7 26 dic 2026 \u00b7 Abilit\u00e0 e Shard \u00b7 24 dic"});
 const midwayHasOwn=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
 
 window.__midwayDebug("Main script executing");
@@ -20,7 +21,7 @@ const d5=()=>liveD5[H[hero][0]];
 const tr42=(a,b)=>document.documentElement.lang==='it'?b:a;
 const pct42=x=>x+'%';
 const score42=(p,w,n)=>(0.6*w+0.4*p)*(n==null?1:Math.min(1,n/30));
-function role42(){return W[hero][active||1][0]}
+function role42(){return W[hero][active][0]}
 function ranked42(start){
  let z=d5().sou;
  function score(x){let v=z[x];return start?score42(v.cp,v.cw):score42(v.p,v.w,v.n)}
@@ -61,32 +62,28 @@ function skill42(){
  function score([name,l,n,p,w]){return score42(p,w,n)}
  return all.sort((a,b)=>score(b)-score(a))
 }
-function showAugs(){
+function showAugs(allSou=false){
  const body=augBody;body.replaceChildren();augTitle.textContent=hero+' · '+tr42('Details','Dettagli');
  function add(tag,msg){let el=document.createElement(tag);el.textContent=msg;body.append(el);return el}
  function detail(x){
- add('h3',x);add('div',desc42(x)).style.whiteSpace='pre-line';
+ add('h3',x).insertAdjacentHTML('afterbegin',pic(x)+' ');add('div',desc42(x)).style.whiteSpace='pre-line';
  if(!upgrades42(x).length)add('small',tr42('No matching scroll in the sample.','Nessuna pergamena associata nel campione.'))
  }
  if(focusSou){detail(focusSou);add('p',tr42('Ranking applies only to this souvenir. Figures show picks / offers and win rate.','Priorità valida solo per questo souvenir. Dati mostrati in scelte / offerte e percentuale di vittorie.'));return}
  add('p',tr42('Only use a linked scroll if you own its souvenir. Pick #1 first within that souvenir. Scroll figures show choices / offers and win rate.','Scegli una pergamena collegata solo se hai il souvenir. Preferisci la #1 di quel souvenir. I dati indicano scelte / offerte e percentuale di vittorie.'));
+ if(!allSou){
  add('h3',tr42('Ability upgrades · independent of souvenirs','Abilità · indipendenti dai souvenir'));
  skill42().forEach(([a,l,n,p,w],i)=>add('p','#'+(i+1)+' '+a+' · '+l+' — '+p+'% · '+w+'% WR · '+n));
+ }
  add('h3',tr42('All Crumpy choices · pick / WR','Tutte le scelte di Crumpy · scelta / WR'));
  for(let x of ranked42(true)){
- let v=d5().sou[x],r=add('details','');let title=document.createElement('summary');title.textContent=x+' · '+v.cp+'% · '+v.cw+'% WR';r.append(title);let p=document.createElement('p');p.style.whiteSpace='pre-line';p.textContent=desc42(x);r.append(p)
+ let v=d5().sou[x],r=add('details','');let title=document.createElement('summary');title.textContent=x+' · '+v.cp+'% · '+v.cw+'% WR';title.insertAdjacentHTML("afterbegin",pic(x)+" ");r.append(title);let p=document.createElement('p');p.style.whiteSpace='pre-line';p.textContent=desc42(x);r.append(p)
  }
 }
-souMode.textContent='All';uiIT['All']='Tutti';souMode.onclick=()=>{focusSou=null;showAugs();augBox.showModal();const list=augBody.querySelector('details');if(list)list.scrollIntoView({block:'start'})};
+souMode.textContent='All';uiIT['All']='Tutti';souMode.onclick=()=>{focusSou=null;showAugs(true);augBox.showModal();augBox.scrollTop=0};
 augEl('augOpen').onclick=()=>{focusSou=null;showAugs();augBox.showModal();augBox.scrollTop=0};
 
 shopping['Ballista']=R.Ballista;shopping['Echo Sabre']=['Ogre Axe','Oblivion Staff'];
-for(const n of names){
- const keys=Object.keys(liveD5[H[n][0]].items);
- const boot=keys.find(x=>/Treads|Boots|Sabatons|Greaves/.test(x));
- if(boot)keys.unshift(...keys.splice(keys.indexOf(boot),1));
- W[n].unshift(['D5',keys,'Share of winning runs per item',[]])
-}
 function cost(j,l){return T.slice(j*8,j*8+l).reduce((a,t)=>a+t[1],0)}
 function total(){return levels.reduce((a,l,j)=>a+cost(j,l),0)}
 function suggest(){levels=paths.map(()=>0);let role=role42(), first=[];
@@ -110,10 +107,10 @@ function use(i){active=i;let [role,build,hint,games]=W[hero][i];H[hero][1]=build
 heading.textContent=i?'Alternative build':'Item build';
 roles.replaceChildren();W[hero].forEach(([name],idx)=>{let b=document.createElement(W[hero].length>1?'button':'b');b.textContent=name;b.className=i===idx?'chosen':'';if(b.tagName==='BUTTON'){b.onclick=()=>use(idx);b.setAttribute('aria-pressed',idx===i)}roles.append(b)});
 stat.textContent=hint;
-items.innerHTML=build.map((x,j)=>'<div class=build>'+pic(x)+'<div>'+(j===1&&i?'<small>First priority after basic boots</small>':'')+x+(midwayHasOwn(R,x)?'<em class="antLabel">Antique</em>':'')+'<div class=steps>'+shopping[x].map(y=>'<span>'+(I[y]?pic(y):'')+y+'</span>').join(' <i>→</i> ')+'</div></div></div>').join('');
+items.innerHTML=build.map((x,j)=>'<div class=build>'+pic(x)+'<div>'+(j===1?'<small>First priority after basic boots</small>':'')+x+(midwayHasOwn(R,x)?'<em class="antLabel">Antique</em>':'')+'<div class=steps>'+shopping[x].map(y=>'<span>'+(I[y]?pic(y):'')+y+'</span>').join(' <i>→</i> ')+'</div></div></div>').join('');
 
-[...items.children].forEach((el,j)=>{let pct=d5().items[build[j]];if(pct){let z=document.createElement('span');z.className='share42';z.textContent=pct+'%';el.append(z)}});
-records.innerHTML='<h3>'+hero+' · '+role+'</h3>'+(i?games:[]).map(([l,m])=>'<div class=record>Level '+l+' · Match '+m+'</div>').join('');if(!i)records.textContent='D5 · Individual items across winning runs';recipes();suggest()}
+[...items.children].forEach((el,j)=>{let pct=d5().items[build[j]];if(pct){let z=document.createElement('span');z.className='share42';z.textContent=pct+'%';z.title='Share of hero wins with this item';el.append(z)}});
+records.innerHTML='<h3>'+hero+' · '+role+'</h3>'+games.map(([l,m])=>'<div class=record>Level '+l+' · Match '+m+'</div>').join('');recipes();suggest()}
 function paintAug(){
  const row=augEl('shardRow'),d='5',offer=shardData[H[hero][0]][d];
  row.hidden=!offer||offer[2]<20;
