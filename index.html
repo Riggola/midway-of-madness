@@ -10,7 +10,7 @@
  if(!enabled)return;
  var mark=window.__midwayDebug;
  function clean(v){return String(v||'').replace(/https?:\/\/[^\s)"'<>]+/g,function(u){try{return new URL(u).origin+new URL(u).pathname}catch(e){return '[URL]'}}).replace(/file:\/\/[^\s)"'<>]+/g,'[local file]').slice(0,400);}
- mark('v51: early diagnostic script executed');
+ mark('v52: early diagnostic script executed');
  mark('Browser: '+navigator.userAgent);mark('Screen: '+innerWidth+'x'+innerHeight);
  mark('Object.hasOwn: '+typeof Object.hasOwn+'; dialog.showModal: '+(window.HTMLDialogElement&&typeof HTMLDialogElement.prototype.showModal));
  window.addEventListener('error',function(e){
@@ -23,7 +23,7 @@
  [5,15,30].forEach(function(seconds){setTimeout(function(){mark('Timer '+seconds+'s; document: '+document.readyState);},seconds*1000);});
  window.__midwayDebugMount=function(){
   var panel=document.createElement('div');panel.id='midwayDiagnostic';panel.setAttribute('style','position:fixed;top:8px;left:8px;right:8px;z-index:2147483647;max-width:680px;background:#15202e;color:white;border:1px solid #8da3bc;border-radius:9px;padding:10px;font:14px system-ui;box-shadow:0 4px 20px #0008');
-  var label=document.createElement('div');label.textContent='Midway v51 — diagnostic log (local only)';panel.appendChild(label);
+  var label=document.createElement('div');label.textContent='Midway v52 — diagnostic log (local only)';panel.appendChild(label);
   output=document.createElement('textarea');output.readOnly=true;output.setAttribute('aria-label','Diagnostic log');output.setAttribute('style','width:100%;height:34vh;max-height:300px;min-height:110px;margin:6px 0;background:#0b1018;color:#f1f5f9;font:12px monospace;white-space:pre-wrap');panel.appendChild(output);
   var copy=document.createElement('button');copy.textContent='Copy log';copy.onclick=function(){output.focus();output.select();output.setSelectionRange(0,output.value.length);try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(output.value).catch(function(){try{document.execCommand('copy')}catch(e){}});}else document.execCommand('copy');}catch(e){}};panel.appendChild(copy);
   var close=document.createElement('button');close.textContent='Hide';close.style.marginLeft='8px';close.onclick=function(){panel.style.display='none'};panel.appendChild(close);
@@ -35,16 +35,16 @@ window.__midwayReady=false;
 window.addEventListener('error',function(e){if(window.__midwayReady)return;var el=document.getElementById('initialStatus');if(el&&(e.message||(e.target&&e.target.tagName==='SCRIPT'))){el.textContent='Guide failed to load. Reload the page or open ?debug=1. / Caricamento non riuscito. Ricarica o apri ?debug=1.';}},true);
 setTimeout(function(){var el=document.getElementById('initialStatus');if(el&&!window.__midwayReady&&el.textContent.indexOf('failed')<0)el.textContent='Still loading… / Caricamento in corso…';},8000);
 </script>
-<link rel="stylesheet" href="css/style.css?v=51">
-<script defer src="data/builds.js?v=51"></script>
-<script defer src="data/statistics.js?v=51"></script>
-<script defer src="data/translations.js?v=51"></script>
-<script defer src="data/images.js?v=51"></script>
-<script defer src="data/d5.js?v=51"></script>
-<script defer src="js/app.js?v=51"></script>
-<script defer src="js/analytics.js?v=51"></script>
+<link rel="stylesheet" href="css/style.css?v=52">
+<script defer src="data/builds.js?v=52"></script>
+<script defer src="data/statistics.js?v=52"></script>
+<script defer src="data/translations.js?v=52"></script>
+<script defer src="data/images.js?v=52"></script>
+<script defer src="data/d5.js?v=52"></script>
+<script defer src="js/app.js?v=52"></script>
+<script defer src="js/analytics.js?v=52"></script>
 </head><body><script>if(window.__midwayDebugMount)window.__midwayDebugMount();</script><div id="initialStatus" role="status">Loading guide… / Caricamento guida…</div><noscript>JavaScript is required to use this guide.</noscript>
-<header><div class="brand"><div class="brandLine"><strong>Midway of Madness</strong><b class=level>Difficulty 5</b></div><button id="guideInfo" aria-label="About this guide, sources and progress backup">v51 · Unofficial guide · 26 Dec 2026</button></div><div class="flex heroNav"><button id=prev aria-label="Previous hero">←</button><button id=choose></button><button id=next aria-label="Next hero">→</button></div><div class=heroActions><button id=markDone aria-label="Completed" aria-pressed="false">☐ <span>Completed</span></button><div id="languages"><button data-lang="en">EN</button><button data-lang="it">IT</button></div></div></header>
+<header><div class="brand"><div class="brandLine"><strong>Midway of Madness</strong><b class=level>Difficulty 5</b></div><button id="guideInfo" aria-label="About this guide, sources and progress backup">v52 · Unofficial guide · 26 Dec 2026</button></div><div class="flex heroNav"><button id=prev aria-label="Previous hero">←</button><button id=choose></button><button id=next aria-label="Next hero">→</button></div><div class=heroActions><button id=markDone aria-label="Completed" aria-pressed="false">☐ <span>Completed</span></button><div id="languages"><button data-lang="en">EN</button><button data-lang="it">IT</button></div></div></header>
 <main><section><div class=head><h2 id=heading>Item build</h2></div><div id=roles></div><div id=items></div><div id="shardRow" hidden></div></section><section id="middle"><div class=head><h2>Souvenir augments</h2><button id="souMode" type="button" aria-pressed="false" aria-controls="souvenirs">Alternatives (4)</button><small>Only with this souvenir</small></div><div id=souvenirs></div><div class="augTop flex"><h2>Independent skills · usage / WR</h2><button id=augOpen>Details ↗</button></div><div id="quickAug"></div><div class="skillTitle">Skill order</div><div id="spellFlow" aria-label="Skill order"></div></section>
 <section><div class=head><h2>Pre-game upgrades</h2><label><input id=points type=number min=0 max=146 value=40> pt</label></div><div id=tree></div><div class=foot><div class=flex><b id=spent></b></div><span id=tip></span></div></section></main>
 <dialog id="augBox" aria-labelledby="augTitle"><div class="flex"><b id="augTitle"></b><button onclick="this.closest('dialog').close()">Close</button></div><div id="augBody"></div><button id="info">Sources</button></dialog><dialog id=picker><div class=flex><input id=search placeholder="Search all 31 heroes…" aria-label="Search heroes"><button onclick="picker.close()">Close</button></div><div id="rosterNote"><span>Click $ to mark a hero as unlocked.</span><span id="counts" aria-live="polite"><b id="ownedCount" title="Not completed"></b><span aria-hidden="true">-</span><b id="lockedCount" title="Locked"></b><span aria-hidden="true">-</span><b id="completedCount" title="Completed"></b></span></div><div id=heroes></div></dialog>

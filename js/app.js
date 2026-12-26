@@ -108,7 +108,7 @@ const withScroll=new Set(["Quickening Charm", "Spell Prism", "Fairy's Trinket", 
 const inline50={'Quickening Charm':'Perseverance','Vambrace':'2× Bracer',"Fairy's Trinket":'Fluffy Hat + Mantle of Intelligence',"Specialist's Array":'Blade of Alacrity + Broadsword','Consecrated Wraps':'Vitality Booster + Shawl + Crown','Mage Slayer':'Perseverance + Cloak + Blades of Attack + Orb of Venom','Dagon (Level 5)':'Dagon 1 → 2 → 3 → 4'};
 function item50(x){return '<span>'+(I[x]?pic(x):'')+x+'</span>'}
 function flow50(x){
- return shopping[x].map(y=>inline50[y]?'<span class="before50">('+inline50[y]+' → </span>'+item50(y)+')':item50(y)).join(' <i> + </i> ')
+ return shopping[x].map(y=>inline50[y]?inline50[y].split(' + ').map(item50).join(' <i>+</i> ')+' <i>→</i> '+item50(y):item50(y)).join(' <i>+</i> ')
 }
 function show50(x){
  const box=document.getElementById('recipe50'),steps=document.getElementById('recipeSteps');
@@ -150,7 +150,7 @@ function paintAug(){
  wrap.replaceChildren();
  const core=skill42().slice(0,4),extras=[];focusSou=null;
  const picks=[...core,...extras];
- for(const [ability,label,count,rate,wr,slots] of picks){
+ for(const [ability,label,count,rate,wr] of picks){
  const btn=document.createElement('button'),name=document.createElement('span'),val=document.createElement('b');
  const i=wrap.childElementCount,main=i<core.length;
  const marker=document.createElement('i');
@@ -161,19 +161,13 @@ function paintAug(){
  val.textContent=label.length>44&&parts.length>1?parts[0]+' …':label;btn.classList.toggle('longName',label.length+name.textContent.length>55);
  let z=document.createElement('small');z.textContent=rate+'% · '+wr+'% WR';val.append(z);btn.append(marker);
  btn.append(name,val);wrap.append(btn);
- const hits=els.filter((e,i)=>slots.includes(build[i]));
- btn.title=rate+'% usage · '+wr+'% wins · '+count+' games'+(hits.length?'\nObserved items — '+build.filter(x=>slots.includes(x)).join(', '):'');
+ btn.title=rate+'% usage · '+wr+'% wins · '+count+' games';
  if(!main&&focusSou)btn.title='Requires '+focusSou+' · '+label+' · '+count+' '+rate+' · '+wr+'% wins';
  else btn.title=ability+' · '+label+'\n'+btn.title;
- btn.onmouseenter=btn.onfocus=()=>hits.forEach(e=>e.classList.add('linked'));
- btn.onmouseleave=btn.onblur=()=>hits.forEach(e=>e.classList.remove('linked'));
- btn.onclick=()=>{btn.onblur();augEl('augOpen').click()};
+ btn.onclick=()=>augEl('augOpen').click();
  }
  els.forEach((e,i)=>{
- const linked=picks.filter(r=>r[5].includes(build[i]));
- e.title='Recipe ↗ · '+build[i]+'\n'+(midwayHasOwn(R,build[i])?('Antique · '+build[i]+statText(build[i])+'\n\n'):'')+linked.map(r=>(r[0]==='Other'?'':r[0]+' · ')+r[1]).join('\n');
- e.onmouseenter=()=>[...wrap.children].forEach((el,j)=>el.classList.toggle('linked',linked.includes(picks[j])));
- e.onmouseleave=()=>[...wrap.children].forEach(el=>el.classList.remove('linked'));
+ e.title='Recipe ↗ · '+build[i];
  });
 }
 
