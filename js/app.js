@@ -1,4 +1,5 @@
-Object.assign(uiIT,{"v59 · Unofficial guide · 27 Dec 2026": "v59 · Guida non ufficiale · 27 dic 2026", "D5+ · Hover nodes for WR & pick rate.": "D5+ · Passa sui nodi per WR e pick rate.", "D5+ data · 26 Dec 2026 · Skill order: D5": "Dati D5+ · 26 dic 2026 · Ordine abilità: D5"});
+Object.assign(uiIT,{"D5 is the difficulty. All 31 heroes and 37 retained role builds were reviewed using D5+ winning inventories, item availability, acquisition order and ability mechanics. Item order is curated rather than sorted solely by ownership. Example wins show nearby final inventories, not exact routes. Hover the build role for the rationale. Skill order remains D5 because the aggregate exposes only the leading pick per difficulty.": "D5 indica la difficoltà. Tutti i 31 eroi e le 37 build per ruolo sono stati rivisti usando inventari vincenti D5+, disponibilità degli oggetti, ordine di acquisto e meccaniche delle abilità. L’ordine è ragionato, non basato solo sul possesso. Gli esempi mostrano inventari simili, non percorsi identici. Passa sul ruolo per il motivo delle scelte. L’ordine delle abilità resta D5 perché l’aggregato mostra soltanto la scelta più frequente per difficoltà.", "Pre-game upgrades use D5+ hero-wide node statistics normalized to each hero’s D5 baseline. The planner searches feasible branch depths for the budget. It uses the deepest measured node per branch (100 prior runs), with pick-rate support and guide-defined role compatibility weights to temper rare or unsuitable nodes. Missing nodes add no measured benefit; dashed borders identify them. This is a heuristic, not a predicted win rate; upgrade cohorts overlap and player experience, available points and other choices may confound the association. Role weights are not directly measured. Skill order and Shard timing are estimates. Data are static snapshots.": "Gli upgrade pre-partita usano le statistiche D5+ dell’eroe, normalizzate sulla media D5. Il planner esamina le profondità delle categorie valide per il budget. Usa il nodo misurato più profondo per categoria (100 partite a priori), attenuando i nodi rari o poco adatti al ruolo tramite pick rate e pesi definiti dalla guida. I nodi mancanti non aggiungono benefici misurati; hanno bordi tratteggiati. È un criterio indicativo, non una previsione del win rate: i gruppi si sovrappongono ed esperienza, punti disponibili e altre scelte possono influire. I pesi per ruolo non sono misurati direttamente. Ordine abilità e tempistica Shard sono stime. I dati sono statici.", "Similar winning inventories": "Inventari vincenti simili", "v60 build review and methodology": "Revisione build v60 e metodologia", "Opening pick rate measures selections when offered. The list shows seven opening choices. WR means win rate. Click a souvenir for all its recorded scrolls. A scroll shows picks per offer and WR. Ability upgrades below work independently.": "Il pick rate misura la frequenza di scelta quando viene offerto. La lista mostra sette souvenir iniziali. WR indica il win rate. Clicca un souvenir per tutte le pergamene registrate. Ogni pergamena mostra la frequenza di scelta e WR. Gli augment delle abilità sono indipendenti."});
+Object.assign(uiIT,{"v60 · Unofficial guide · 27 Dec 2026": "v60 · Guida non ufficiale · 27 dic 2026", "D5+ · Hover nodes for WR & pick rate.": "D5+ · Passa sui nodi per WR e pick rate.", "D5+ data · 26 Dec 2026 · Skill order: D5": "Dati D5+ · 26 dic 2026 · Ordine abilità: D5"});
 uiIT['v58 · Unofficial guide · 27 Dec 2026']='v58 · Guida non ufficiale · 27 dic 2026';
 uiIT['Item augments · usage']='Augment oggetto · utilizzo';
 uiIT['v57 · Unofficial guide · 27 Dec 2026']='v57 · Guida non ufficiale · 27 dic 2026';
@@ -115,23 +116,40 @@ function total(){return levels.reduce((a,l,j)=>a+cost(j,l),0)}
 // DotaTrack D5 node data are cumulative: score only the deepest recorded
 // node of each branch to avoid adding the same cohort repeatedly.
 const upgradePrior56=100;
-function branchOptions56(stats,j){
+// Role-aware guide prior. This is not a measured role-specific win rate.
+function branchFit60(heroName,role,j,depth){
+ const physical=role.startsWith('Physical'),hybrid=role.startsWith('Hybrid'),magic=role==='Magic'||role==='Support'||role==='Spell tank';
+ if(j===2)return physical?1.18:hybrid?1.06:magic?.55:heroName==='Axe'?1.0:.82;
+ if(j===3){
+   if(depth===8&&(heroName==='Timbersaw'||heroName==='Axe'))return .32;
+   if(physical)return ({Marci:.55,Sniper:.55,'Troll Warlord':.68,Windranger:.65,Snapfire:.65,Ursa:.78,Kez:.78,Dawnbreaker:.78,'Legion Commander':.78,Mirana:.75,Gyrocopter:.75,Hoodwink:.75,'Arc Warden':.75})[heroName]??.70;
+   return magic?1.10:hybrid?1.0:1.04;
+ }
+ return 1;
+}
+function branchOptions56(stats,j,heroName,role){
  const data=stats.paths[paths[j].toLowerCase()];
  let last=0;
  const options=[{cost:0,score:0,depth:0,missing:0}];
  for(let i=0;i<8;i++){
   const v=data[i];
-  if(v){const [n,pr,wr,norm]=v;last=((norm??wr)-stats.wr)*n/(n+upgradePrior56)}
+  if(v){
+    const [n,pr,wr,norm]=v;
+    const quality=((norm??wr)-stats.wr)*n/(n+upgradePrior56);
+    const support=Math.sqrt(Math.min(1,pr/25));
+    const fit=branchFit60(heroName,role,j,i+1);
+    last=(quality*support+.025*pr)*fit;
+  } else if(i===7&&j===3&&(heroName==='Axe'||heroName==='Timbersaw'))last*=.32;
   options.push({cost:cost(j,i+1),score:last,depth:i+1,missing:v?0:1});
  }
  return options
 }
-function planUpgrades56(stats,limit){
+function planUpgrades56(stats,limit,heroName=hero,role=role42()){
  // Exact budget-constrained search: one prefix of each linear path.
  let dp=new Map([[0,{score:0,missing:0,levels:[]}]]);
  for(let j=0;j<paths.length;j++){
   const next=new Map();
-  for(const [spent,state] of dp)for(const opt of branchOptions56(stats,j)){
+  for(const [spent,state] of dp)for(const opt of branchOptions56(stats,j,heroName,role)){
    const sum=spent+opt.cost;if(sum>limit)continue;
    const candidate={score:state.score+opt.score,missing:state.missing+opt.missing,levels:[...state.levels,opt.depth]};
    const prev=next.get(sum);
@@ -142,7 +160,7 @@ function planUpgrades56(stats,limit){
  // Spend as many of the available points as the prerequisite structure permits.
  return dp.get(Math.max(...dp.keys())).levels
 }
-function suggest(){levels=planUpgrades56(d5().upgradeStats,budget);draw()}
+function suggest(){levels=planUpgrades56(d5().upgradeStats,budget,hero,role42());draw()}
 function upgradeDescription56(name,j,i){
  let [label,c]=T[j*8+i];
  if(name==='Fortune'&&[0,1,2,4,5,6].includes(i))label='Lucky Charm +'+(i<3?4:8)+' Luck';
@@ -190,7 +208,7 @@ function show50(x){
  }
  expand(x);box.showModal();box.scrollTop=0
 }
-const itemAugCandidates55={"Assault Cuirass":["Item Base Stats"],"Battle Fury":["Item Base Stats"],"Butterfly":["Item Base Stats"],"Daedalus":["Item Base Stats"],"Desolator":["Item Base Stats"],"Giant's Ring":["Item Base Stats"],"Hydra's Breath":["Item Base Stats"],"Kaya and Sange":["Item Base Stats"],"Octarine Core":["Item Base Stats"],"Parasma":["Item Base Stats"],"Power Treads":["Item Base Stats"],"Prince's Knife":["Item Base Stats"],"Ristul's Devotion":["Item Base Stats"],"Sange and Yasha":["Item Base Stats"],"Spell Prism":["Item Base Stats"],"Timeless Relic":["Item Base Stats"],"Treads of Ermacor":["Item Base Stats"],"Trident":["Item Base Stats"],"Yasha and Kaya":["Item Base Stats"],"Arcanist's Armor":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Bloodstone":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Crimson Guard":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Mask of Madness":["Item Base Stats","Item Active Ability"],"Mjollnir":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Pipe of Insight":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Satanic":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Shiva's Guard":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Vermillion Robe":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Watcher's Gaze":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Arcane Blink":["Item Active Ability","Item Extra Charge"],"Boots of Bearing":["Item Active Ability","Item Extra Charge"],"Devil's Will":["Item Active Ability","Item Extra Charge"],"Guardian Greaves":["Item Active Ability","Item Extra Charge"],"Havoc Hammer":["Item Active Ability","Item Extra Charge"],"Minotaur Horn":["Item Active Ability","Item Extra Charge"],"Overwhelming Blink":["Item Active Ability","Item Extra Charge"],"Tranquil Boots":["Item Active Ability","Item Extra Charge"],"Trickster Cloak":["Item Active Ability","Item Extra Charge"],"Wand of the Brine":["Item Active Ability","Item Extra Charge"],"Wind Waker":["Item Active Ability","Item Extra Charge"],"Aghanim's Scepter":["Augment Amplifier","Item Base Stats"],"Blink Dagger":["Item Extra Charge"],"Phase Boots":["Item Base Stats","Item Active Ability"],"Sabatons of Mordiggian":["Item Base Stats","Item Active Ability"]};
+const itemAugCandidates55={"Ballista":["Item Base Stats","Item Extra Charge"],"Echo Sabre":["Item Base Stats","Item Extra Charge"],"Assault Cuirass":["Item Base Stats"],"Battle Fury":["Item Base Stats"],"Butterfly":["Item Base Stats"],"Daedalus":["Item Base Stats"],"Desolator":["Item Base Stats"],"Giant's Ring":["Item Base Stats"],"Hydra's Breath":["Item Base Stats"],"Kaya and Sange":["Item Base Stats"],"Octarine Core":["Item Base Stats"],"Parasma":["Item Base Stats"],"Power Treads":["Item Base Stats"],"Prince's Knife":["Item Base Stats"],"Ristul's Devotion":["Item Base Stats"],"Sange and Yasha":["Item Base Stats"],"Spell Prism":["Item Base Stats"],"Timeless Relic":["Item Base Stats"],"Treads of Ermacor":["Item Base Stats"],"Trident":["Item Base Stats"],"Yasha and Kaya":["Item Base Stats"],"Arcanist's Armor":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Bloodstone":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Crimson Guard":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Mask of Madness":["Item Base Stats","Item Active Ability"],"Mjollnir":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Pipe of Insight":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Satanic":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Shiva's Guard":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Vermillion Robe":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Watcher's Gaze":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Arcane Blink":["Item Active Ability","Item Extra Charge"],"Boots of Bearing":["Item Active Ability","Item Extra Charge"],"Devil's Will":["Item Active Ability","Item Extra Charge"],"Guardian Greaves":["Item Active Ability","Item Extra Charge"],"Havoc Hammer":["Item Active Ability","Item Extra Charge"],"Minotaur Horn":["Item Active Ability","Item Extra Charge"],"Overwhelming Blink":["Item Active Ability","Item Extra Charge"],"Tranquil Boots":["Item Active Ability","Item Extra Charge"],"Trickster Cloak":["Item Active Ability","Item Extra Charge"],"Wand of the Brine":["Item Active Ability","Item Extra Charge"],"Wind Waker":["Item Active Ability","Item Extra Charge"],"Aghanim's Scepter":["Augment Amplifier","Item Base Stats"],"Blink Dagger":["Item Extra Charge"],"Phase Boots":["Item Base Stats","Item Active Ability"],"Sabatons of Mordiggian":["Item Base Stats","Item Active Ability"]};
 const itemAugLabels55={'Item Base Stats':'Stat & Passive Bonus','Item Active Ability':'Active Ability Bonus','Item Extra Charge':'Item Extra Charge','Augment Amplifier':'Augment Amplifier'};
 const itemAugEffects55={
  'Item Base Stats':'Improves item stat bonuses and passive ability values (25/50/75/100%).',
@@ -230,16 +248,7 @@ function itemAugNode55(x){
  }
  return wrap
 }
-function prioritizeBuild55(build){
- const out=[...build], scores=d5().items;
- const known=out.map((x,i)=>({x,i,n:Number(scores[x])})).filter(v=>v.i>=2&&Number.isFinite(v.n));
- const ranked=[...known].sort((a,b)=>b.n-a.n||a.i-b.i);
- known.forEach((v,i)=>out[v.i]=ranked[i].x);
- // Keep the original route when an upgrade would be moved ahead of its component.
- const hasPart=(x,y,seen=new Set())=>!seen.has(x)&&(seen.add(x),(shopping[x]||[]).some(z=>z===y||hasPart(z,y,seen)));
- for(let i=2;i<out.length;i++)for(let j=i+1;j<out.length;j++)if(hasPart(out[i],out[j]))return [...build];
- return out
-}
+function prioritizeBuild55(build){return [...build]}
 function flow55(x){
  const parts=shopping[x]||[];
  const seg=parts.map(y=>inline50[y]?inline50[y].split(' + ').map(item50).join(' <i>+</i> ')+' <i>→</i> '+item50(y):item50(y));
@@ -250,11 +259,11 @@ function flow55(x){
 
 function use(i){active=i;let [role,build,hint,games]=W[hero][i];build=prioritizeBuild55(build);H[hero][1]=build;H[hero][2]=build.filter(x=>midwayHasOwn(R,x));
 heading.textContent=i?'Alternative build':'Item build';
-roles.replaceChildren();W[hero].forEach(([name],idx)=>{let b=document.createElement(W[hero].length>1?'button':'b');b.textContent=name;b.className=i===idx?'chosen':'';if(b.tagName==='BUTTON'){b.onclick=()=>use(idx);b.setAttribute('aria-pressed',idx===i)}roles.append(b)});
+roles.replaceChildren();W[hero].forEach(([name,_,note],idx)=>{let b=document.createElement(W[hero].length>1?'button':'b');b.textContent=name;b.title=note;b.className=i===idx?'chosen':'';if(b.tagName==='BUTTON'){b.onclick=()=>use(idx);b.setAttribute('aria-pressed',idx===i)}roles.append(b)});
 items.innerHTML=build.map((x,j)=>'<div class=build>'+pic(x)+'<div>'+(j===1?'<small>First priority after basic boots</small>':'')+x+(midwayHasOwn(R,x)?'<em class="antLabel">Antique</em>':'')+'<div class=steps>'+flow55(x)+'</div></div></div>').join('');
 
 [...items.children].forEach((el,j)=>{el.tabIndex=0;el.setAttribute('role','button');el.onclick=()=>show50(build[j]);el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}};el.append(itemAugNode55(build[j]))});
-records.innerHTML='<h3>'+hero+' · '+role+'</h3>'+games.map(([l,m])=>'<div class=record>Level '+l+' · Match '+m+'</div>').join('');recipes();suggest()}
+records.innerHTML='<h3>'+hero+' · '+role+'</h3><p>'+tr42('Closest winning final inventories (not necessarily exact builds).','Inventari finali vincenti più simili (non necessariamente build identiche).')+'</p>'+games.map(([l,m])=>'<div class=record>Level '+l+' · Match '+m+'</div>').join('');recipes();suggest()}
 function paintAug(){
  const row=augEl('shardRow'),d='5',offer=shardData[H[hero][0]][d];
  row.hidden=!offer||offer[2]<20;
