@@ -259,3 +259,37 @@ header #guideInfo:hover,header #guideInfo:focus-visible{color:var(--mint);text-d
 #recipe50 p{border-bottom:1px solid var(--line);padding-bottom:.8em}
 #recipe50 b{color:var(--mint)}
 #recipe50 img{width:1.75em;height:1.3em;margin-right:.32em}
+
+/* v53: shared and extra skill slots */
+#spellFlow [data-k="W/E"]{background:#163e38;color:var(--mint);font-size:.92em;white-space:nowrap}#spellFlow [data-k="D"]{background:#362c50;color:#dfc0ff}#spellFlow [data-k="F"]{background:#294054;color:#a6e3ff}
+
+/* v55 — compact ingredient flow and item-specific augment advice */
+#items .build {display:grid;grid-template-columns:auto minmax(0,1fr) minmax(96px,29%);gap:.55em;align-items:center}
+#items .build>div:nth-child(2){min-width:0}
+#items .build .steps{line-height:1.26;margin-top:.24em}
+#items .recipeLine55{display:block;color:#b8c8d9;margin-top:.12em}
+#items .recipeLine55 span{white-space:normal;display:inline}
+#items .itemAug55{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:.32em;min-width:0;text-align:right}
+#items .itemAugTag55{display:block;max-width:100%;font-size:.77em;line-height:1.14;border:1px solid #426777;border-radius:4px;padding:.28em .42em;color:#a6e5e2;background:#1a303c;font-weight:650;cursor:help;overflow-wrap:normal}
+#items .itemAugTag55.notMeasured55{border-color:#495361;color:#9daab8;background:#222b36}
+.itemAugHeader55{margin-left:auto;color:#a4bfcd;font-size:.73em;white-space:nowrap}
+#items .build .antLabel{font-size:.65em;margin-left:.4em}
+@media(min-width:901px) and (max-height:800px){#items .build .steps{line-height:1.14;font-size:.78em}#items .recipeLine55{margin-top:0}#items .itemAugTag55{font-size:.73em;padding:.2em .3em}}
+@media(max-width:900px){#items .build{grid-template-columns:auto minmax(0,1fr) minmax(88px,25%)}}
+
+#souvenirs .pairHead abbr:nth-child(3){color:var(--mint);text-decoration:underline;text-underline-offset:.2em}
+
+/* v56 — measured upgrades and community link */
+.brandMeta56{display:flex;align-items:center;gap:.45em;min-width:0;white-space:nowrap}
+.brandMeta56>span,.brandMeta56>a{font-size:.73em;color:#9baec3;line-height:1.28}
+.brandMeta56>a{color:var(--mint);text-decoration:none}
+.brandMeta56>a:is(:hover,:focus-visible){text-decoration:underline}
+.nodebar button.unmeasured56{border-style:dashed}
+#tip{overflow-wrap:anywhere}
+@media(min-width:901px) and (max-width:1150px){.brandMeta56>span,.brandMeta56>a{font-size:.68em}}
+@media(max-width:620px){.brandMeta56>span,.brandMeta56>a{font-size:.68em}.brandMeta56{flex-wrap:wrap;white-space:normal}}
+
+/* v57 — measured item augment pairs */
+#items .itemAugTag55{display:flex;align-items:center;justify-content:space-between;gap:.45em;text-align:left;width:100%;font-size:.76em}
+#items .itemAugTag55>span{min-width:0;overflow-wrap:normal}
+#items .itemAugPct57{white-space:nowrap;margin-left:auto;font-variant-numeric:tabular-nums;color:#effaf8;font-weight:700}

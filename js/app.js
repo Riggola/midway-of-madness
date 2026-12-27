@@ -1,5 +1,12 @@
+uiIT['Item augments · usage']='Augment oggetto · utilizzo';
+uiIT['v57 · Unofficial guide · 27 Dec 2026']='v57 · Guida non ufficiale · 27 dic 2026';
 uiIT['Share of hero wins with this item']='Presenza nelle vittorie dell’eroe, tutti i ruoli';
 Object.assign(uiIT,{"D5 is the difficulty. Each build has a role and example wins. Item percentages refer to all wins for this hero across roles.": "D5 indica la difficoltà. Ogni build ha un ruolo ed esempi di vittorie. Le percentuali degli oggetti si riferiscono a tutte le vittorie di questo eroe, per tutti i ruoli.", "Crumpy shows pick rate when offered. The list shows seven opening choices. WR means win rate. Click a souvenir for all its recorded scrolls. A scroll shows picks per offer and WR. Ability upgrades below work independently.": "Crumpy mostra le scelte sulle offerte. La lista mostra sette scelte iniziali. WR indica le vittorie. Clicca un souvenir per tutte le pergamene registrate. Ogni pergamena mostra scelte sulle offerte e WR. Gli augment delle abilit\u00e0 sotto sono indipendenti.", "D5 ranking by hero = 60% win rate + 40% pick rate (usage for skills). Below 30 scroll picks or skill games, the score is multiplied by count / 30. Crumpy counts are unavailable. No role bonuses. These weights are set by the guide.": "Classifica D5 per eroe = 60% vittorie + 40% scelte (utilizzo per le abilità). Sotto 30 scelte della pergamena o partite con l’abilità, il punteggio viene moltiplicato per il numero di osservazioni diviso 30. Per Crumpy mancano i conteggi. Nessun bonus di ruolo. I pesi sono scelti dalla guida.", "Share of winning runs per item": "Presenza di ogni oggetto nelle vittorie", "D5 \u00b7 Individual items across winning runs": "D5 \u00b7 Singoli oggetti nelle vittorie", "Skill augments \u00b7 usage / WR": "Augment abilit\u00e0 \u00b7 uso / WR", "Scroll \u00b7 pick / WR": "Pergamena \u00b7 scelta / WR", "v42 \u00b7 Unofficial guide \u00b7 26 Dec 2026": "v42 \u00b7 Guida non ufficiale \u00b7 26 dic 2026", "D5 items, souvenirs and scrolls \u00b7 26 Dec 2026 \u00b7 Skills and Shard \u00b7 24 Dec": "Oggetti D5, souvenir e pergamene \u00b7 26 dic 2026 \u00b7 Abilit\u00e0 e Shard \u00b7 24 dic"});
+uiIT["The bottom row shows the most common skill choice at each level on DotaTrack. Hover over a key for the skill name. Keys use the default ability slots; W/E means both Whirling Axes level together. The + sign means bonus attributes. These picks come from different runs. If a skill is unavailable, skip ahead to the next valid choice."]="La riga in basso mostra le scelte più frequenti a ogni livello su DotaTrack. Passa il mouse sul tasto per il nome dell’abilità. I tasti seguono gli slot predefiniti; W/E indica che entrambe le Asce rotanti salgono di livello insieme. Il segno + indica attributi bonus. Le scelte provengono da partite diverse. Se un’abilità non è disponibile, passa alla prossima scelta valida.";
+uiIT["Opening souvenirs are ranked by sample-adjusted win rate, not pick rate. The score is (picks × WR + 50 × hero opening WR) / (picks + 50). Choices with fewer than 30 picks are listed last. The visible WR is the original DotaTrack figure; hover for the score and pick count. Augment rankings are unchanged: 60% WR + 40% pick rate (usage for skills), with a proportional penalty below 30 picks or games. These are guide-defined weights, not a causal estimate."]="I souvenir iniziali sono ordinati per win rate corretto in base al campione, non per pick rate. Il punteggio è (scelte × WR + 50 × WR medio iniziale dell’eroe) / (scelte + 50). Le scelte con meno di 30 selezioni sono in fondo. Il WR visibile è il dato originale di DotaTrack; passa il mouse per punteggio e numero di scelte. La classifica augment resta invariata: 60% WR + 40% pick rate (utilizzo per abilità), con penalità proporzionale sotto 30 scelte o partite. Sono criteri della guida, non stime causali.";
+Object.assign(uiIT,{'Base Stats':'Statistiche','Active Ability':'Abilità attiva','Extra Charge':'Carica extra','Amplifier':'Amplificatore','Item augments':'Augment oggetto','Item Base Stats':'Statistiche e passive','Item Active Ability':'Bonus abilità attiva','Item Extra Charge':'Carica extra','Augment Amplifier':'Amplificatore augment','D5 is the difficulty. Each build has a role and example wins. Boots and first core item are followed by role-specific priorities. When available, remaining items with known shares of hero wins are ordered by that measure without breaking the recipe route.':'D5 indica la difficoltà. Ogni build ha un ruolo ed esempi di vittorie. Dopo stivali e primo oggetto fondamentale seguono le priorità del ruolo. Quando disponibile, gli altri oggetti con presenza nota nelle vittorie sono ordinati secondo quel dato, senza alterare la sequenza delle ricette.'});
+uiIT["Souvenirs and augments are ranked by sample-adjusted win rate, not pick rate. The score is (sample × WR + 50 × baseline WR) / (sample + 50); below 30 observations choices are listed last. The baseline is the hero's opening WR, or the end-of-run WR of the specific souvenir for its linked augments. Displayed WR is the original DotaTrack figure. Item augments show up to two measured choices using 3,196 D5 matches (25–26 Dec 2026, all heroes). The percentage is use among final-inventory holders of this item; hover for the pair WR and counts. We require at least 80 holders, 10 pair uses, at least 2% use, and 25% of the leading direct augment’s use; weak adjusted WR is filtered. Direct choices are ranked by 60% adjusted WR and 40% relative use. Amplifier is conditional and shown only when strongly used or on Aghanim’s Scepter; it never replaces a direct choice. The sample is not the complete DotaTrack archive. These are guide-defined estimates, not causal rankings."]="Souvenir e augment ordinati per win rate corretto in base al campione, non per pick rate. Il punteggio è (campione × WR + 50 × WR di riferimento) / (campione + 50); le scelte sotto 30 osservazioni sono in fondo. Il riferimento è il WR iniziale dell’eroe, oppure il WR di fine partita del singolo souvenir per i relativi augment. Il WR mostrato è quello originale di DotaTrack. Gli augment degli oggetti mostrano fino a due scelte misurate su 3.196 partite D5 (25–26 dic 2026, tutti gli eroi). La percentuale indica l’utilizzo tra i possessori dell’oggetto nell’inventario finale; passa il mouse per WR della coppia e conteggi. Servono almeno 80 possessori, 10 utilizzi, utilizzo del 2% e il 25% rispetto al primo augment diretto; il WR corretto insufficiente viene filtrato. Le scelte dirette sono ordinate per 60% WR corretto e 40% utilizzo relativo. L’amplificatore è condizionale e appare solo se molto usato o su Scettro di Aghanim; non sostituisce le scelte dirette. Il campione non è l’intero archivio DotaTrack. Sono stime della guida, non classifiche causali.";
+Object.assign(uiIT,{"Stat & Passive Bonus": "Statistiche e passive", "Active Ability Bonus": "Bonus abilità attiva", "D5 · Hover nodes for WR & pick rate.": "D5 · Passa sui nodi per WR e pick rate.", "Not enough points. Deselect nodes or increase your budget.": "Punti insufficienti. Deseleziona nodi o aumenta il budget.", "Reddit post": "Post Reddit", "Pre-game upgrades use DotaTrack D5 node statistics for each hero. The planner searches all feasible branch depths for the entered budget. Its priority score sums the sample-adjusted WR differences from the hero average for only the deepest measured node in each branch (100 prior runs). Missing nodes add no measured benefit; dashed borders identify them. The score is a heuristic, not a predicted win rate: upgrade cohorts overlap, and total points, player experience and other choices can confound the association. Statistics are hero-wide, not role-specific. Skill order and Shard timing are estimates. Data are static snapshots.": "Gli upgrade pre-partita usano le statistiche dei nodi D5 di DotaTrack per ciascun eroe. Il planner esamina tutte le profondità delle categorie valide per il budget inserito. Il punteggio somma le differenze di WR corrette per il campione rispetto alla media dell’eroe, considerando solo l’ultimo nodo con dati di ogni categoria (100 partite di riferimento). I nodi senza dati non aggiungono un beneficio statistico e hanno un bordo tratteggiato. È un criterio di priorità, non una previsione di vittoria: i campioni si sovrappongono e il totale dei punti, l’esperienza e altre scelte possono influenzare il risultato. I dati sono per eroe, non per ruolo. L’ordine delle abilità e il timing dello Shard sono stime. I dati sono istantanee statiche."});
 const midwayHasOwn=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
 
 window.__midwayDebug("Main script executing");
@@ -22,20 +29,35 @@ const tr42=(a,b)=>document.documentElement.lang==='it'?b:a;
 const pct42=x=>x+'%';
 const score42=(p,w,n)=>(0.6*w+0.4*p)*(n==null?1:Math.min(1,n/30));
 function role42(){return W[hero][active][0]}
-function ranked42(start){
- let z=d5().sou;
- function score(x){let v=z[x];return start?score42(v.cp,v.cw):score42(v.p,v.w,v.n)}
- return Object.keys(z).filter(x=>!start||Number.isFinite(z[x].cp)&&Number.isFinite(z[x].cw)).sort((a,b)=>score(b)-score(a))
+// Opening souvenir ranking: actual Crumpy picks, not end-of-run ownership.
+const openingPrior54=50, openingMin54=30;
+function openingScore54(v){
+ const n=v.cn, wr=v.cwr;
+ return (n*wr+openingPrior54*d5().openingBaseline)/(n+openingPrior54);
 }
-function upgrades42(x){return [...d5().sou[x].a].sort((a,b)=>score42(b[3],b[4],b[2])-score42(a[3],a[4],a[2]))}
+function ranked42(start){
+ const z=d5().sou;
+ if(!start)return Object.keys(z).sort((a,b)=>score42(z[b].p,z[b].w,z[b].n)-score42(z[a].p,z[a].w,z[a].n));
+ return Object.keys(z).filter(x=>Number.isFinite(z[x].cp)&&Number.isFinite(z[x].cwr)&&Number.isFinite(z[x].cn))
+ .sort((a,b)=>(Number(z[b].cn>=openingMin54)-Number(z[a].cn>=openingMin54))||openingScore54(z[b])-openingScore54(z[a])||z[b].cn-z[a].cn||a.localeCompare(b));
+}
+function openingInfo54(v){
+ const it=document.documentElement.lang==='it', nf=new Intl.NumberFormat(it?'it-IT':'en-US'), pct=new Intl.NumberFormat(it?'it-IT':'en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+ return 'Crumpy · '+tr42('Pick rate','Percentuale scelte')+' '+v.cp+'% · WR '+pct.format(v.cw)+'% · '+nf.format(v.cn)+' '+tr42('picks','scelte')+'\n'+tr42('Adjusted win rate (ranking)','Win rate corretto (classifica)')+': '+pct.format(openingScore54(v))+'%'+(v.cn<openingMin54?' · '+tr42('Low sample (<30 picks)','Campione ridotto (<30 scelte)'):'')+'\n';
+}
+function adjusted55(n,wr,base){return (n*wr+openingPrior54*base)/(n+openingPrior54)}
+function compare55(an,aw,bn,bw,base){return Number(bn>=openingMin54)-Number(an>=openingMin54)||adjusted55(bn,bw,base)-adjusted55(an,aw,base)||bn-an}
+function upgrades42(x){const v=d5().sou[x];return [...v.a].sort((a,b)=>compare55(a[2],a[4],b[2],b[4],v.w))}
+function augScoreText55(n,wr,base){return 'Adjusted WR: '+adjusted55(n,wr,base).toFixed(1)+'%'+(n<openingMin54?' · Low sample (<30 picks)':'')}
 function visibleSouGroups(){return [ranked42(true).slice(0,7)]}
-function desc42(x){let v=d5().sou[x];return (tr42(descriptions[x],descriptionsIT[x])||v.desc||descriptions[x]||x)+'\n\n'+(v.cp!=null?'Crumpy · '+v.cp+'% · '+v.cw+'% WR\n':'')+tr42('End of run','Fine partita')+' · '+v.p+'% · '+v.w+'% WR · '+v.n+' '+tr42('games','partite')+'\n'+upgrades42(x).map(([l,o,t,p,w],i)=>'#'+(i+1)+' '+l+' · '+t+'/'+o+' ('+p+'%) · '+w+'% WR').join('\n')}
+function desc42(x){let v=d5().sou[x];return (tr42(descriptions[x],descriptionsIT[x])||v.desc||descriptions[x]||x)+'\n\n'+(v.cn!=null?openingInfo54(v):'')+tr42('End of run','Fine partita')+' · '+v.p+'% · '+v.w+'% WR · '+v.n+' '+tr42('games','partite')+'\n'+upgrades42(x).map(([l,o,t,p,w],i)=>'#'+(i+1)+' '+l+' · '+t+'/'+o+' ('+p+'%) · '+w+'% WR · '+augScoreText55(t,w,v.w)).join('\n')}
 function statText(x){return ''}
 function recipes(){
  let groups=visibleSouGroups();souvenirs.replaceChildren();
  groups.forEach((g,j)=>{
  let box=document.createElement('div');box.className='group';souvenirs.append(box);
- let head=document.createElement('strong');head.className='pairHead';const labels=tr42('<abbr title="How often players chose it when offered">Pick Rate</abbr><abbr title="Games won after choosing it">Win Rate</abbr>','<abbr title="Quante volte è stato scelto quando offerto">Scelte</abbr><abbr title="Percentuale di partite vinte dopo la scelta">Vittorie</abbr>');head.innerHTML='<span>Souvenir</span>'+labels+'<span>Augment</span>'+labels;box.append(head);
+ let head=document.createElement('strong');head.className='pairHead';const labels=tr42('<abbr title="How often players chose it when offered">Pick Rate</abbr><abbr title="Games won after choosing it">Win Rate</abbr>','<abbr title="Quante volte è stato scelto quando offerto">Scelte</abbr><abbr title="Percentuale di partite vinte dopo la scelta">Vittorie</abbr>');const souLabels=labels.replace(/title="[^"]+">(?:Win Rate|Vittorie)/, 'title="'+tr42('Actual win rate. Sorted by sample-adjusted WR; hover for picks and score.','WR reale. Ordinamento per WR corretto; passa il mouse per scelte e punteggio.')+'">'+tr42('Win Rate','Vittorie'));
+ head.innerHTML='<span>Souvenir</span>'+souLabels+'<span>Augment</span>'+labels;box.append(head);
  for(let [i,x] of g.entries()){
  let v=d5().sou[x],a=upgrades42(x)[0],el=document.createElement('div');el.className='pick';el.tabIndex=0;el.setAttribute('role','button');
  el.innerHTML='<span class=num></span>'+(I[x]?pic(x):'<span class=fallback></span>')+'<span class=souName></span><span class=souArrow></span><span class=souUpgrade></span>';
@@ -50,7 +72,7 @@ function recipes(){
  const rank=document.createElement('i');rank.textContent='#'+(idx+1);
  const name=document.createElement('span');name.textContent=l[0].toUpperCase()+l.slice(1);
  const nums=document.createElement('small');nums.textContent=p+'%';const win=document.createElement('small');win.textContent=w+'%';
- line.append(rank,name,nums,win);linked.append(line)
+ line.title=l+' · '+t+' picks / '+o+' offers · '+w+'% WR\n'+augScoreText55(t,w,v.w);line.append(rank,name,nums,win);linked.append(line)
  }
  el.onmouseenter=el.onfocus=()=>{bubble.firstChild.textContent=x;bubble.lastChild.textContent=desc42(x);bubble.hidden=false;let r=el.getBoundingClientRect();bubble.style.left=Math.max(4,Math.min(innerWidth-bubble.offsetWidth-5,r.left))+'px';bubble.style.top=Math.max(4,Math.min(innerHeight-bubble.offsetHeight-5,r.bottom+4))+'px'};
  el.onmouseleave=el.onblur=hideSou;el.onclick=()=>{hideSou();focusSou=x;showAugs();augBox.showModal();augBox.scrollTop=0};el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}};box.append(el)
@@ -59,8 +81,7 @@ function recipes(){
 }
 function skill42(){
  let [s,t]=augData[H[hero][0]]['5'],all=[...s,...t].filter(a=>a[0]!=='Other');
- function score([name,l,n,p,w]){return score42(p,w,n)}
- return all.sort((a,b)=>score(b)-score(a))
+ return all.sort((a,b)=>compare55(a[2],a[4],b[2],b[4],d5().openingBaseline))
 }
 function showAugs(allSou=false){
  const body=augBody;body.replaceChildren();augTitle.textContent=hero+' · '+tr42('Details','Dettagli');
@@ -73,11 +94,11 @@ function showAugs(allSou=false){
  add('p',tr42('Only use a linked scroll if you own its souvenir. Pick #1 first within that souvenir. Scroll figures show choices / offers and win rate.','Scegli una pergamena collegata solo se hai il souvenir. Preferisci la #1 di quel souvenir. I dati indicano scelte / offerte e percentuale di vittorie.'));
  if(!allSou){
  add('h3',tr42('Ability upgrades · independent of souvenirs','Abilità · indipendenti dai souvenir'));
- skill42().forEach(([a,l,n,p,w],i)=>add('p','#'+(i+1)+' '+a+' · '+l+' — '+p+'% · '+w+'% WR · '+n));
+ skill42().forEach(([a,l,n,p,w],i)=>{const e=add('p','#'+(i+1)+' '+a+' · '+l+' — '+p+'% · '+w+'% WR · '+n);e.title=augScoreText55(n,w,d5().openingBaseline)});
  }
  add('h3',tr42('All Crumpy choices · pick / WR','Tutte le scelte di Crumpy · scelta / WR'));
  for(let x of ranked42(true)){
- let v=d5().sou[x],r=add('details','');let title=document.createElement('summary');title.textContent=x+' · '+v.cp+'% · '+v.cw+'% WR';title.insertAdjacentHTML("afterbegin",pic(x)+" ");r.append(title);let p=document.createElement('p');p.style.whiteSpace='pre-line';p.textContent=desc42(x);r.append(p)
+ let v=d5().sou[x],r=add('details','');let title=document.createElement('summary');title.textContent=x+' · '+v.cp+'% · '+v.cw+'% WR · '+v.cn.toLocaleString(document.documentElement.lang)+' '+tr42('picks','scelte')+(v.cn<openingMin54?' · '+tr42('Low sample','Campione ridotto'):'');title.insertAdjacentHTML("afterbegin",pic(x)+" ");r.append(title);let p=document.createElement('p');p.style.whiteSpace='pre-line';p.textContent=desc42(x);r.append(p)
  }
 }
 souMode.textContent='All';uiIT['All']='Tutti';souMode.onclick=()=>{focusSou=null;showAugs(true);augBox.showModal();augBox.scrollTop=0};
@@ -86,21 +107,65 @@ augEl('augOpen').onclick=()=>{focusSou=null;showAugs();augBox.showModal();augBox
 shopping['Ballista']=R.Ballista;shopping['Echo Sabre']=['Ogre Axe','Oblivion Staff'];
 function cost(j,l){return T.slice(j*8,j*8+l).reduce((a,t)=>a+t[1],0)}
 function total(){return levels.reduce((a,l,j)=>a+cost(j,l),0)}
-function suggest(){levels=paths.map(()=>0);let role=role42(), first=[];
-const profiles={
-'Tank':[[4,3],[1,6],[0,6],[4,6],[3,4],[1,8],[3,6]],
-'Spell tank':[[4,3],[3,4],[1,6],[3,6],[4,6],[3,8]],
-'Magic':[[3,4],[1,6],[3,6],[0,4],[3,8],[4,3]],
-'Support':[[3,4],[1,6],[5,5],[4,3],[3,6],[5,8],[1,8]],
-'Control':[[3,4],[4,3],[3,6],[0,5],[1,6],[4,6]],
-'Hybrid':[[2,3],[3,4],[0,5],[3,6],[2,6]],
-'Hybrid attacks':[[2,3],[3,2],[2,6],[0,5],[3,5],[2,8]]};
-let seq=profiles[role]||[[2,3],[0,5],[2,6],[4,3],[2,8],[5,8]];
-if(hero==='Axe')seq=[[4,3],[1,6],[3,4],[3,6],[4,6],[3,8]];
-for(let [j,v] of [[0,3],[1,4],[5,4],[7,3],...seq])for(let i=0;i<v;i++)first.push(j*8+i);
-let order=[...new Set([...first,...H[hero][3]])];
-for(let k of order){let j=k>>3;if(levels[j]===k%8&&total()+T[k][1]<=budget)levels[j]++}draw()}
-function draw(){tree.innerHTML='';paths.forEach((name,j)=>{let l=levels[j],d=document.createElement('div');d.className='branch';d.innerHTML='<div class=flex><b>'+name+'</b><span>'+cost(j,l)+' pt</span></div><div class=nodebar></div>';for(let i=0;i<8;i++){let [label,c]=T[j*8+i],b=document.createElement('button');b.textContent=c;b.className=i<l?'on':'';b.setAttribute('aria-pressed',i<l);b.title=name+' · '+label+' ('+c+' pt)';b.setAttribute('aria-label',b.title);b.onmouseenter=b.onfocus=()=>tip.textContent=original.get(b)?.title?.en||b.title;b.onclick=()=>{let v=i<l?i:i+1;if(total()-cost(j,l)+cost(j,v)>budget){tip.textContent='Not enough points. Clear nodes or increase your budget.';return}levels[j]=v;draw();tip.textContent=original.get(b)?.title?.en||b.title};d.lastChild.append(b)}tree.append(d)});spent.textContent=total()+' / '+budget+' pt';tip.textContent='Hover over a node to see its bonus.'}
+// DotaTrack D5 node data are cumulative: score only the deepest recorded
+// node of each branch to avoid adding the same cohort repeatedly.
+const upgradePrior56=100;
+function branchOptions56(stats,j){
+ const data=stats.paths[paths[j].toLowerCase()];
+ let last=0;
+ const options=[{cost:0,score:0,depth:0,missing:0}];
+ for(let i=0;i<8;i++){
+  const v=data[i];
+  if(v){const [n,pr,wr]=v;last=(wr-stats.wr)*n/(n+upgradePrior56)}
+  options.push({cost:cost(j,i+1),score:last,depth:i+1,missing:v?0:1});
+ }
+ return options
+}
+function planUpgrades56(stats,limit){
+ // Exact budget-constrained search: one prefix of each linear path.
+ let dp=new Map([[0,{score:0,missing:0,levels:[]}]]);
+ for(let j=0;j<paths.length;j++){
+  const next=new Map();
+  for(const [spent,state] of dp)for(const opt of branchOptions56(stats,j)){
+   const sum=spent+opt.cost;if(sum>limit)continue;
+   const candidate={score:state.score+opt.score,missing:state.missing+opt.missing,levels:[...state.levels,opt.depth]};
+   const prev=next.get(sum);
+   if(!prev||candidate.score>prev.score+1e-9||(Math.abs(candidate.score-prev.score)<1e-9&&candidate.missing<prev.missing))next.set(sum,candidate);
+  }
+  dp=next;
+ }
+ // Spend as many of the available points as the prerequisite structure permits.
+ return dp.get(Math.max(...dp.keys())).levels
+}
+function suggest(){levels=planUpgrades56(d5().upgradeStats,budget);draw()}
+function upgradeDescription56(name,j,i){
+ let [label,c]=T[j*8+i];
+ if(name==='Fortune'&&[0,1,2,4,5,6].includes(i))label='Lucky Charm +'+(i<3?4:8)+' Luck';
+ if(name==='Power'&&i===3)label='Starting Augment (random Common)';
+ if(name==='Power'&&(i===5||i===7))label='Starting Augment Upgrade (+1 rarity)';
+ const v=d5().upgradeStats.paths[name.toLowerCase()][i];
+ const details=v?' · PR '+v[1].toFixed(1)+'% · WR '+v[2].toFixed(1)+'% · '+v[0].toLocaleString('en-US')+' runs':' · No D5 node data';
+ return name+' '+(i+1)+' · '+label+' ('+c+' pt)'+details
+}
+function draw(){
+ tree.replaceChildren();
+ paths.forEach((name,j)=>{
+  const l=levels[j],d=document.createElement('div');d.className='branch';
+  d.innerHTML='<div class=flex><b>'+name+'</b><span>'+cost(j,l)+' pt</span></div><div class=nodebar></div>';
+  for(let i=0;i<8;i++){
+   const b=document.createElement('button'),v=d5().upgradeStats.paths[name.toLowerCase()][i];
+   b.textContent=T[j*8+i][1];b.className=i<l?'on':'';
+   if(!v)b.classList.add('unmeasured56');
+   b.setAttribute('aria-pressed',String(i<l));b.title=upgradeDescription56(name,j,i);b.setAttribute('aria-label',b.title);
+   b.onmouseenter=b.onfocus=()=>tip.textContent=original.get(b)?.title?.en||b.title;
+   b.onclick=()=>{const v=i<l?i:i+1;if(total()-cost(j,l)+cost(j,v)>budget){tip.textContent='Not enough points. Deselect nodes or increase your budget.';return}const description=original.get(b)?.title?.en||b.title;levels[j]=v;draw();tip.textContent=description};
+   d.lastChild.append(b)
+  }
+  tree.append(d)
+ });
+ spent.textContent=total()+' / '+budget+' pt';tip.textContent='D5 · Hover nodes for WR & pick rate.';
+}
+
 let active=0;
 
 Object.assign(uiIT,{'Recipe':'Ricetta','Buy directly':'Acquisto diretto'});
@@ -120,12 +185,70 @@ function show50(x){
  }
  expand(x);box.showModal();box.scrollTop=0
 }
-function use(i){active=i;let [role,build,hint,games]=W[hero][i];H[hero][1]=build;H[hero][2]=build.filter(x=>midwayHasOwn(R,x));
+const itemAugCandidates55={"Assault Cuirass":["Item Base Stats"],"Battle Fury":["Item Base Stats"],"Butterfly":["Item Base Stats"],"Daedalus":["Item Base Stats"],"Desolator":["Item Base Stats"],"Giant's Ring":["Item Base Stats"],"Hydra's Breath":["Item Base Stats"],"Kaya and Sange":["Item Base Stats"],"Octarine Core":["Item Base Stats"],"Parasma":["Item Base Stats"],"Power Treads":["Item Base Stats"],"Prince's Knife":["Item Base Stats"],"Ristul's Devotion":["Item Base Stats"],"Sange and Yasha":["Item Base Stats"],"Spell Prism":["Item Base Stats"],"Timeless Relic":["Item Base Stats"],"Treads of Ermacor":["Item Base Stats"],"Trident":["Item Base Stats"],"Yasha and Kaya":["Item Base Stats"],"Arcanist's Armor":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Bloodstone":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Crimson Guard":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Mask of Madness":["Item Base Stats","Item Active Ability"],"Mjollnir":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Pipe of Insight":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Satanic":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Shiva's Guard":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Vermillion Robe":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Watcher's Gaze":["Item Base Stats","Item Active Ability","Item Extra Charge"],"Arcane Blink":["Item Active Ability","Item Extra Charge"],"Boots of Bearing":["Item Active Ability","Item Extra Charge"],"Devil's Will":["Item Active Ability","Item Extra Charge"],"Guardian Greaves":["Item Active Ability","Item Extra Charge"],"Havoc Hammer":["Item Active Ability","Item Extra Charge"],"Minotaur Horn":["Item Active Ability","Item Extra Charge"],"Overwhelming Blink":["Item Active Ability","Item Extra Charge"],"Tranquil Boots":["Item Active Ability","Item Extra Charge"],"Trickster Cloak":["Item Active Ability","Item Extra Charge"],"Wand of the Brine":["Item Active Ability","Item Extra Charge"],"Wind Waker":["Item Active Ability","Item Extra Charge"],"Aghanim's Scepter":["Augment Amplifier","Item Base Stats"],"Blink Dagger":["Item Extra Charge"],"Phase Boots":["Item Base Stats","Item Active Ability"],"Sabatons of Mordiggian":["Item Base Stats","Item Active Ability"]};
+const itemAugLabels55={'Item Base Stats':'Stat & Passive Bonus','Item Active Ability':'Active Ability Bonus','Item Extra Charge':'Item Extra Charge','Augment Amplifier':'Augment Amplifier'};
+const itemAugEffects55={
+ 'Item Base Stats':'Improves item stat bonuses and passive ability values (25/50/75/100%).',
+ 'Item Active Ability':'Improves the values of the active ability (30/55/80/105%).',
+ 'Item Extra Charge':'Adds an extra charge to a supported ability or effect.',
+ 'Augment Amplifier':'Improves other augments on this item (0/15/25/35%); valuable only with other useful augments.'
+};
+const itemAugEffectsIT55={
+ 'Item Base Stats':'Aumenta statistiche e valori delle passive dell’oggetto (25/50/75/100%).',
+ 'Item Active Ability':'Aumenta i valori dell’abilità attiva (30/55/80/105%).',
+ 'Item Extra Charge':'Aggiunge una carica a un’abilità o effetto compatibile.',
+ 'Augment Amplifier':'Potenzia gli altri augment dell’oggetto (0/15/25/35%); utile solo con altri augment validi.'
+};
+// Observed pair-level D5 stats, pooled across heroes. Filter weak evidence before ranking.
+function itemAugRanking55(x){
+ const d=itemPairs57.items[x];if(!d||d.n<80)return [];
+ const base=100*d.wins/d.n;
+ const allowed=itemAugCandidates55[x]||[];
+ const measured=Object.entries(d.a).map(([name,[n,wins]])=>({name,n,wins,p:100*n/d.n,w:n?100*wins/n:0,adj:(100*wins+50*base)/(n+50)}));
+ // A frequently socketed extra charge can also affect a passive proc with charges (e.g. Parasma).
+ const direct=measured.filter(a=>a.name!=='Augment Amplifier'&&a.n>=10&&a.p>=2&&a.adj>=base-5&&(allowed.includes(a.name)||(a.name==='Item Extra Charge'&&a.p>=10)));
+ const maxP=Math.max(0,...direct.map(a=>a.p));
+ const ranked=direct.filter(a=>a.p>=maxP*.25).sort((a,b)=>(.6*b.adj+.4*100*b.p/maxP)-(.6*a.adj+.4*100*a.p/maxP)||b.n-a.n);
+ // Amplifier is conditional: it boosts existing augments, so never displace a useful direct option.
+ const amp=measured.find(a=>a.name==='Augment Amplifier');
+ if(ranked.length<2&&amp&&amp.n>=10&&amp.adj>=base-5&&((ranked.length&&amp.p>=10)||x==="Aghanim's Scepter"&&amp.p>=2))ranked.push(amp);
+ return ranked.slice(0,2).map(a=>({...a,total:d.n,base}));
+}
+function itemAugNode55(x){
+ const wrap=document.createElement('div');wrap.className='itemAug55';
+ for(const a of itemAugRanking55(x)){
+  const el=document.createElement('span');el.className='itemAugTag55';
+  const label=document.createElement('span');label.textContent=itemAugLabels55[a.name];
+  const pct=document.createElement('b');pct.className='itemAugPct57';pct.textContent=a.p.toFixed(1)+'%';el.append(label,pct);
+  el.title=a.name+'\n'+itemAugEffects55[a.name]+'\nD5 item-specific pick rate: '+a.p.toFixed(1)+'% ('+a.n.toLocaleString('en-US')+' / '+a.total.toLocaleString('en-US')+' item holders)\nPair WR: '+a.w.toFixed(1)+'% ('+a.wins.toLocaleString('en-US')+' wins)\nAdjusted WR: '+a.adj.toFixed(1)+'%\nAll heroes · '+itemPairs57.matches.toLocaleString('en-US')+' D5 matches · '+itemPairs57.dates+'\nObserved final inventories; not a causal win-rate estimate.';
+  wrap.append(el)
+ }
+ return wrap
+}
+function prioritizeBuild55(build){
+ const out=[...build], scores=d5().items;
+ const known=out.map((x,i)=>({x,i,n:Number(scores[x])})).filter(v=>v.i>=2&&Number.isFinite(v.n));
+ const ranked=[...known].sort((a,b)=>b.n-a.n||a.i-b.i);
+ known.forEach((v,i)=>out[v.i]=ranked[i].x);
+ // Keep the original route when an upgrade would be moved ahead of its component.
+ const hasPart=(x,y,seen=new Set())=>!seen.has(x)&&(seen.add(x),(shopping[x]||[]).some(z=>z===y||hasPart(z,y,seen)));
+ for(let i=2;i<out.length;i++)for(let j=i+1;j<out.length;j++)if(hasPart(out[i],out[j]))return [...build];
+ return out
+}
+function flow55(x){
+ const parts=shopping[x]||[];
+ const seg=parts.map(y=>inline50[y]?inline50[y].split(' + ').map(item50).join(' <i>+</i> ')+' <i>→</i> '+item50(y):item50(y));
+ // 2 or 3 compact ingredient lines; four components grouped 2 + 2.
+ const rows=seg.length===4?[seg.slice(0,2),seg.slice(2)]:seg.length>4?[seg.slice(0,2),seg.slice(2,4),seg.slice(4)]:seg.map(v=>[v]);
+ return rows.map(row=>'<div class="recipeLine55">'+row.join(' <i>+</i> ')+'</div>').join('');
+}
+
+function use(i){active=i;let [role,build,hint,games]=W[hero][i];build=prioritizeBuild55(build);H[hero][1]=build;H[hero][2]=build.filter(x=>midwayHasOwn(R,x));
 heading.textContent=i?'Alternative build':'Item build';
 roles.replaceChildren();W[hero].forEach(([name],idx)=>{let b=document.createElement(W[hero].length>1?'button':'b');b.textContent=name;b.className=i===idx?'chosen':'';if(b.tagName==='BUTTON'){b.onclick=()=>use(idx);b.setAttribute('aria-pressed',idx===i)}roles.append(b)});
-items.innerHTML=build.map((x,j)=>'<div class=build>'+pic(x)+'<div>'+(j===1?'<small>First priority after basic boots</small>':'')+x+(midwayHasOwn(R,x)?'<em class="antLabel">Antique</em>':'')+'<div class=steps>'+flow50(x)+'</div></div></div>').join('');
+items.innerHTML=build.map((x,j)=>'<div class=build>'+pic(x)+'<div>'+(j===1?'<small>First priority after basic boots</small>':'')+x+(midwayHasOwn(R,x)?'<em class="antLabel">Antique</em>':'')+'<div class=steps>'+flow55(x)+'</div></div></div>').join('');
 
-[...items.children].forEach((el,j)=>{el.tabIndex=0;el.setAttribute('role','button');el.onclick=()=>show50(build[j]);el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}};let pct=d5().items[build[j]];if(pct){let z=document.createElement('span');z.className='share42';z.textContent=pct+'%';z.title='Share of hero wins with this item';el.append(z)}});
+[...items.children].forEach((el,j)=>{el.tabIndex=0;el.setAttribute('role','button');el.onclick=()=>show50(build[j]);el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}};el.append(itemAugNode55(build[j]))});
 records.innerHTML='<h3>'+hero+' · '+role+'</h3>'+games.map(([l,m])=>'<div class=record>Level '+l+' · Match '+m+'</div>').join('');recipes();suggest()}
 function paintAug(){
  const row=augEl('shardRow'),d='5',offer=shardData[H[hero][0]][d];
@@ -145,7 +268,7 @@ function paintAug(){
  col.title='Level '+(i+1)+' · '+name;col.setAttribute('aria-label',col.title);
  col.textContent=i+1;letter.dataset.k=key;letter.textContent=key;col.append(letter);flow.append(col)
  });
- const k=H[hero][0],level='5',[skills,other,sou]=augData[k][level],build=W[hero][active][1];
+ const k=H[hero][0],level='5',[skills,other,sou]=augData[k][level],build=H[hero][1];
  const wrap=augEl('quickAug'),els=[...items.querySelectorAll('.build')];
  wrap.replaceChildren();
  const core=skill42().slice(0,4),extras=[];focusSou=null;
@@ -161,7 +284,7 @@ function paintAug(){
  val.textContent=label.length>44&&parts.length>1?parts[0]+' …':label;btn.classList.toggle('longName',label.length+name.textContent.length>55);
  let z=document.createElement('small');z.textContent=rate+'% · '+wr+'% WR';val.append(z);btn.append(marker);
  btn.append(name,val);wrap.append(btn);
- btn.title=rate+'% usage · '+wr+'% wins · '+count+' games';
+ btn.title=rate+'% usage · '+wr+'% wins · '+count+' games\n'+augScoreText55(count,wr,d5().openingBaseline);
  if(!main&&focusSou)btn.title='Requires '+focusSou+' · '+label+' · '+count+' '+rate+' · '+wr+'% wins';
  else btn.title=ability+' · '+label+'\n'+btn.title;
  btn.onclick=()=>augEl('augOpen').click();
@@ -261,6 +384,10 @@ function translatedGame(en,node,attr){
  if(!el)return translated(en);
  // The shop, souvenir and augment catalogue keys always remain English internally.
  if(el.closest('#souvenirs,#souTip,#augBody'))return en;
+ if(el.closest('.itemAugTag55')&&attr==='title'){
+  const lines=en.split('\n');if(itemAugEffectsIT55[lines[0]])lines[1]=itemAugEffectsIT55[lines[0]];
+  return lines.join('\n').replace('D5 item-specific pick rate:','Utilizzo D5 sul singolo oggetto:').replace(' item holders',' possessori').replace('Pair WR:','WR della combinazione:').replace(' wins',' vittorie').replace('All heroes','Tutti gli eroi').replace(' D5 matches',' partite D5').replace('Dec 2026','dic 2026').replace('Observed final inventories; not a causal win-rate estimate.','Inventari finali osservati; non è una stima causale.').replace('D5 hero-wide WR:','WR D5 generale per l’eroe:').replace('Adjusted WR:','WR corretto:').replace(' games',' partite').replace('Among the most common host items.','Tra gli oggetti che più spesso ospitano questo augment.').replace('No published socketed WR for this hero.','WR di utilizzo non pubblicato per questo eroe.').replace('Not a win rate for this item–augment pair.','Non è il win rate della coppia oggetto–augment.');
+ }
  let out=en;
  if(el.closest('#souTip > span')){
   for(const [key,d] of Object.entries(descriptions)){if(en.startsWith(d)){out=descriptionsIT[key]+en.slice(d.length);break}}
@@ -317,7 +444,7 @@ function translated(v){
  if(key.startsWith('Mark as incomplete: '))return key.replace('Mark as incomplete: ','Togli la spunta: ');
  if(midwayHasOwn(uiIT,key))return v.replace(key,uiIT[key]);
  if(key.startsWith('DotaTrack · Ability score'))return 'DotaTrack · Punteggio = utilizzo × (percentuale di vittorie + 10) × partite / (partite + 100). I souvenir sono separati perché i campioni differiscono. I dati riguardano il singolo augment. I campioni piccoli sono meno affidabili.';
- return v.replace(/^Not completed · /,'Non completati · ').replace(/^Completed · /,'Completati · ').replace(/^Locked · /,'Da comprare · ').replace(/ Not completed$/,' Non completati').replace(/ completed$/,' completati').replace(/^Only · /,'Solo · ').replace(/^Mark (.*) as unlocked$/,'Segna $1 come acquistato').replace('No recorded augment. Show fallbacks','Nessun dato. Mostra alternative').replace('In this build ·','Nella build ·').replace('Level ','Livello ').replace('Difficulty 5','Difficoltà 5').replace('% wins in ','% vittorie su ').replace('% wins','% vittorie').replace('% usage','% utilizzo').replace(/ games\b/g,' partite').replace(/ picks$/,' scelte').replace('Observed items','Oggetti osservati').replace('Requires ','Richiede ').replace('Picked in ','Scelto nel ').replace('% of offers','% delle offerte').replace('Win rate with Shard','Vittorie con Shard').replace('Take the first offer you can afford.','Prendilo alla prima offerta se hai oro sufficiente.').replace('Buy your first core item after boots, then take the next offer.','Dopo gli stivali acquista il primo oggetto principale, poi prendi lo Shard alla prossima offerta.').replace('Priority is based on pick rate for this hero. DotaTrack does not specify a stage.','Priorità stimata in base alle scelte per eroe. DotaTrack non specifica lo stage.');
+ return v.replace('No D5 node data','Dati D5 non disponibili').replace(/ runs\b/g,' partite').replace('Adjusted WR:','WR corretto:').replace('Low sample (<30 picks)','Campione ridotto (<30 scelte)').replace(/^Not completed · /,'Non completati · ').replace(/^Completed · /,'Completati · ').replace(/^Locked · /,'Da comprare · ').replace(/ Not completed$/,' Non completati').replace(/ completed$/,' completati').replace(/^Only · /,'Solo · ').replace(/^Mark (.*) as unlocked$/,'Segna $1 come acquistato').replace('No recorded augment. Show fallbacks','Nessun dato. Mostra alternative').replace('In this build ·','Nella build ·').replace('Level ','Livello ').replace('Difficulty 5','Difficoltà 5').replace('% wins in ','% vittorie su ').replace('% wins','% vittorie').replace('% usage','% utilizzo').replace(/ games\b/g,' partite').replace(/ picks$/,' scelte').replace('Observed items','Oggetti osservati').replace('Requires ','Richiede ').replace('Picked in ','Scelto nel ').replace('% of offers','% delle offerte').replace('Win rate with Shard','Vittorie con Shard').replace('Take the first offer you can afford.','Prendilo alla prima offerta se hai oro sufficiente.').replace('Buy your first core item after boots, then take the next offer.','Dopo gli stivali acquista il primo oggetto principale, poi prendi lo Shard alla prossima offerta.').replace('Priority is based on pick rate for this hero. DotaTrack does not specify a stage.','Priorità stimata in base alle scelte per eroe. DotaTrack non specifica lo stage.');
 }
 function translateNode(node){
  if(node.nodeType===1){
