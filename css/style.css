@@ -310,3 +310,12 @@ header #guideInfo:hover,header #guideInfo:focus-visible{color:var(--mint);text-d
 #items .vambracePair62,#recipe50 .vambracePair62{display:inline-flex!important;align-items:center;gap:.12em;white-space:nowrap;vertical-align:middle}
 #items .build .steps .vambracePair62 img{width:1.75em;height:1.28em;vertical-align:middle;margin:0}
 #recipe50 .vambracePair62 img{width:2.1em;height:1.53em;vertical-align:middle;margin:0}
+
+/* v64: a prominent recommendation before the item sequence. */
+#shardRow:not([hidden]){flex:none;margin:.25em 0 .30em;padding:.40em .55em;font-size:.92em;min-height:2.5em;background:#1a3043;border-color:#416580;color:#c1e3ff}
+#shardRow.high:not([hidden]){background:#25392f;border-color:#698b73;color:#d9f4e1}
+#shardRow b{font-weight:750}
+#shardRow span{font-weight:650;font-size:.95em}
+#shardRow img{flex:none;width:2.3em;height:1.67em}
+#shardRow:focus-visible,#shardRow:hover{border-color:var(--mint);outline:none}
+@media(min-width:901px) and (max-height:750px){#shardRow:not([hidden]){font-size:.82em;min-height:2.2em;padding:.22em .4em}}
