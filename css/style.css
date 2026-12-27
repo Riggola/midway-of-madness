@@ -293,3 +293,6 @@ header #guideInfo:hover,header #guideInfo:focus-visible{color:var(--mint);text-d
 #items .itemAugTag55{display:flex;align-items:center;justify-content:space-between;gap:.45em;text-align:left;width:100%;font-size:.76em}
 #items .itemAugTag55>span{min-width:0;overflow-wrap:normal}
 #items .itemAugPct57{white-space:nowrap;margin-left:auto;font-variant-numeric:tabular-nums;color:#effaf8;font-weight:700}
+
+/* v58 — opening souvenir priority uses both displayed metrics */
+#souvenirs .pairHead abbr:nth-child(2),#souvenirs .pairHead abbr:nth-child(3){color:var(--mint);text-decoration:underline;text-underline-offset:.2em}
