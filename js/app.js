@@ -1,5 +1,5 @@
 Object.assign(uiIT,{"D5 is the difficulty. All 31 heroes and 37 retained role builds were reviewed using D5+ winning inventories, item availability, acquisition order and ability mechanics. Item order is curated rather than sorted solely by ownership. Example wins show nearby final inventories, not exact routes. Hover the build role for the rationale. Skill order remains D5 because the aggregate exposes only the leading pick per difficulty.": "D5 indica la difficoltà. Tutti i 31 eroi e le 37 build per ruolo sono stati rivisti usando inventari vincenti D5+, disponibilità degli oggetti, ordine di acquisto e meccaniche delle abilità. L’ordine è ragionato, non basato solo sul possesso. Gli esempi mostrano inventari simili, non percorsi identici. Passa sul ruolo per il motivo delle scelte. L’ordine delle abilità resta D5 perché l’aggregato mostra soltanto la scelta più frequente per difficoltà.", "Pre-game upgrades use D5+ hero-wide node statistics normalized to each hero’s D5 baseline. The planner searches feasible branch depths for the budget. It uses the deepest measured node per branch (100 prior runs), with pick-rate support and guide-defined role compatibility weights to temper rare or unsuitable nodes. Missing nodes add no measured benefit; dashed borders identify them. This is a heuristic, not a predicted win rate; upgrade cohorts overlap and player experience, available points and other choices may confound the association. Role weights are not directly measured. Skill order and Shard timing are estimates. Data are static snapshots.": "Gli upgrade pre-partita usano le statistiche D5+ dell’eroe, normalizzate sulla media D5. Il planner esamina le profondità delle categorie valide per il budget. Usa il nodo misurato più profondo per categoria (100 partite a priori), attenuando i nodi rari o poco adatti al ruolo tramite pick rate e pesi definiti dalla guida. I nodi mancanti non aggiungono benefici misurati; hanno bordi tratteggiati. È un criterio indicativo, non una previsione del win rate: i gruppi si sovrappongono ed esperienza, punti disponibili e altre scelte possono influire. I pesi per ruolo non sono misurati direttamente. Ordine abilità e tempistica Shard sono stime. I dati sono statici.", "Similar winning inventories": "Inventari vincenti simili", "v60 build review and methodology": "Revisione build v60 e metodologia", "Opening pick rate measures selections when offered. The list shows seven opening choices. WR means win rate. Click a souvenir for all its recorded scrolls. A scroll shows picks per offer and WR. Ability upgrades below work independently.": "Il pick rate misura la frequenza di scelta quando viene offerto. La lista mostra sette souvenir iniziali. WR indica il win rate. Clicca un souvenir per tutte le pergamene registrate. Ogni pergamena mostra la frequenza di scelta e WR. Gli augment delle abilità sono indipendenti."});
-Object.assign(uiIT,{"v60 · Unofficial guide · 27 Dec 2026": "v60 · Guida non ufficiale · 27 dic 2026", "D5+ · Hover nodes for WR & pick rate.": "D5+ · Passa sui nodi per WR e pick rate.", "D5+ data · 26 Dec 2026 · Skill order: D5": "Dati D5+ · 26 dic 2026 · Ordine abilità: D5"});
+Object.assign(uiIT,{"v62 · Unofficial guide · 27 Dec 2026": "v62 · Guida non ufficiale · 27 dic 2026", "D5+ · Hover nodes for WR & pick rate.": "D5+ · Passa sui nodi per WR e pick rate.", "D5+ data · 26 Dec 2026 · Skill order: D5": "Dati D5+ · 26 dic 2026 · Ordine abilità: D5"});
 uiIT['v58 · Unofficial guide · 27 Dec 2026']='v58 · Guida non ufficiale · 27 dic 2026';
 uiIT['Item augments · usage']='Augment oggetto · utilizzo';
 uiIT['v57 · Unofficial guide · 27 Dec 2026']='v57 · Guida non ufficiale · 27 dic 2026';
@@ -18,7 +18,7 @@ window.__midwayDebug("Main datasets initialized");
 const names=Object.keys(H),paths=['Power','Resources','Attack','Spells','Survival','Shop','Discounts','Fortune'];
 let hero='Axe',only=false,levels=[],budget=40;
 const pic=x=>'<img alt="" src="'+I[x]+'">', plus=' <span class=plus>+</span> ';
-const sub={'Vambrace':'2 Bracer','Vampire Fangs':'Morbid Mask + Voodoo Mask','Enchanted Quiver':'Broadsword + Staff of Wizardry','Quickening Charm':'Perseverance',"Fairy's Trinket":'Fluffy Hat + Mantle of Intelligence','Keen Optic':'Sage’s Mask + Mantle of Intelligence','Broom Handle':'Ring of Protection + Quelling Blade','Pelt of the Old Wolf':'Wind Lace + Ring of Protection + Talisman of Evasion'};
+const sub={'Vampire Fangs':'Morbid Mask + Voodoo Mask','Enchanted Quiver':'Broadsword + Staff of Wizardry','Quickening Charm':'Perseverance',"Fairy's Trinket":'Fluffy Hat + Mantle of Intelligence','Keen Optic':'Sage’s Mask + Mantle of Intelligence','Broom Handle':'Ring of Protection + Quelling Blade','Pelt of the Old Wolf':'Wind Lace + Ring of Protection + Talisman of Evasion'};
 
 const bubble=document.getElementById('souTip');
 let focusSou=null, showAlternatives=false;
@@ -193,15 +193,27 @@ let active=0;
 
 Object.assign(uiIT,{'Recipe':'Ricetta','Buy directly':'Acquisto diretto'});
 const withScroll=new Set(["Quickening Charm", "Spell Prism", "Fairy's Trinket", "Timeless Relic", "2\u00d7 Bracer", "Vambrace", "Treads of Ermacor", "Consecrated Wraps", "Pipe of Insight", "Arcanist's Armor", "Falcon Blade", "Prince's Knife", "Devil's Will"]);
-const inline50={'Quickening Charm':'Perseverance','Vambrace':'2× Bracer',"Fairy's Trinket":'Fluffy Hat + Mantle of Intelligence',"Specialist's Array":'Blade of Alacrity + Broadsword','Consecrated Wraps':'Vitality Booster + Shawl + Crown','Mage Slayer':'Perseverance + Cloak + Blades of Attack + Orb of Venom','Dagon (Level 5)':'Dagon 1 → 2 → 3 → 4'};
+const inline50={'Quickening Charm':'Perseverance',"Fairy's Trinket":'Fluffy Hat + Mantle of Intelligence',"Specialist's Array":'Blade of Alacrity + Broadsword','Consecrated Wraps':'Vitality Booster + Shawl + Crown','Mage Slayer':'Perseverance + Cloak + Blades of Attack + Orb of Venom','Dagon (Level 5)':'Dagon 1 → 2 → 3 → 4'};
+// All three independent Vambrace recipes; mixed pairs do not qualify.
+const vambraceOptions61=['Bracer','Wraith Band','Null Talisman'];
+Object.assign(uiIT,{'or':'oppure','Choose one pair':'Scegli una coppia','One matching pair':'Una coppia dello stesso tipo'});
+function vambracePair61(x){return '<span class="vambracePair62" title="2× '+x+'" aria-label="2× '+x+'"><span>2×</span> <img src="'+I[x]+'" alt="'+x+'" title="'+x+'"></span>'}
+function vambraceInline61(){
+ return item50('Vambrace')+' <i>←</i> <span class="vambraceAlternatives62">'+vambraceOptions61.map(vambracePair61).join(' <i>or</i> ')+'</span>';
+}
 function item50(x){return '<span>'+(I[x]?pic(x):'')+x+'</span>'}
 function flow50(x){
- return shopping[x].map(y=>inline50[y]?inline50[y].split(' + ').map(item50).join(' <i>+</i> ')+' <i>→</i> '+item50(y):item50(y)).join(' <i>+</i> ')
+ return shopping[x].map(y=>y==='Vambrace'?vambraceInline61():inline50[y]?inline50[y].split(' + ').map(item50).join(' <i>+</i> ')+' <i>→</i> '+item50(y):item50(y)).join(' <i>+</i> ')
 }
 function show50(x){
  const box=document.getElementById('recipe50'),steps=document.getElementById('recipeSteps');
  document.getElementById('recipeName').textContent=x;steps.replaceChildren();
  function expand(y){
+  if(y==='Vambrace'){
+   let row=document.createElement('p');row.className='vambraceRecipe61';
+   row.innerHTML='<strong>Choose one pair</strong>'+vambraceOptions61.map((name,i)=>'<div class="vambraceRecipeOption61">'+(i?'<i>or</i> ':'')+vambracePair61(name)+' + <span>Recipe</span></div>').join('')+'<div class="vambraceResult61">→ <b>'+item50('Vambrace')+'</b></div>';
+   steps.append(row);return;
+  }
   if(!shopping[y])return;
   shopping[y].forEach(expand);
   let row=document.createElement('p');row.innerHTML=shopping[y].map(item50).join(' + ')+(withScroll.has(y)?' + <span>Recipe</span>':'')+' → <b>'+item50(y)+'</b>';steps.append(row)
@@ -250,8 +262,9 @@ function itemAugNode55(x){
 }
 function prioritizeBuild55(build){return [...build]}
 function flow55(x){
+ if(x==='Vambrace')return '<div class="recipeLine55">'+vambraceInline61()+'</div>';
  const parts=shopping[x]||[];
- const seg=parts.map(y=>inline50[y]?inline50[y].split(' + ').map(item50).join(' <i>+</i> ')+' <i>→</i> '+item50(y):item50(y));
+ const seg=parts.map(y=>y==='Vambrace'?vambraceInline61():inline50[y]?inline50[y].split(' + ').map(item50).join(' <i>+</i> ')+' <i>→</i> '+item50(y):item50(y));
  // 2 or 3 compact ingredient lines; four components grouped 2 + 2.
  const rows=seg.length===4?[seg.slice(0,2),seg.slice(2)]:seg.length>4?[seg.slice(0,2),seg.slice(2,4),seg.slice(4)]:seg.map(v=>[v]);
  return rows.map(row=>'<div class="recipeLine55">'+row.join(' <i>+</i> ')+'</div>').join('');

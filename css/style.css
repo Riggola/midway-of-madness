@@ -296,3 +296,17 @@ header #guideInfo:hover,header #guideInfo:focus-visible{color:var(--mint);text-d
 
 /* v58 — opening souvenir priority uses both displayed metrics */
 #souvenirs .pairHead abbr:nth-child(2),#souvenirs .pairHead abbr:nth-child(3){color:var(--mint);text-decoration:underline;text-underline-offset:.2em}
+
+/* v61: alternative Vambrace pairs, not cumulative ingredients. */
+#items .vambraceAlternatives61{display:flex;flex-wrap:wrap;align-items:center;gap:0 .28em;font-size:.95em}
+#items .vambraceAlternatives61 .vambraceChoice61{white-space:nowrap;display:inline-block}
+#recipe50 .vambraceRecipe61 strong{display:block;color:var(--mint);margin-bottom:.45em}
+#recipe50 .vambraceRecipeOption61{margin:.22em 0}
+#recipe50 .vambraceRecipeOption61 i{color:var(--mint);font-style:normal}
+#recipe50 .vambraceResult61{margin-top:.4em}
+
+/* v62: compact images, quantities and alternatives with accessible names. */
+#items .vambraceAlternatives62{white-space:nowrap;display:inline}
+#items .vambracePair62,#recipe50 .vambracePair62{display:inline-flex!important;align-items:center;gap:.12em;white-space:nowrap;vertical-align:middle}
+#items .build .steps .vambracePair62 img{width:1.75em;height:1.28em;vertical-align:middle;margin:0}
+#recipe50 .vambracePair62 img{width:2.1em;height:1.53em;vertical-align:middle;margin:0}
