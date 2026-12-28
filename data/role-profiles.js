@@ -19,7 +19,7 @@ const roleProfiles67={
  },
  'Gyrocopter':{
   'Physical damage':{
-   sou:{"Napalm Array":9,"Gatling Core":8,"Flightless Tachi":7,"Jaw of the Vile":6,"Side Gunner":7,"Slyrak's Heart":3,"Wingman's Badge":1,"Rocket Rig":-5,"Aviator's Radio":-4,"Nightsilver Glaive":-2},
+   sou:{"Napalm Array":9,"Gatling Core":8,"Flightless Tachi":7,"Jaw of the Vile":6,"Slyrak's Heart":3,"Wingman's Badge":1,"Rocket Rig":-5,"Aviator's Radio":-4,"Nightsilver Glaive":-2},
    skills:"E Q E Q E R E Q Q W W R W W", branches:{Attack:1.55,Spells:.70}
   },
   'Magic':{
@@ -131,3 +131,16 @@ roleProfiles67['Lina'].Magic.sou["Dragon Wings"]=7;
 const observedAugRules68={
  'Axe':{aug:[[/^Counter Helix$/, /Damage$|Additional Levels/]],secondary:[[/^Berserker's Call$/, /Cooldown|Bonus Armor/],[/^Counter Helix$/, /Radius|Attack Damage Reduction/]]}
 };
+
+// V71: role-specific editorial tie-breaks and secondary options. Never change reported rates.
+const secondarySou71={
+ Mirana:{Magic:["Gatling Core","Nightsilver Glaive","Side Gunner","Sunburst Quiver","Olympian Gauntlets","Flightless Tachi","Jaw of the Vile","Paragon's Hammer","Gummy Vitamin","Slyrak's Heart","Old Pebble","Lightning General's Hat"]},
+ Gyrocopter:{Magic:["Napalm Array","Gatling Core","Jaw of the Vile","Slyrak's Heart","Old Pebble","Nightsilver Glaive","Olympian Gauntlets","Flightless Tachi","Gummy Vitamin"]},
+ Lina:{Magic:["Side Gunner","Gatling Core","Flightless Tachi","Olympian Gauntlets","Slyrak's Heart","Nightsilver Glaive","Smoldering Soul","Brightest Core"]},
+ 'Troll Warlord':{Hybrid:["Yurnero's Katana","Snowball from Cobalt","Jaw of the Vile","Aziyog Scythe","Gatling Core","Flightless Tachi","Rage Band","Nightsilver Glaive","Old Pebble","Fishing Pole"]}
+};
+Object.assign(roleProfiles67.Mirana.Magic.sou,{"Frostburn Skull":6,"Moonstrider Saddle":4,"Moonlit Fletching":4,"Aggron's Lucky Tibia":6});
+Object.assign(roleProfiles67.Gyrocopter.Magic.sou,{"Grand Magus Staff":5,"Aggron's Lucky Tibia":6});
+Object.assign(roleProfiles67.Lina.Magic.sou,{"Frostburn Skull":5});
+secondarySou71.Gyrocopter.Magic.push("Zaru'Kina Cape","Skeletal Grimoire","King's Pincer","Lightning General's Hat");
+secondarySou71.Mirana.Magic.push("Aiushtha's Pendant","Zaru'Kina Cape");
