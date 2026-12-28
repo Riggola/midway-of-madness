@@ -319,3 +319,11 @@ header #guideInfo:hover,header #guideInfo:focus-visible{color:var(--mint);text-d
 #shardRow img{flex:none;width:2.3em;height:1.67em}
 #shardRow:focus-visible,#shardRow:hover{border-color:var(--mint);outline:none}
 @media(min-width:901px) and (max-height:750px){#shardRow:not([hidden]){font-size:.82em;min-height:2.2em;padding:.22em .4em}}
+
+/* V68: conditional requirement uses the existing souvenir row, no extra vertical space. */
+#middle #souvenirs .pick.required68{box-shadow:inset 2px 0 #e7ba6e;background:rgba(231,186,110,.08)}
+#middle #souvenirs .pick.required68 .num{color:#e7ba6e;font-weight:800}
+.noPair68{color:#8799aa;font-size:.85em}
+.bossRecords68{border-top:1px solid #53616c;margin-top:1em;padding-top:.7em}
+.bossRecords68 p{margin-block:.45em}
+#middle #souvenirs .pick.optional68 .num{color:#c6a674;font-weight:700}

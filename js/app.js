@@ -1,5 +1,10 @@
+Object.assign(uiIT,{"All 31 heroes and 39 builds use D5+ statistics and winning inventories. Eight heroes have independent role builds. MidwayMadness.org adds boss evidence for 22 heroes (374 selected winning entries, D5, patch 7.42a). The other nine retain the previous recommendations. A star marks a required souvenir; a diamond marks a role option outside the top seven. Hover the role for its rationale.": "Tutti i 31 eroi e le 39 build utilizzano statistiche D5+ e inventari vincenti. Otto eroi hanno build indipendenti per ruolo. MidwayMadness.org aggiunge dati sul boss per 22 eroi (374 vittorie selezionate, D5, patch 7.42a). Gli altri nove mantengono le raccomandazioni precedenti. Una stella indica un souvenir necessario; un rombo indica un'opzione di ruolo fuori dalle prime sette. Passa sul ruolo per il motivo delle scelte.", "Boss evidence is kept separate from the DotaTrack win-rate sample (match IDs may overlap): rank 4–20 final inventories and selected individual damage breakdowns show what worked in exceptional wins, not typical DPS, opening pick rates or causal win rates. No leaderboard results are added to DotaTrack denominators. Role labels, item swaps and conditional routes use corroborating item statistics and mechanics; no projected win-rate gain is claimed.": "I dati boss sono mantenuti separati dal campione di win rate di DotaTrack (gli ID partita possono sovrapporsi): gli inventari finali delle posizioni 4–20 e i dettagli di danno delle singole vittorie mostrano cosa ha funzionato in partite eccezionali, non DPS tipico, pick rate iniziale o win rate causale. Nessun risultato della classifica viene aggiunto ai denominatori DotaTrack. Ruoli, cambi di item e build condizionate usano statistiche sugli item e meccaniche di supporto; nessun aumento del win rate è previsto.", "— D5 boss damage leaderboard and individual winning-run reports (28 Dec 2026); selected successes only.": "— Classifica danni al boss D5 e report delle singole vittorie (28 dic 2026); solo successi selezionati."});
+Object.assign(uiIT,{"Axes · Boss": "Asce · Boss", "Starstorm · Boss": "Starstorm · Boss", "Keen Beacon · Boss": "Keen Beacon · Boss", "Magic · Boss": "Magia · Boss", "D5 boss evidence": "Dati boss D5", "Boss leaderboard ↗": "Classifica boss ↗", "D5 boss leaderboard": "Classifica boss D5", "Run report ↗": "Report partita ↗", "Similar winning inventories": "Inventari vincenti simili", "Boss evidence and methodology": "Dati boss e metodologia", "Required for this build": "Necessario per questa build"});
+Object.assign(uiIT,{"Pre-game upgrades use D5+ hero-wide node statistics normalized to each hero’s D5 baseline. The planner searches feasible branch depths for the budget. It uses the deepest measured node per branch (100 prior runs), with pick-rate support and guide-defined role compatibility weights to temper rare or unsuitable nodes. Missing nodes add no measured benefit; dashed borders identify them. This is a heuristic, not a predicted win rate; upgrade cohorts overlap and player experience, available points and other choices may confound the association. For two-route heroes, a bounded role-utility term of 0.8 × (role weight − 1) × min(branch point cost, 8) additionally prioritizes relevant measured nodes. Role weights and utility are not directly measured. Skill order and Shard timing are estimates. Data are static snapshots.": "Gli upgrade pre-partita usano le statistiche D5+ dell’eroe, normalizzate sulla media D5. Il planner esamina le profondità delle categorie valide per il budget. Usa il nodo misurato più profondo per categoria (100 partite a priori), attenuando i nodi rari o poco adatti al ruolo tramite pick rate e pesi definiti dalla guida. I nodi mancanti non aggiungono benefici misurati; hanno bordi tratteggiati. È un criterio indicativo, non una previsione del win rate: i gruppi si sovrappongono ed esperienza, punti disponibili e altre scelte possono influire. Per gli eroi a due build, un termine di utilità limitato (0,8 × (peso del ruolo − 1) × min(costo in punti, 8)) privilegia anche i nodi misurati coerenti con il ruolo. Pesi e utilità per ruolo non sono misurati direttamente. Ordine abilità e tempistica Shard sono stime. I dati sono statici."});
+Object.assign(uiIT,{"D5 is the difficulty. All 31 heroes and 37 builds were reviewed using D5+ winning inventories, item availability and ability mechanics. Six heroes have two independent roles, with their own six-item routes, souvenir priorities, ability augments, early skill order and upgrade planner. Example wins show nearby final inventories, not exact routes. Hover the build role for the rationale.": "D5 indica la difficoltà. Tutti i 31 eroi e le 37 build sono stati rivisti usando inventari vincenti D5+, disponibilità degli oggetti e meccaniche delle abilità. Sei eroi hanno due ruoli indipendenti, con sei oggetti, priorità dei souvenir e degli augment, ordine iniziale delle abilità e planner dedicati. Gli esempi mostrano inventari simili, non percorsi identici. Passa sul ruolo per il motivo delle scelte.", "The bottom row uses role-specific recommended early skill choices for heroes with two routes; others retain D5 most-common picks. Hover over a key for the skill name. W/E means both Whirling Axes level together, and + means bonus attributes. Recommendations assume a normal skill cap unless an additional level is unlocked. If a skill is unavailable, take the next valid choice.": "La riga in basso mostra l’ordine iniziale consigliato per ruolo negli eroi con due build; gli altri mantengono le scelte D5 più frequenti. Passa sul tasto per il nome dell’abilità. W/E indica che entrambe le Asce rotanti salgono di livello insieme; + indica attributi bonus. I livelli extra richiedono lo sblocco corrispondente. Se un’abilità non è disponibile, prendi la prossima scelta valida.", "Attack-oriented builds prioritize sustained single-target damage for the final boss; wave, support and control routes have their own mechanic groups. Ability augments use these guide-defined priorities, followed by 75% sample-adjusted D5-normalized WR and 25% observed usage. Item augments and linked scrolls retain their measured item/souvenir-specific ranking. Displayed percentages remain hero-wide, not boss- or build-specific.": "Le build da attacco privilegiano il DPS sul boss; quelle da ondate, supporto e controllo hanno gruppi di priorità dedicati. Gli augment abilità usano queste priorità, poi 75% WR normalizzato D5 e corretto per campione e 25% utilizzo. Gli augment degli oggetti e le pergamene collegate mantengono le classifiche specifiche misurate. Le percentuali riguardano l’eroe, non il boss o la singola build.", "D5+ data use 180,066 matches from the dc-build-brain aggregate (26 Dec 2026), including 34,954 above D5. Displayed pick rates and win rates are pooled source figures, weighted by relevant observed counts. Ranking normalizes each difficulty by subtracting that hero’s difficulty-specific baseline and adding its D5 baseline before sample adjustment. Opening souvenirs use 90% adjusted WR + 10% pick rate. Single-route heroes retain the above-average WR and ≥20% pick-rate priority group. For role profiles, confirmed high-priority picks add 3 score points and a guide-defined role fit is capped at ±6 points; this is not a win-rate estimate. A required souvenir may be pinned only in its explicitly conditional route. Below 30 picks or 10% pick rate are always placed last. Linked scrolls and skill augments use the published observations only; truncated lists do not imply zero uses. Item augments show up to two measured choices using 4,174 D5+ matches (25–26 Dec 2026, all heroes). The percentage is use among final-inventory holders of this item; hover for the pair WR and counts. We require at least 80 holders, 10 pair uses, at least 2% use, and 25% of the leading direct augment’s use; weak adjusted WR is filtered. Direct choices are ranked by 60% adjusted WR and 40% relative use. Amplifier is conditional and shown only when strongly used or on Aghanim’s Scepter; it never replaces a direct choice. The sample is not the complete DotaTrack archive. These are guide-defined estimates, not causal rankings.": "I dati D5+ provengono da 180.066 partite aggregate di dc-build-brain (26 dic 2026), di cui 34.954 oltre D5. Pick rate e WR visualizzati aggregano i dati della fonte, pesati per conteggi osservati. La classifica normalizza ogni difficoltà sottraendo la media dell’eroe nella relativa difficoltà e aggiungendo la media D5 prima della correzione per campione. I souvenir usano 90% WR corretto + 10% scelte. Gli eroi a build singola mantengono il gruppo prioritario con WR sopra la media e almeno 20% scelte. Per gli eroi a due build le scelte ad alta priorità aggiungono 3 punti al punteggio e la compatibilità per ruolo da −6 a +6 punti; non è una stima del win rate. Sotto 30 scelte o 10% pick rate si rimane in fondo. Pergamene e augment abilità usano solo le osservazioni pubblicate; liste troncate non indicano zero utilizzi. Gli augment degli oggetti mostrano fino a due scelte misurate su 4.174 partite D5+ (25–26 dic 2026, tutti gli eroi). La percentuale indica l’utilizzo tra i possessori dell’oggetto nell’inventario finale; passa il mouse per WR della coppia e conteggi. Servono almeno 80 possessori, 10 utilizzi, utilizzo del 2% e il 25% rispetto al primo augment diretto; il WR corretto insufficiente viene filtrato. Le scelte dirette sono ordinate per 60% WR corretto e 40% utilizzo relativo. L’amplificatore è condizionale e appare solo se molto usato o su Scettro di Aghanim; non sostituisce le scelte dirette. Il campione non è l’intero archivio DotaTrack. Sono stime della guida, non classifiche causali.", "D5+ data · 26 Dec 2026 · Skill orders by role": "Dati D5+ · 26 dic 2026 · Abilità per ruolo"});
+Object.assign(uiIT,{"Attack-oriented builds prioritize sustained single-target damage for the final boss; support and control builds retain team utility and wave clear. Ability augment priorities for attack builds use guide-defined mechanic groups, followed by 75% sample-adjusted, D5-normalized WR and 25% observed usage. Displayed percentages remain hero-wide, not boss- or build-specific.": "Le build orientate agli attacchi privilegiano il danno continuativo su bersaglio singolo per il boss finale; le build di supporto e controllo mantengono utilità di squadra e pulizia delle ondate. Per gli augment delle build da attacco, la guida usa gruppi di priorità meccanica, poi 75% WR normalizzato D5 e corretto per il campione e 25% utilizzo osservato. Le percentuali mostrate riguardano l’eroe, non il boss o la singola build."});
 Object.assign(uiIT,{"D5 is the difficulty. All 31 heroes and 37 retained role builds were reviewed using D5+ winning inventories, item availability, acquisition order and ability mechanics. Item order is curated rather than sorted solely by ownership. Example wins show nearby final inventories, not exact routes. Hover the build role for the rationale. Skill order remains D5 because the aggregate exposes only the leading pick per difficulty.": "D5 indica la difficoltà. Tutti i 31 eroi e le 37 build per ruolo sono stati rivisti usando inventari vincenti D5+, disponibilità degli oggetti, ordine di acquisto e meccaniche delle abilità. L’ordine è ragionato, non basato solo sul possesso. Gli esempi mostrano inventari simili, non percorsi identici. Passa sul ruolo per il motivo delle scelte. L’ordine delle abilità resta D5 perché l’aggregato mostra soltanto la scelta più frequente per difficoltà.", "Pre-game upgrades use D5+ hero-wide node statistics normalized to each hero’s D5 baseline. The planner searches feasible branch depths for the budget. It uses the deepest measured node per branch (100 prior runs), with pick-rate support and guide-defined role compatibility weights to temper rare or unsuitable nodes. Missing nodes add no measured benefit; dashed borders identify them. This is a heuristic, not a predicted win rate; upgrade cohorts overlap and player experience, available points and other choices may confound the association. Role weights are not directly measured. Skill order and Shard timing are estimates. Data are static snapshots.": "Gli upgrade pre-partita usano le statistiche D5+ dell’eroe, normalizzate sulla media D5. Il planner esamina le profondità delle categorie valide per il budget. Usa il nodo misurato più profondo per categoria (100 partite a priori), attenuando i nodi rari o poco adatti al ruolo tramite pick rate e pesi definiti dalla guida. I nodi mancanti non aggiungono benefici misurati; hanno bordi tratteggiati. È un criterio indicativo, non una previsione del win rate: i gruppi si sovrappongono ed esperienza, punti disponibili e altre scelte possono influire. I pesi per ruolo non sono misurati direttamente. Ordine abilità e tempistica Shard sono stime. I dati sono statici.", "Similar winning inventories": "Inventari vincenti simili", "v60 build review and methodology": "Revisione build v60 e metodologia", "Opening pick rate measures selections when offered. The list shows seven opening choices. WR means win rate. Click a souvenir for all its recorded scrolls. A scroll shows picks per offer and WR. Ability upgrades below work independently.": "Il pick rate misura la frequenza di scelta quando viene offerto. La lista mostra sette souvenir iniziali. WR indica il win rate. Clicca un souvenir per tutte le pergamene registrate. Ogni pergamena mostra la frequenza di scelta e WR. Gli augment delle abilità sono indipendenti."});
-Object.assign(uiIT,{"v64 · Unofficial guide · 28 Dec 2026": "v64 · Guida non ufficiale · 28 dic 2026", "D5+ · Hover nodes for WR & pick rate.": "D5+ · Passa sui nodi per WR e pick rate.", "D5+ data · 26 Dec 2026 · Skill order: D5": "Dati D5+ · 26 dic 2026 · Ordine abilità: D5"});
+Object.assign(uiIT,{"v68 · Unofficial guide · 28 Dec 2026": "v68 · Guida non ufficiale · 28 dic 2026", "D5+ · Hover nodes for WR & pick rate.": "D5+ · Passa sui nodi per WR e pick rate.", "D5+ data · 26 Dec 2026 · Skill order: D5": "Dati D5+ · 26 dic 2026 · Ordine abilità: D5"});
 uiIT['v58 · Unofficial guide · 27 Dec 2026']='v58 · Guida non ufficiale · 27 dic 2026';
 uiIT['Item augments · usage']='Augment oggetto · utilizzo';
 uiIT['v57 · Unofficial guide · 27 Dec 2026']='v57 · Guida non ufficiale · 27 dic 2026';
@@ -40,33 +45,77 @@ function openingScore54(v){
 function openingEligible58(v){return v.cn>=openingMin54&&v.cp>=openingMinPick58}
 function openingTier58(v){return !openingEligible58(v)?0:v.cp>=20&&openingScore54(v)>=d5().openingBaseline?2:1}
 function souvenirScore58(v){return .90*openingScore54(v)+.10*v.cp}
+function profile67(name=hero,role=role42()){return roleProfiles67[name]?.[role]}
+function souFit67(x){return Math.max(-6,Math.min(6,profile67()?.sou?.[x]??0))}
+function souRoleScore67(x,v){return souvenirScore58(v)+3*Number(openingTier58(v)===2)+souFit67(x)}
+function souCompare67(a,b,z){
+ if(!profile67()||!Object.keys(profile67()?.sou||{}).length)return (openingTier58(z[b])-openingTier58(z[a]))||souvenirScore58(z[b])-souvenirScore58(z[a])||z[b].cn-z[a].cn||a.localeCompare(b);
+ return Number(openingEligible58(z[b]))-Number(openingEligible58(z[a]))||souRoleScore67(b,z[b])-souRoleScore67(a,z[a])||z[b].cn-z[a].cn||a.localeCompare(b)
+}
 function ranked42(start){
  const z=d5().sou;
  if(!start)return Object.keys(z).sort((a,b)=>score42(z[b].p,z[b].w,z[b].n)-score42(z[a].p,z[a].w,z[a].n));
  return Object.keys(z).filter(x=>Number.isFinite(z[x].cp)&&Number.isFinite(z[x].cwr)&&Number.isFinite(z[x].cn))
- .sort((a,b)=>(openingTier58(z[b])-openingTier58(z[a]))||souvenirScore58(z[b])-souvenirScore58(z[a])||z[b].cn-z[a].cn||a.localeCompare(b));
+ .sort((a,b)=>souCompare67(a,b,z));
 }
-function openingInfo54(v){
+function openingInfo54(v,x){
  const it=document.documentElement.lang==='it', nf=new Intl.NumberFormat(it?'it-IT':'en-US'), pct=new Intl.NumberFormat(it?'it-IT':'en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
- return 'Crumpy · '+tr42('Pick rate','Percentuale scelte')+' '+v.cp+'% · WR '+pct.format(v.cw)+'% · '+nf.format(v.cn)+' '+tr42('picks','scelte')+' · '+tr42('D6+ picks','scelte D6+')+': '+nf.format(v.ch||0)+'\n'+tr42('D5-normalized WR (adjusted)','WR normalizzato D5 (corretto)')+': '+pct.format(openingScore54(v))+'% · '+tr42('Combined score','Punteggio combinato')+': '+pct.format(souvenirScore58(v))+' / 100'+(openingTier58(v)===2?' · '+tr42('High priority','Alta priorità'):'')+(!openingEligible58(v)?' · '+tr42('Lower priority (<10% pick rate or <30 picks)','Priorità ridotta (<10% scelte o <30 utilizzi)'):'')+'\n';
+ return 'Crumpy · '+tr42('Pick rate','Percentuale scelte')+' '+v.cp+'% · WR '+pct.format(v.cw)+'% · '+nf.format(v.cn)+' '+tr42('picks','scelte')+' · '+tr42('D6+ picks','scelte D6+')+': '+nf.format(v.ch||0)+'\n'+tr42('D5-normalized WR (adjusted)','WR normalizzato D5 (corretto)')+': '+pct.format(openingScore54(v))+'% · '+tr42('Combined score','Punteggio combinato')+': '+pct.format(souvenirScore58(v))+' / 100'+(profile67()?('\n'+tr42('Role adjustment','Correzione per ruolo')+': '+(souFit67(x)>0?'+':'')+souFit67(x)+' · '+tr42('Ranking score (not WR)','Punteggio di priorità (non WR)')+': '+pct.format(souRoleScore67(x,v))):'')+(openingTier58(v)===2?' · '+tr42('High priority','Alta priorità'):'')+(!openingEligible58(v)?' · '+tr42('Lower priority (<10% pick rate or <30 picks)','Priorità ridotta (<10% scelte o <30 utilizzi)'):'')+'\n';
 }
 function adjusted55(n,wr,base){return (n*wr+openingPrior54*base)/(n+openingPrior54)}
 function compare55(an,aw,bn,bw,base){return Number(bn>=openingMin54)-Number(an>=openingMin54)||adjusted55(bn,bw,base)-adjusted55(an,aw,base)||bn-an}
 function upgrades42(x){const v=d5().sou[x];return [...v.a].sort((a,b)=>compare55(a[2],a[5]??a[4],b[2],b[5]??b[4],v.nw??v.w))}
 function augScoreText55(n,wr,base){return 'D5-normalized adjusted WR: '+adjusted55(n,wr,base).toFixed(1)+'%'+(n<openingMin54?' · Low sample (<30 picks)':'')}
-function visibleSouGroups(){return [ranked42(true).slice(0,7)]}
-function desc42(x){let v=d5().sou[x];return (tr42(descriptions[x],descriptionsIT[x])||v.desc||descriptions[x]||x)+'\n\n'+(v.cn!=null?openingInfo54(v):'')+tr42('End of run','Fine partita')+' · '+v.p+'% · '+v.w+'% WR · '+v.n+' '+tr42('games','partite')+'\n'+upgrades42(x).map(([l,o,t,p,w,norm,hi],i)=>'#'+(i+1)+' '+l+' · '+t+'/'+o+' ('+p+'%) · '+w+'% WR · '+augScoreText55(t,norm??w,v.nw??v.w)+' · D6+ picks: '+(hi||0)).join('\n')}
+function requiredSou68(){return profile67()?.required||null}
+function optionalRoleSou68(){
+ if(hero!=='Troll Warlord')return null;
+ const x=role42()==='Physical damage'?'Rage Band':'Trick Hatchets',v=d5().sou[x];
+ return v&&v.cp>=20&&v.cn>=30?x:null;
+}
+function visibleSouGroups(){
+ const ranked=ranked42(true),req=requiredSou68(),option=optionalRoleSou68();
+ if(req&&d5().sou[req])return [[req,...ranked.filter(x=>x!==req).slice(0,6)]];
+ let shown=ranked.slice(0,7);
+ if(option&&!shown.includes(option))shown=[...shown.slice(0,6),option];
+ return [shown];
+}
+function souAugLabel68(x,label){
+ const known={"Starcaller's Sight":{"cast range":"Cast range & max channel time"},"Keen Beacon":{"damage":"Missile damage & interval","turrets":"Turrets & turret duration"}};
+ return known[x]?.[label]??label;
+}
+function bossEvidenceText68(x){
+ const ev=bossEvidence68[H[hero][0]];
+ if(!ev)return '';
+ const n=ev.counts[x]||0;
+ return '\n'+tr42('D5 boss leaderboard: shown in ','Classifica boss D5: presente in ')+n+'/'+ev.n+
+ tr42(' selected winning entries (#4–20). Final inventory, not opening pick rate or win rate.',' vittorie selezionate (#4–20). Inventario finale, non pick rate iniziale o win rate.');
+}
+function appendBossRecords68(){
+ const ev=bossEvidence68[H[hero][0]],cases=bossCases68[hero]?.[role42()]||[];
+ const host=document.createElement('div');host.className='bossRecords68';
+ const h=document.createElement('h3');h.textContent='D5 boss evidence';host.append(h);
+ const para=document.createElement('p');
+ if(ev){para.textContent=tr42('17 selected winning entries, ranks #4–20. Not a representative sample; no causal WR or DPS estimate.','17 vittorie selezionate, posizioni #4–20. Campione non rappresentativo; nessuna stima causale di WR o DPS.');host.append(para);
+ const link=document.createElement('a');link.textContent='Boss leaderboard ↗';link.href=ev.url;link.target='_blank';link.rel='noopener noreferrer';host.append(link);
+ const counts=document.createElement('p');counts.textContent=tr42('Current items shown: ','Oggetti della build presenti: ')+W[hero][active][1].map(x=>x+' '+(ev.counts[x]||0)+'/'+ev.n).join(' · ');host.append(counts);
+ }else{para.textContent=tr42('No verified D5 boss-board sample for this hero. Existing recommendations retained.','Campione classifica boss D5 non verificato per questo eroe. Raccomandazioni esistenti mantenute.');host.append(para)}
+ if(requiredSou68()){const req=document.createElement('p');req.textContent=tr42('Requires ','Richiede ')+requiredSou68()+tr42('. Do not commit to this route without it.','. Non seguire questa build se non lo possiedi.');host.append(req)}
+ for(const [url,en,it] of cases){const row=document.createElement('p'),link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Run report ↗';row.append(link,document.createTextNode(' · '+tr42(en,it)));host.append(row)}
+ records.append(host);
+}
+
+function desc42(x){let v=d5().sou[x];return (tr42(descriptions[x],descriptionsIT[x])||v.desc||descriptions[x]||x)+'\n\n'+(v.cn!=null?openingInfo54(v,x):'')+tr42('End of run','Fine partita')+' · '+v.p+'% · '+v.w+'% WR · '+v.n+' '+tr42('games','partite')+'\n'+upgrades42(x).map(([l,o,t,p,w,norm,hi],i)=>'#'+(i+1)+' '+souAugLabel68(x,l)+' · '+t+'/'+o+' ('+p+'%) · '+w+'% WR · '+augScoreText55(t,norm??w,v.nw??v.w)+' · D6+ picks: '+(hi||0)).join('\n')+bossEvidenceText68(x)+(x===requiredSou68()?'\n'+tr42('Required for this build; not a statistical rank.','Necessario per questa build; non è una posizione statistica.'):'')+(x===optionalRoleSou68()&&ranked42(true).indexOf(x)>=7?'\n'+tr42('Role option: frequently chosen, but not a top statistical recommendation.','Opzione per il ruolo: spesso scelta, ma non tra le prime raccomandazioni statistiche.'):'')}
 function statText(x){return ''}
 function recipes(){
  let groups=visibleSouGroups();souvenirs.replaceChildren();
  groups.forEach((g,j)=>{
  let box=document.createElement('div');box.className='group';souvenirs.append(box);
- let head=document.createElement('strong');head.className='pairHead';const labels=tr42('<abbr title="How often players chose it when offered">Pick Rate</abbr><abbr title="Games won after choosing it">Win Rate</abbr>','<abbr title="Quante volte è stato scelto quando offerto">Scelte</abbr><abbr title="Percentuale di partite vinte dopo la scelta">Vittorie</abbr>');const souLabels=labels.replace(/title="[^"]+">(?:Win Rate|Vittorie)/, 'title="'+tr42('Observed D5+ source win rate. Ranking normalizes by difficulty. Priority: >=20% pick rate and above-average adjusted WR, then 90% adjusted WR + 10% pick rate; hover for counts.','WR osservato D5+ della fonte. La classifica normalizza per difficoltà. Priorità: almeno 20% scelte e WR corretto sopra la media, poi 90% WR corretto + 10% scelte; passa il mouse per conteggi.')+'">'+tr42('Win Rate','Vittorie'));
+ let head=document.createElement('strong');head.className='pairHead';const labels=tr42('<abbr title="How often players chose it when offered">Pick Rate</abbr><abbr title="Games won after choosing it">Win Rate</abbr>','<abbr title="Quante volte è stato scelto quando offerto">Scelte</abbr><abbr title="Percentuale di partite vinte dopo la scelta">Vittorie</abbr>');const souLabels=labels.replace(/title="[^"]+">(?:Win Rate|Vittorie)/, 'title="'+tr42('Observed D5+ source win rate. Ranking normalizes by difficulty. Priority: >=20% pick rate and above-average adjusted WR, then 90% adjusted WR + 10% pick rate; hover for counts.','WR osservato D5+ della fonte. La classifica normalizza per difficoltà. Priorità: almeno 20% scelte e WR corretto sopra la media, poi 90% WR corretto + 10% scelte; passa il mouse per conteggi.')+(profile67()?' '+tr42('This build also applies a bounded role adjustment; figures remain hero-wide.','Questa build applica anche una correzione per ruolo; le percentuali riguardano tutto l’eroe.'):'')+'">'+tr42('Win Rate','Vittorie'));
  head.innerHTML='<span>Souvenir</span>'+souLabels+'<span>Augment</span>'+labels;box.append(head);
  for(let [i,x] of g.entries()){
  let v=d5().sou[x],a=upgrades42(x)[0],el=document.createElement('div');el.className='pick';el.tabIndex=0;el.setAttribute('role','button');
  el.innerHTML='<span class=num></span>'+(I[x]?pic(x):'<span class=fallback></span>')+'<span class=souName></span><span class=souArrow></span><span class=souUpgrade></span>';
- el.firstChild.textContent=i+1;if(!I[x]){el.children[1].hidden=true;el.classList.add('noIcon42')}
+ const required=x===requiredSou68(),optional=x===optionalRoleSou68()&&ranked42(true).indexOf(x)>=7;el.firstChild.textContent=required?'★':optional?'◇':i+(requiredSou68()?0:1);if(optional){el.firstChild.title=tr42('Role option; not a ranked recommendation','Opzione per il ruolo; non è una posizione in classifica');el.classList.add('optional68')}if(required){el.classList.add('required68');el.firstChild.title=tr42('Required for this build','Necessario per questa build');el.setAttribute('aria-label',x+' · Required for this build')}if(!I[x]){el.children[1].hidden=true;el.classList.add('noIcon42')}
  function label(node,title,nums){node.textContent=title;let b=document.createElement('small');b.textContent=nums;node.append(b)}
  el.children[2].textContent=x;for(let value of [v.cp,v.cw]){let cell=document.createElement('small');cell.textContent=value+'%';el.insertBefore(cell,el.lastChild)}
  el.children[3].textContent=a?'→':'';
@@ -75,17 +124,83 @@ function recipes(){
  for(const [idx,[l,o,t,p,w,norm,hi]] of upgrades42(x).entries()){
  const line=document.createElement('span');line.className='affix42';
  const rank=document.createElement('i');rank.textContent='#'+(idx+1);
- const name=document.createElement('span');name.textContent=l[0].toUpperCase()+l.slice(1);
+ const name=document.createElement('span');const label68=souAugLabel68(x,l);name.textContent=label68[0].toUpperCase()+label68.slice(1);
  const nums=document.createElement('small');nums.textContent=p+'%';const win=document.createElement('small');win.textContent=w+'%';
- line.title=l+' · '+t+' picks / '+o+' offers · '+w+'% WR\n'+augScoreText55(t,norm??w,v.nw??v.w)+' · D6+ picks: '+(hi||0);line.append(rank,name,nums,win);linked.append(line)
+ line.title=souAugLabel68(x,l)+' · '+t+' picks / '+o+' offers · '+w+'% WR\n'+augScoreText55(t,norm??w,v.nw??v.w)+' · D6+ picks: '+(hi||0);line.append(rank,name,nums,win);linked.append(line)
  }
  el.onmouseenter=el.onfocus=()=>{bubble.firstChild.textContent=x;bubble.lastChild.textContent=desc42(x);bubble.hidden=false;let r=el.getBoundingClientRect();bubble.style.left=Math.max(4,Math.min(innerWidth-bubble.offsetWidth-5,r.left))+'px';bubble.style.top=Math.max(4,Math.min(innerHeight-bubble.offsetHeight-5,r.bottom+4))+'px'};
  el.onmouseleave=el.onblur=hideSou;el.onclick=()=>{hideSou();focusSou=x;showAugs();augBox.showModal();augBox.scrollTop=0};el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}};box.append(el)
  }
  });paintAug()
 }
+// v66: mechanic-based boss DPS priorities for attack roles, not role-specific measured win rates.
+// Priority groups are curated for the actual event abilities. Keep hero-wide WR/usage unmodified.
+const bossAugRules66={
+ 'Arc Warden':[[/^Magnetic Field$/, /Attack Speed|Cooldown|Radius & Duration/],[/^Tempest Double$/, /./]],
+ 'Dawnbreaker':[[/^Luminosity$/, /Critical Strike Damage|Additional Levels/],[/^Break of Dawn$/, /Damage Per Stack/],[/^Starbreaker$/, /Bonus Damage|Cooldown/]],
+ 'Dazzle':[[/^Weave$/, /Armor Change/],[/^Shadow Wave$/, /Damage|Cooldown/],[/^Shallow Grave$/, /Duration|Cooldown/]],
+ 'Gyrocopter':[[/^Homing Missile$/, /Damage Amplification/],[/^Rocket Barrage$/, /Rockets Per Second|Cooldown/],[/^Call Down$/, /Strikes & Missile Damage/]],
+ 'Hoodwink':[[/^Acorn Shot$/, /Bonus Damage|Additional Levels|Cooldown/],[/^Sharpshooter$/, /Max Damage|Cooldown/]],
+ 'Kez':[[/^Falcon Rush$/, /Echo Attack Damage|Duration/],[/^Echo Slash \+ Falcon Rush$/, /Cooldown/],[/^Kazurai Katana$/, /Damage Per Second/],[/^Shodo Sai$/, /Critical Damage|Critical Chance/]],
+ 'Kunkka':[[/^Tidebringer$/, /Damage Bonus|Cooldown/],[/^Ghostship$/, /Cooldown/],[/^Admiral's Rum$/, /Damage Delayed/]],
+ 'Legion Commander':[[/^Moment of Courage$/, /Attack Damage|Additional Levels|Lifesteal/],[/^Gladiators, Unite!$/, /Max Permanent Damage/],[/^Overwhelming Odds$/, /Bonus Attack Speed/]],
+ 'Lina':[[/^Fiery Soul$/, /Max Stacks|Attack Speed Bonus/],[/^Laguna Blade$/, /Damage|Cooldown/]],
+ 'Marci':[[/^Unleash$/, /Duration & Strikes|Cooldown/],[/^Bodyguard$/, /Bonus Base Attack Damage|Lifesteal/]],
+ 'Mirana':[[/^Leap$/, /Attack Speed Bonus|Additional Levels/],[/^Solar Flare$/, /Max Attack Speed|Total Duration|Cooldown/],[/^Celestial Quiver$/, /Bonus Damage/]],
+ 'Muerta':[[/^Pierce the Veil$/, /Base Damage Bonus|Duration|Cooldown/],[/^Gunslinger$/, /Chance|Bonus Damage|Additional Levels/]],
+ 'Snapfire':[[/^Lil' Shredder$/, /Attacks|Cooldown|Base Damage Per Shot|Additional Levels/],[/^Boomstick$/, /Damage Amp/]],
+ 'Sniper':[[/^Headshot$/, /Damage|Chance|Additional Levels/],[/^Keen Scope$/, /Bonus Damage/],[/^Take Aim$/, /Duration/]],
+ 'Troll Warlord':[[/^Fervor$/, /Attack Speed|Max Stacks|Additional Levels|Level/],[/^Battle Trance$/, /Attack Speed|Cooldown|Lifesteal|Duration/]],
+ 'Ursa':[[/^Fury Swipes$/, /Damage Per Attack|Max Stacks|Reset Time/],[/^Overpower$/, /Attacks|Bonus Attack Speed|Cooldown/],[/^Maul$/, /Health As Damage/]],
+ 'Void Spirit':[[/^Intrinsic Edge$/, /Attribute Damage Bonus/],[/^Astral Step$/, /Charge Restore Time|Bonus Item Potency|Void Mark Damage/]],
+ 'Windranger':[[/^Focus Fire$/, /Damage Reduction|Duration|Cooldown/],[/^Windrun$/, /Cooldown|Duration/]]
+};
+function bossRole66(name,role){return (role.startsWith('Physical')||role==='Hybrid attacks'||(role==='Hybrid'&&['Dazzle','Void Spirit'].includes(name)))&&!!bossAugRules66[name]}
+// Display the intended combat role, not a purported split WR.
+Object.assign(uiIT,{'Physical · Boss':'Fisico · Boss','Hybrid · Boss':'Ibrido · Boss','Hybrid · Waves':'Ibrido · Ondate','Magic · AoE':'Magia · Area','Magic · Waves':'Magia · Ondate','Control · Waves':'Controllo · Ondate'});
+function roleLabel66(name,role){
+ if(bossRole66(name,role))return role.startsWith('Physical')?'Physical · Boss':'Hybrid · Boss';
+ if(name==='Troll Warlord'&&role==='Hybrid')return 'Axes · Boss';
+ if(name==='Mirana'&&role==='Magic')return 'Starstorm · Boss';
+ if(name==='Oracle'&&role==='Turrets')return 'Keen Beacon · Boss';
+ if(['Gyrocopter','Lina'].includes(name)&&role==='Magic')return 'Magic · Boss';
+ if(['Gyrocopter','Lina','Keeper of the Light'].includes(name)&&role==='Magic')return 'Magic · Waves';
+ if(name==='Kunkka'&&role==='Control')return 'Control · Waves';
+ return role;
+}
+// Core attack scaling / damage delivery takes precedence over supplementary single-target
+// abilities or defensive uptime, while still allowing both to be displayed.
+const bossPrimary66={
+ 'Arc Warden':[[/^Magnetic Field$/, /Attack Speed/],[/^Tempest Double$/, /./]],
+ 'Dawnbreaker':[[/^Luminosity$/, /Critical Strike Damage|Additional Levels/],[/^Break of Dawn$/, /Damage Per Stack/]],
+ 'Dazzle':[[/^Weave$/, /Armor Change/],[/^Shadow Wave$/, /Damage/]],
+ 'Gyrocopter':[[/^Homing Missile$/, /Damage Amplification/],[/^Rocket Barrage$/, /Rockets Per Second|Cooldown/]],
+ 'Hoodwink':[[/^Acorn Shot$/, /Bonus Damage|Additional Levels|Cooldown/]],
+ 'Kez':[[/^Falcon Rush$/, /Echo Attack Damage|Duration/],[/^Echo Slash \+ Falcon Rush$/, /Cooldown/],[/^Kazurai Katana$/, /Damage Per Second/],[/^Shodo Sai$/, /Critical Damage|Critical Chance/]],
+ 'Kunkka':[[/^Tidebringer$/, /Damage Bonus|Cooldown/]],
+ 'Legion Commander':[[/^Moment of Courage$/, /Attack Damage|Additional Levels/],[/^Gladiators, Unite!$/, /Max Permanent Damage/],[/^Overwhelming Odds$/, /Bonus Attack Speed/]],
+ 'Lina':[[/^Fiery Soul$/, /Max Stacks|Attack Speed Bonus/]],
+ 'Marci':[[/^Unleash$/, /Duration & Strikes|Cooldown/],[/^Bodyguard$/, /Bonus Base Attack Damage/]],
+ 'Mirana':[[/^Leap$/, /Attack Speed Bonus|Additional Levels/],[/^Solar Flare$/, /Max Attack Speed|Total Duration|Cooldown/]],
+ 'Muerta':[[/^Pierce the Veil$/, /Base Damage Bonus|Duration|Cooldown/]],
+ 'Snapfire':[[/^Lil' Shredder$/, /Attacks|Cooldown|Base Damage Per Shot|Additional Levels/]],
+ 'Sniper':[[/^Headshot$/, /Damage|Chance|Additional Levels/],[/^Keen Scope$/, /Bonus Damage/]],
+ 'Troll Warlord':[[/^Fervor$/, /Attack Speed|Max Stacks|Additional Levels|Level/],[/^Battle Trance$/, /Attack Speed|Cooldown|Duration/]],
+ 'Ursa':[[/^Fury Swipes$/, /Damage Per Attack|Max Stacks/],[/^Overpower$/, /Attacks|Bonus Attack Speed|Cooldown/]],
+ 'Void Spirit':[[/^Intrinsic Edge$/, /Attribute Damage Bonus/],[/^Astral Step$/, /Charge Restore Time|Bonus Item Potency/]],
+ 'Windranger':[[/^Focus Fire$/, /Damage Reduction|Duration|Cooldown/]]
+};
+function bossAugTier66(a){
+ const matches=rules=>rules?.some(([ability,effect])=>ability.test(a[0])&&effect.test(a[1]));
+ const p=profile67()||observedAugRules68[hero];
+ if(p?.aug)return matches(p.aug)?2:matches(p.secondary)?1:0;
+ if(!bossRole66(hero,role42()))return 0;
+ return matches(bossPrimary66[hero])?2:matches(bossAugRules66[hero])?1:0;
+}
+function bossAugScore66(a){return .75*adjusted55(a[2],a[6]??a[4],d5().upgradeStats.wr)+.25*a[3]}
 function skill42(){
  let [s,t]=augData[H[hero][0]]['5'],all=[...s,...t].filter(a=>a[0]!=='Other');
+ if(bossRole66(hero,role42())||profile67()?.aug||observedAugRules68[hero]?.aug)return all.sort((a,b)=>Number(b[2]>=openingMin54)-Number(a[2]>=openingMin54)||bossAugTier66(b)-bossAugTier66(a)||bossAugScore66(b)-bossAugScore66(a)||b[2]-a[2]);
  return all.sort((a,b)=>compare55(a[2],a[6]??a[4],b[2],b[6]??b[4],d5().upgradeStats.wr))
 }
 function showAugs(allSou=false){
@@ -99,6 +214,7 @@ function showAugs(allSou=false){
  add('p',tr42('Only use a linked scroll if you own its souvenir. Pick #1 first within that souvenir. Scroll figures show choices / offers and win rate.','Scegli una pergamena collegata solo se hai il souvenir. Preferisci la #1 di quel souvenir. I dati indicano scelte / offerte e percentuale di vittorie.'));
  if(!allSou){
  add('h3',tr42('Ability upgrades · independent of souvenirs','Abilità · indipendenti dai souvenir'));
+ if(bossRole66(hero,role42())||profile67()?.aug||observedAugRules68[hero]?.aug)add('p',tr42('Ability priorities are tailored to this build. Usage and WR are hero-wide observations; the role priority is a guide-defined recommendation.','Le priorità delle abilità sono dedicate a questa build. Utilizzo e WR riguardano tutto l’eroe; la priorità per ruolo è un criterio della guida.'));
  skill42().forEach(([a,l,n,p,w,hosts,norm,hi],i)=>{const e=add('p','#'+(i+1)+' '+a+' · '+l+' — '+p+'% · '+w+'% WR · '+n);e.title=augScoreText55(n,norm??w,d5().upgradeStats.wr)+' · D6+ uses: '+(hi||0)});
  }
  add('h3',tr42('All Crumpy choices · pick / WR','Tutte le scelte di Crumpy · scelta / WR'));
@@ -117,10 +233,12 @@ const upgradePrior56=100;
 // Role-aware guide prior. This is not a measured role-specific win rate.
 function branchFit60(heroName,role,j,depth){
  const physical=role.startsWith('Physical'),hybrid=role.startsWith('Hybrid'),magic=role==='Magic'||role==='Support'||role==='Spell tank';
- if(j===2)return physical?1.18:hybrid?1.06:magic?.55:heroName==='Axe'?1.0:.82;
+ const override=profile67(heroName,role)?.branches?.[paths[j]];
+ if(override!==undefined)return override;
+ if(j===2)return physical?1.35:role==='Hybrid attacks'?1.25:hybrid?1.06:magic?.55:heroName==='Axe'?1.0:.82;
  if(j===3){
    if(depth===8&&(heroName==='Timbersaw'||heroName==='Axe'))return .32;
-   if(physical)return ({Marci:.55,Sniper:.55,'Troll Warlord':.68,Windranger:.65,Snapfire:.65,Ursa:.78,Kez:.78,Dawnbreaker:.78,'Legion Commander':.78,Mirana:.75,Gyrocopter:.75,Hoodwink:.75,'Arc Warden':.75})[heroName]??.70;
+   if(physical)return ({Marci:.55,Sniper:.48,'Troll Warlord':.45,Windranger:.65,Snapfire:.65,Ursa:.78,Kez:.78,Dawnbreaker:.78,'Legion Commander':.78,Mirana:.75,Gyrocopter:.75,Hoodwink:.75,'Arc Warden':.75})[heroName]??.70;
    return magic?1.10:hybrid?1.0:1.04;
  }
  return 1;
@@ -136,7 +254,13 @@ function branchOptions56(stats,j,heroName,role){
     const quality=((norm??wr)-stats.wr)*n/(n+upgradePrior56);
     const support=Math.sqrt(Math.min(1,pr/25));
     const fit=branchFit60(heroName,role,j,i+1);
-    last=(quality*support+.025*pr)*fit;
+    const measured=quality*support+.025*pr;
+    // Curated role utility is bounded, separate from the observed association.
+    // Avoid suppressing mechanically important nodes solely due to hero-wide
+    // pooled stats, which mix the two routes. Missing node data add no bonus.
+    const explicitFit=profile67(heroName,role)?.branches?.[paths[j]];
+    const roleUtility=explicitFit==null?0:.8*(fit-1)*Math.min(cost(j,i+1),8);
+    last=measured*(measured>=0?fit:1)+roleUtility;
   } else if(i===7&&j===3&&(heroName==='Axe'||heroName==='Timbersaw'))last*=.32;
   options.push({cost:cost(j,i+1),score:last,depth:i+1,missing:v?0:1});
  }
@@ -190,8 +314,8 @@ function draw(){
 let active=0;
 
 Object.assign(uiIT,{'Recipe':'Ricetta','Buy directly':'Acquisto diretto'});
-const withScroll=new Set(["Quickening Charm", "Spell Prism", "Fairy's Trinket", "Timeless Relic", "2\u00d7 Bracer", "Vambrace", "Treads of Ermacor", "Consecrated Wraps", "Pipe of Insight", "Arcanist's Armor", "Falcon Blade", "Prince's Knife", "Devil's Will"]);
-const inline50={'Quickening Charm':'Perseverance',"Fairy's Trinket":'Fluffy Hat + Mantle of Intelligence',"Specialist's Array":'Blade of Alacrity + Broadsword','Consecrated Wraps':'Vitality Booster + Shawl + Crown','Mage Slayer':'Perseverance + Cloak + Blades of Attack + Orb of Venom','Dagon (Level 5)':'Dagon 1 → 2 → 3 → 4'};
+const withScroll=new Set(["Solar Crest","Pavise","Quickening Charm", "Spell Prism", "Fairy's Trinket", "Timeless Relic", "2\u00d7 Bracer", "Vambrace", "Treads of Ermacor", "Consecrated Wraps", "Pipe of Insight", "Arcanist's Armor", "Falcon Blade", "Prince's Knife", "Devil's Will"]);
+const inline50={'Solar Crest':'Pavise','Quickening Charm':'Perseverance',"Fairy's Trinket":'Fluffy Hat + Mantle of Intelligence',"Specialist's Array":'Blade of Alacrity + Broadsword','Consecrated Wraps':'Vitality Booster + Shawl + Crown','Mage Slayer':'Perseverance + Cloak + Blades of Attack + Orb of Venom','Dagon (Level 5)':'Dagon 1 → 2 → 3 → 4'};
 // All three independent Vambrace recipes; mixed pairs do not qualify.
 const vambraceOptions61=['Bracer','Wraith Band','Null Talisman'];
 Object.assign(uiIT,{'or':'oppure','Choose one pair':'Scegli una coppia','One matching pair':'Una coppia dello stesso tipo'});
@@ -249,6 +373,7 @@ function itemAugRanking55(x){
 }
 function itemAugNode55(x){
  const wrap=document.createElement('div');wrap.className='itemAug55';
+ if(!itemPairs57.items[x]){const dash=document.createElement('span');dash.className='noPair68';dash.textContent='—';dash.title=tr42('No item–augment pair data in the source sample.','Nessun dato oggetto–augment nel campione della fonte.');wrap.append(dash);return wrap}
  for(const a of itemAugRanking55(x)){
   const el=document.createElement('span');el.className='itemAugTag55';
   const label=document.createElement('span');label.textContent=itemAugLabels55[a.name];
@@ -269,12 +394,18 @@ function flow55(x){
 }
 
 function use(i){active=i;let [role,build,hint,games]=W[hero][i];build=prioritizeBuild55(build);H[hero][1]=build;H[hero][2]=build.filter(x=>midwayHasOwn(R,x));
-heading.textContent=i?'Alternative build':'Item build';
-roles.replaceChildren();W[hero].forEach(([name,_,note],idx)=>{let b=document.createElement(W[hero].length>1?'button':'b');b.textContent=name;b.title=note;b.className=i===idx?'chosen':'';if(b.tagName==='BUTTON'){b.onclick=()=>use(idx);b.setAttribute('aria-pressed',idx===i)}roles.append(b)});
+heading.textContent='Item build';
+roles.replaceChildren();W[hero].forEach(([name,_,note],idx)=>{let b=document.createElement(W[hero].length>1?'button':'b');b.textContent=roleLabel66(hero,name);b.title=note+(profile67(hero,name)?.required?'\n'+tr42('Requires ','Richiede ')+profile67(hero,name).required:'')+(bossEvidence68[H[hero][0]]?'\n'+tr42('D5 boss evidence: see source details.','Dati boss D5: consulta i dettagli delle fonti.'):'');b.className=i===idx?'chosen':'';if(b.tagName==='BUTTON'){b.onclick=()=>use(idx);b.setAttribute('aria-pressed',idx===i)}roles.append(b)});
 items.innerHTML=build.map((x,j)=>'<div class=build>'+pic(x)+'<div>'+(j===1?'<small>First priority after basic boots</small>':'')+x+(midwayHasOwn(R,x)?'<em class="antLabel">Antique</em>':'')+'<div class=steps>'+flow55(x)+'</div></div></div>').join('');
 
 [...items.children].forEach((el,j)=>{el.tabIndex=0;el.setAttribute('role','button');el.onclick=()=>show50(build[j]);el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}};el.append(itemAugNode55(build[j]))});
-records.innerHTML='<h3>'+hero+' · '+role+'</h3><p>'+tr42('Closest winning final inventories (not necessarily exact builds).','Inventari finali vincenti più simili (non necessariamente build identiche).')+'</p>'+games.map(([l,m])=>'<div class=record>Level '+l+' · Match '+m+'</div>').join('');recipes();suggest()}
+records.innerHTML='<h3>'+hero+' · '+role+'</h3><p>'+(games.length?tr42('Closest winning final inventories (not necessarily exact builds).','Inventari finali vincenti più simili (non necessariamente build identiche).'):tr42('New conditional route: no archived Dota.sh example assigned. Verified reports below.','Nuova build condizionata: nessun esempio Dota.sh assegnato. Report verificati qui sotto.'))+'</p>'+games.map(([l,m])=>'<div class=record>Level '+l+' · Match '+m+'</div>').join('');appendBossRecords68();recipes();suggest()}
+function roleSkillFlow67(){
+ const source=spellOrders[H[hero][0]]['5'],p=profile67();
+ if(!p?.skills)return source;
+ const entries=new Map(source.map(entry=>[entry[0],entry]));
+ return [...p.skills.split(' ').map(key=>entries.get(key)),...source.slice(14)];
+}
 function paintAug(){
  const row=augEl('shardRow'),d='5',offer=shardData[H[hero][0]][d];
  row.hidden=!offer||offer[2]<20;
@@ -288,9 +419,11 @@ function paintAug(){
 
  const flow=document.getElementById('spellFlow');
  flow.replaceChildren();
- spellOrders[H[hero][0]]['5'].forEach(([key,name],i)=>{
+ const prof=profile67();
+ flow.title=prof?tr42('Role-specific recommended skill order; not a measured per-build statistic. Extra ability levels require the corresponding augment.','Ordine consigliato per ruolo, non una statistica della singola build. I livelli extra richiedono il relativo augment.'):tr42('Most common D5 skill picks. Extra ability levels require the corresponding augment.','Scelte abilità più frequenti D5. I livelli extra richiedono il relativo augment.');
+ roleSkillFlow67().forEach(([key,name],i)=>{
  const col=document.createElement('span'),letter=document.createElement('b');
- col.title='Level '+(i+1)+' · '+name;col.setAttribute('aria-label',col.title);
+ col.title='Level '+(i+1)+' · '+name+(i===22&&key!=='+'?' · '+tr42('If an additional level is unlocked','Se hai sbloccato un livello aggiuntivo'):'')+(prof?' · '+tr42('Recommended for this build','Consigliato per questa build'):'');col.setAttribute('aria-label',col.title);
  col.textContent=i+1;letter.dataset.k=key;letter.textContent=key;col.append(letter);flow.append(col)
  });
  const k=H[hero][0],level='5',[skills,other,sou]=augData[k][level],build=H[hero][1];
@@ -311,11 +444,11 @@ function paintAug(){
  btn.append(name,val);wrap.append(btn);
  btn.title=rate+'% usage · '+wr+'% wins · '+count+' games\n'+augScoreText55(count,norm??wr,d5().upgradeStats.wr)+' · D6+ uses: '+(hi||0);
  if(!main&&focusSou)btn.title='Requires '+focusSou+' · '+label+' · '+count+' '+rate+' · '+wr+'% wins';
- else btn.title=ability+' · '+label+'\n'+btn.title;
+ else btn.title=ability+' · '+label+'\n'+btn.title+((bossRole66(hero,role42())||profile67()?.aug||observedAugRules68[hero]?.aug)?'\n'+(bossAugTier66(picks[i])===2?tr42('Core priority for this build (guide-defined)','Priorità principale per questa build (criterio della guida)'):bossAugTier66(picks[i])===1?tr42('Useful secondary priority (guide-defined)','Priorità secondaria (criterio della guida)'):tr42('Secondary for this build','Secondario per questa build')):'');
  btn.onclick=()=>augEl('augOpen').click();
  }
  els.forEach((e,i)=>{
- e.title='Recipe ↗ · '+build[i];
+ e.title='Recipe ↗ · '+build[i]+bossEvidenceText68(build[i]);
  });
 }
 
@@ -357,7 +490,7 @@ function toggleCompleted(n){
  if(picker.open)listHeroes();
 }
 markButton.onclick=()=>toggleCompleted(hero);
-function show(n){if(!owned.has(n))return;if(hero!==n){focusSou=null;showAlternatives=false}hero=n;refreshMark();let [slug,build]=H[n];choose.innerHTML=pic(n)+'<span class=heroLabel>'+n+'</span><span aria-hidden=true>▾</span>';use(0);links.innerHTML='<a target=_blank href="https://dotatrack.com/dark-carnival/'+(slug==='bex-bogg'?'bex':slug)+'?d=5">DotaTrack</a> · <a target=_blank href="https://shrinecodex.com/midway-of-madness/heroes/'+(slug==='bex-bogg'?'bex':slug)+'/guide">Core and upgrades</a> · <a target=_blank href="https://dotacounterpick.com/midway-of-madness/'+slug+'">Recipes and souvenirs</a> · Dota 2 icons © Valve / Dota Counter Pick';recipes();suggest()}
+function show(n){if(!owned.has(n))return;if(hero!==n){focusSou=null;showAlternatives=false}hero=n;refreshMark();let [slug,build]=H[n];choose.innerHTML=pic(n)+'<span class=heroLabel>'+n+'</span><span aria-hidden=true>▾</span>';use(0);links.innerHTML='<a target=_blank href="https://dotatrack.com/dark-carnival/'+(slug==='bex-bogg'?'bex':slug)+'?d=5">DotaTrack</a> · <a target=_blank href="https://shrinecodex.com/midway-of-madness/heroes/'+(slug==='bex-bogg'?'bex':slug)+'/guide">Core and upgrades</a> · <a target=_blank href="https://dotacounterpick.com/midway-of-madness/'+slug+'">Recipes and souvenirs</a> · Dota 2 icons © Valve / Dota Counter Pick';const ev=bossEvidence68[slug];if(ev){const link=document.createElement('a');link.href=ev.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='D5 boss leaderboard';links.append(document.createTextNode(' · '),link)}recipes();suggest()}
 function listHeroes(){
  heroes.replaceChildren();
  document.getElementById('ownedCount').textContent=names.filter(available).length;
