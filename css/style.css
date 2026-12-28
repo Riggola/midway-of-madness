@@ -345,3 +345,10 @@ header #guideInfo:hover,header #guideInfo:focus-visible{color:var(--mint);text-d
 #augBugs70 .bugAug70{font-size:.88em;color:var(--mint);margin-top:.25em}
 #augBugs70 .bugCase70 p{font-size:.88em;margin:.4em 0}
 #augBugs70 .bugCase70 a{font-size:.82em;color:var(--mint)}
+
+/* Separate view and unlock actions without changing the compact tile layout. */
+#heroes .heroEntry.lockedEntry{background:#151e2a;border-color:#303c4b}
+#heroes .heroEntry.lockedEntry:hover,#heroes .heroEntry.lockedEntry:focus-within{border-color:var(--gold)}
+#heroes .heroEntry.lockedEntry .coin{flex:0 0 1.55em;width:1.55em;height:1.55em;display:grid;place-items:center;line-height:1;padding:0;cursor:pointer}
+#heroes .heroEntry.lockedEntry .coin:hover,#heroes .heroEntry.lockedEntry .coin:focus-visible{color:#fff;border-color:var(--gold);outline:1px solid var(--gold)}
+#markDone:disabled{opacity:.45;cursor:not-allowed}
