@@ -329,3 +329,19 @@ header #guideInfo:hover,header #guideInfo:focus-visible{color:var(--mint);text-d
 /* V69: one target per augment in the selected build; figures in tooltips only. */
 #items .itemAugTag55{width:auto;max-width:100%;text-align:right;justify-content:flex-end}
 #items .itemAug55:empty{visibility:hidden}
+
+/* V70: compact warnings only beside affected augment pairs. */
+#augBugsOpen70{font-size:.72em;white-space:nowrap;line-height:1.2;padding:.3em .45em;margin-left:.1em;color:#ffcf80;border-color:#785d36;background:#2e281f;flex:none}
+#items .itemAugTag55.itemAugBug70{color:#ffdc9b;background:#332a1c;border-color:#9c743d;gap:.32em}
+#items .itemAugTag55 .bugMark70{flex:none;color:#ffd27c;font-size:1.1em;line-height:1}
+#augBugs70{width:min(650px,92vw);max-height:85vh;padding:1.1em;overflow:auto;gap:.5em}
+#augBugs70 .bugHead70{justify-content:space-between;margin-bottom:.3em}
+#augBugs70>p{margin:.5em 0;line-height:1.4;font-size:.88em}
+#augBugs70 .bugCase70{border-top:1px solid var(--line);padding:.8em 0;line-height:1.4}
+#augBugs70 .bugItems70{display:flex;flex-wrap:wrap;gap:.6em;align-items:center;font-weight:650;margin-bottom:.35em}
+#augBugs70 .bugItems70>span{display:flex;gap:.4em;align-items:center}
+#augBugs70 .bugItems70 img{width:2.2em;height:auto;aspect-ratio:1.375;object-fit:cover}
+#augBugs70 .bugStatus70{color:var(--gold);font-size:.83em}
+#augBugs70 .bugAug70{font-size:.88em;color:var(--mint);margin-top:.25em}
+#augBugs70 .bugCase70 p{font-size:.88em;margin:.4em 0}
+#augBugs70 .bugCase70 a{font-size:.82em;color:var(--mint)}
