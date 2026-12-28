@@ -1,3 +1,4 @@
+Object.assign(uiIT,{"D5+ data use 180,066 matches from the dc-build-brain aggregate (26 Dec 2026), including 34,954 above D5. Displayed pick rates and win rates are pooled source figures, weighted by relevant observed counts. Ranking normalizes each difficulty by subtracting that hero’s difficulty-specific baseline and adding its D5 baseline before sample adjustment. Opening souvenirs use 90% adjusted WR + 10% pick rate. Single-route heroes retain the above-average WR and ≥20% pick-rate priority group. For role profiles, confirmed high-priority picks add 3 score points and a guide-defined role fit is capped at ±6 points; this is not a win-rate estimate. A required souvenir may be pinned only in its explicitly conditional route. Below 30 picks or 10% pick rate are always placed last. Linked scrolls and skill augments use the published observations only; truncated lists do not imply zero uses. Item augment labels indicate one recommended destination per augment type within the selected build, not a 100% measured usage rate. Candidate pairs must have at least 80 item holders, 20 pair uses, at least 7.5% use, plausible mechanics and an adjusted WR no more than 5 points below that item’s baseline. The guide ranks destinations by observed use plus 0.35 × adjusted WR difference and a small bonus (4/2/1 points) for the hero’s three most common recorded hosts. Pair measures use 4,174 D5+ matches (25–26 Dec 2026, pooled across heroes); host order is hero-specific, not role-specific. Amplifier is suggested only on a selected direct-augment destination and only if it also passes the evidence filter. Hover for the original percentage, sample and pair WR. Blank rows mean no sufficiently supported priority; other placements can still work. The sample is not the complete DotaTrack archive. These are guide-defined recommendations, not causal rankings.": "I dati D5+ provengono da 180.066 partite aggregate di dc-build-brain (26 dic 2026), di cui 34.954 oltre D5. Pick rate e WR visualizzati aggregano i dati della fonte, pesati per conteggi osservati. La classifica normalizza ogni difficoltà sottraendo la media dell’eroe nella relativa difficoltà e aggiungendo la media D5 prima della correzione per campione. I souvenir usano 90% WR corretto + 10% scelte. Gli eroi a build singola mantengono il gruppo prioritario con WR sopra la media e almeno 20% scelte. Per gli eroi a due build le scelte ad alta priorità aggiungono 3 punti al punteggio e la compatibilità per ruolo da −6 a +6 punti; non è una stima del win rate. Sotto 30 scelte o 10% pick rate si rimane in fondo. Pergamene e augment abilità usano solo le osservazioni pubblicate; liste troncate non indicano zero utilizzi. Le etichette degli augment indicano una sola destinazione consigliata per tipo nella build selezionata, non un utilizzo misurato del 100%. Le coppie candidate richiedono almeno 80 possessori, 20 utilizzi, utilizzo pari almeno al 7,5%, meccaniche plausibili e WR corretto non oltre 5 punti sotto il WR base dell’item. La guida ordina le destinazioni per utilizzo osservato più 0,35 × differenza del WR corretto e un piccolo bonus (4/2/1 punti) per i tre item più spesso associati all’augment per l’eroe. Le misure delle coppie utilizzano 4.174 partite D5+ (25–26 dic 2026, tutti gli eroi); l’ordine degli item associati è specifico per eroe, non per ruolo. L’Amplificatore è suggerito soltanto su una destinazione già selezionata per un augment diretto e se supera anch’esso il filtro. Passa sopra per percentuale originale, campione e WR della coppia. Le righe vuote non hanno priorità sufficientemente supportate; altre combinazioni possono comunque funzionare. Il campione non comprende l’intero archivio DotaTrack. Sono raccomandazioni definite dalla guida, non classifiche causali.", "Recommended item augments": "Augment oggetto consigliati", "v69 · Unofficial guide · 28 Dec 2026": "v69 · Guida non ufficiale · 28 dic 2026"});
 Object.assign(uiIT,{"All 31 heroes and 39 builds use D5+ statistics and winning inventories. Eight heroes have independent role builds. MidwayMadness.org adds boss evidence for 22 heroes (374 selected winning entries, D5, patch 7.42a). The other nine retain the previous recommendations. A star marks a required souvenir; a diamond marks a role option outside the top seven. Hover the role for its rationale.": "Tutti i 31 eroi e le 39 build utilizzano statistiche D5+ e inventari vincenti. Otto eroi hanno build indipendenti per ruolo. MidwayMadness.org aggiunge dati sul boss per 22 eroi (374 vittorie selezionate, D5, patch 7.42a). Gli altri nove mantengono le raccomandazioni precedenti. Una stella indica un souvenir necessario; un rombo indica un'opzione di ruolo fuori dalle prime sette. Passa sul ruolo per il motivo delle scelte.", "Boss evidence is kept separate from the DotaTrack win-rate sample (match IDs may overlap): rank 4–20 final inventories and selected individual damage breakdowns show what worked in exceptional wins, not typical DPS, opening pick rates or causal win rates. No leaderboard results are added to DotaTrack denominators. Role labels, item swaps and conditional routes use corroborating item statistics and mechanics; no projected win-rate gain is claimed.": "I dati boss sono mantenuti separati dal campione di win rate di DotaTrack (gli ID partita possono sovrapporsi): gli inventari finali delle posizioni 4–20 e i dettagli di danno delle singole vittorie mostrano cosa ha funzionato in partite eccezionali, non DPS tipico, pick rate iniziale o win rate causale. Nessun risultato della classifica viene aggiunto ai denominatori DotaTrack. Ruoli, cambi di item e build condizionate usano statistiche sugli item e meccaniche di supporto; nessun aumento del win rate è previsto.", "— D5 boss damage leaderboard and individual winning-run reports (28 Dec 2026); selected successes only.": "— Classifica danni al boss D5 e report delle singole vittorie (28 dic 2026); solo successi selezionati."});
 Object.assign(uiIT,{"Axes · Boss": "Asce · Boss", "Starstorm · Boss": "Starstorm · Boss", "Keen Beacon · Boss": "Keen Beacon · Boss", "Magic · Boss": "Magia · Boss", "D5 boss evidence": "Dati boss D5", "Boss leaderboard ↗": "Classifica boss ↗", "D5 boss leaderboard": "Classifica boss D5", "Run report ↗": "Report partita ↗", "Similar winning inventories": "Inventari vincenti simili", "Boss evidence and methodology": "Dati boss e metodologia", "Required for this build": "Necessario per questa build"});
 Object.assign(uiIT,{"Pre-game upgrades use D5+ hero-wide node statistics normalized to each hero’s D5 baseline. The planner searches feasible branch depths for the budget. It uses the deepest measured node per branch (100 prior runs), with pick-rate support and guide-defined role compatibility weights to temper rare or unsuitable nodes. Missing nodes add no measured benefit; dashed borders identify them. This is a heuristic, not a predicted win rate; upgrade cohorts overlap and player experience, available points and other choices may confound the association. For two-route heroes, a bounded role-utility term of 0.8 × (role weight − 1) × min(branch point cost, 8) additionally prioritizes relevant measured nodes. Role weights and utility are not directly measured. Skill order and Shard timing are estimates. Data are static snapshots.": "Gli upgrade pre-partita usano le statistiche D5+ dell’eroe, normalizzate sulla media D5. Il planner esamina le profondità delle categorie valide per il budget. Usa il nodo misurato più profondo per categoria (100 partite a priori), attenuando i nodi rari o poco adatti al ruolo tramite pick rate e pesi definiti dalla guida. I nodi mancanti non aggiungono benefici misurati; hanno bordi tratteggiati. È un criterio indicativo, non una previsione del win rate: i gruppi si sovrappongono ed esperienza, punti disponibili e altre scelte possono influire. Per gli eroi a due build, un termine di utilità limitato (0,8 × (peso del ruolo − 1) × min(costo in punti, 8)) privilegia anche i nodi misurati coerenti con il ruolo. Pesi e utilità per ruolo non sono misurati direttamente. Ordine abilità e tempistica Shard sono stime. I dati sono statici."});
@@ -17,9 +18,9 @@ uiIT["D5+ data use 180,066 matches from the dc-build-brain aggregate (26 Dec 202
 Object.assign(uiIT,{"Stat & Passive Bonus": "Statistiche e passive", "Active Ability Bonus": "Bonus abilità attiva", "D5 · Hover nodes for WR & pick rate.": "D5 · Passa sui nodi per WR e pick rate.", "Not enough points. Deselect nodes or increase your budget.": "Punti insufficienti. Deseleziona nodi o aumenta il budget.", "Reddit post": "Post Reddit", "Pre-game upgrades use D5+ node statistics normalized to each hero’s D5 baseline. The planner searches all feasible branch depths for the entered budget. Its priority score sums the sample-adjusted WR differences from the hero average for only the deepest measured node in each branch (100 prior runs). Missing nodes add no measured benefit; dashed borders identify them. The score is a heuristic, not a predicted win rate: upgrade cohorts overlap, and total points, player experience and other choices can confound the association. Statistics are hero-wide, not role-specific. Skill order and Shard timing are estimates. Data are static snapshots.": "Gli upgrade pre-partita usano le statistiche D5+ dei nodi normalizzate sulla media D5 di ciascun eroe. Il planner esamina tutte le profondità delle categorie valide per il budget inserito. Il punteggio somma le differenze di WR corrette per il campione rispetto alla media dell’eroe, considerando solo l’ultimo nodo con dati di ogni categoria (100 partite di riferimento). I nodi senza dati non aggiungono un beneficio statistico e hanno un bordo tratteggiato. È un criterio di priorità, non una previsione di vittoria: i campioni si sovrappongono e il totale dei punti, l’esperienza e altre scelte possono influenzare il risultato. I dati sono per eroe, non per ruolo. L’ordine delle abilità e il timing dello Shard sono stime. I dati sono istantanee statiche."});
 const midwayHasOwn=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
 
-window.__midwayDebug("Main script executing");
 
-window.__midwayDebug("Main datasets initialized");
+
+
 const names=Object.keys(H),paths=['Power','Resources','Attack','Spells','Survival','Shop','Discounts','Fortune'];
 let hero='Axe',only=false,levels=[],budget=40;
 const pic=x=>'<img alt="" src="'+I[x]+'">', plus=' <span class=plus>+</span> ';
@@ -356,29 +357,34 @@ const itemAugEffectsIT55={
  'Item Extra Charge':'Aggiunge una carica a un’abilità o effetto compatibile.',
  'Augment Amplifier':'Potenzia gli altri augment dell’oggetto (0/15/25/35%); utile solo con altri augment validi.'
 };
-// Observed pair-level D5 stats, pooled across heroes. Filter weak evidence before ranking.
-function itemAugRanking55(x){
- const d=itemPairs57.items[x];if(!d||d.n<80)return [];
- const base=d.base5??100*d.wins/d.n;
+// Pair evidence is global; ranked host names are hero-level context, not per-role pair rates.
+const directAugNames69=['Item Base Stats','Item Active Ability','Item Extra Charge'];
+function itemAugEvidence69(x,name){
+ const d=itemPairs57.items[x];if(!d||d.n<80||!d.a[name])return null;
+ const base=d.base5??100*d.wins/d.n,[n,wins,norm]=d.a[name],p=100*n/d.n,w=n?100*wins/n:0,adj=(n*(norm??w)+50*base)/(n+50);
+ if(n<20||p<7.5||adj<base-5)return null;
  const allowed=itemAugCandidates55[x]||[];
- const measured=Object.entries(d.a).map(([name,[n,wins,norm]])=>({name,n,wins,p:100*n/d.n,w:n?100*wins/n:0,adj:(n*(norm??(n?100*wins/n:0))+50*base)/(n+50)}));
- // A frequently socketed extra charge can also affect a passive proc with charges (e.g. Parasma).
- const direct=measured.filter(a=>a.name!=='Augment Amplifier'&&a.n>=10&&a.p>=2&&a.adj>=base-5&&(allowed.includes(a.name)||(a.name==='Item Extra Charge'&&a.p>=10)));
- const maxP=Math.max(0,...direct.map(a=>a.p));
- const ranked=direct.filter(a=>a.p>=maxP*.25).sort((a,b)=>(.6*b.adj+.4*100*b.p/maxP)-(.6*a.adj+.4*100*a.p/maxP)||b.n-a.n);
- // Amplifier is conditional: it boosts existing augments, so never displace a useful direct option.
- const amp=measured.find(a=>a.name==='Augment Amplifier');
- if(ranked.length<2&&amp&&amp.n>=10&&amp.adj>=base-5&&((ranked.length&&amp.p>=10)||x==="Aghanim's Scepter"&&amp.p>=2))ranked.push(amp);
- return ranked.slice(0,2).map(a=>({...a,total:d.n,base}));
+ if(name!=='Augment Amplifier'&&!allowed.includes(name)&&!(name==='Item Extra Charge'&&p>=10))return null;
+ const hosts=d5().itemAugments?.[name]?.hosts||[],rank=hosts.indexOf(x),hostBonus=rank>=0?([4,2,1][rank]||0):0;
+ return {item:x,name,n,wins,p,w,adj,base,total:d.n,hostRank:rank,score:p+.35*(adj-base)+hostBonus};
 }
-function itemAugNode55(x){
+function itemAugPlan69(build){
+ const plan=new Map(build.map(x=>[x,[]]));
+ const best=(candidates)=>candidates.filter(Boolean).sort((a,b)=>b.score-a.score||b.n-a.n)[0];
+ for(const name of directAugNames69){
+  const a=best(build.map(x=>itemAugEvidence69(x,name)));if(a)plan.get(a.item).push(a);
+ }
+ // An amplifier is only a target if there is another recommended augment on that item.
+ const amp=best(build.filter(x=>plan.get(x).length>0&&plan.get(x).length<2).map(x=>itemAugEvidence69(x,'Augment Amplifier')));
+ if(amp)plan.get(amp.item).push(amp);
+ return plan;
+}
+function itemAugNode55(x,plan){
  const wrap=document.createElement('div');wrap.className='itemAug55';
- if(!itemPairs57.items[x]){const dash=document.createElement('span');dash.className='noPair68';dash.textContent='—';dash.title=tr42('No item–augment pair data in the source sample.','Nessun dato oggetto–augment nel campione della fonte.');wrap.append(dash);return wrap}
- for(const a of itemAugRanking55(x)){
-  const el=document.createElement('span');el.className='itemAugTag55';
-  const label=document.createElement('span');label.textContent=itemAugLabels55[a.name];
-  const pct=document.createElement('b');pct.className='itemAugPct57';pct.textContent=a.p.toFixed(1)+'%';el.append(label,pct);
-  el.title=a.name+'\n'+itemAugEffects55[a.name]+'\nD5+ item-specific pick rate: '+a.p.toFixed(1)+'% ('+a.n.toLocaleString('en-US')+' / '+a.total.toLocaleString('en-US')+' item holders)\nPair WR: '+a.w.toFixed(1)+'% ('+a.wins.toLocaleString('en-US')+' wins)\nAdjusted WR: '+a.adj.toFixed(1)+'%\nAll heroes · '+itemPairs57.matches.toLocaleString('en-US')+' D5+ matches · '+itemPairs57.dates+'\nObserved final inventories; not a causal win-rate estimate.';
+ for(const a of plan.get(x)||[]){
+  const el=document.createElement('span');el.className='itemAugTag55';el.dataset.augment=a.name;
+  const label=document.createElement('span');label.textContent=itemAugLabels55[a.name];el.append(label);
+  el.title=a.name+'\n'+itemAugEffects55[a.name]+'\nPreferred destination for this build.'+(a.hostRank>=0?'\nHero-specific common host rank: #'+(a.hostRank+1):'')+'\nD5+ item-specific pick rate: '+a.p.toFixed(1)+'% ('+a.n.toLocaleString('en-US')+' / '+a.total.toLocaleString('en-US')+' item holders)\nPair WR: '+a.w.toFixed(1)+'% ('+a.wins.toLocaleString('en-US')+' wins)\nAdjusted WR: '+a.adj.toFixed(1)+'%\nAll heroes · '+itemPairs57.matches.toLocaleString('en-US')+' D5+ matches · '+itemPairs57.dates+'\nObserved final inventories; not a causal win-rate estimate.';
   wrap.append(el)
  }
  return wrap
@@ -398,7 +404,8 @@ heading.textContent='Item build';
 roles.replaceChildren();W[hero].forEach(([name,_,note],idx)=>{let b=document.createElement(W[hero].length>1?'button':'b');b.textContent=roleLabel66(hero,name);b.title=note+(profile67(hero,name)?.required?'\n'+tr42('Requires ','Richiede ')+profile67(hero,name).required:'')+(bossEvidence68[H[hero][0]]?'\n'+tr42('D5 boss evidence: see source details.','Dati boss D5: consulta i dettagli delle fonti.'):'');b.className=i===idx?'chosen':'';if(b.tagName==='BUTTON'){b.onclick=()=>use(idx);b.setAttribute('aria-pressed',idx===i)}roles.append(b)});
 items.innerHTML=build.map((x,j)=>'<div class=build>'+pic(x)+'<div>'+(j===1?'<small>First priority after basic boots</small>':'')+x+(midwayHasOwn(R,x)?'<em class="antLabel">Antique</em>':'')+'<div class=steps>'+flow55(x)+'</div></div></div>').join('');
 
-[...items.children].forEach((el,j)=>{el.tabIndex=0;el.setAttribute('role','button');el.onclick=()=>show50(build[j]);el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}};el.append(itemAugNode55(build[j]))});
+const augPlan69=itemAugPlan69(build);
+[...items.children].forEach((el,j)=>{el.tabIndex=0;el.setAttribute('role','button');el.onclick=()=>show50(build[j]);el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}};el.append(itemAugNode55(build[j],augPlan69))});
 records.innerHTML='<h3>'+hero+' · '+role+'</h3><p>'+(games.length?tr42('Closest winning final inventories (not necessarily exact builds).','Inventari finali vincenti più simili (non necessariamente build identiche).'):tr42('New conditional route: no archived Dota.sh example assigned. Verified reports below.','Nuova build condizionata: nessun esempio Dota.sh assegnato. Report verificati qui sotto.'))+'</p>'+games.map(([l,m])=>'<div class=record>Level '+l+' · Match '+m+'</div>').join('');appendBossRecords68();recipes();suggest()}
 function roleSkillFlow67(){
  const source=spellOrders[H[hero][0]]['5'],p=profile67();
@@ -524,7 +531,7 @@ function listHeroes(){
 choose.onclick=()=>{search.value='';listHeroes();picker.showModal();search.focus()};search.oninput=listHeroes;search.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();heroes.querySelector('.heroSelect:not(.locked)')?.click()}};prev.onclick=()=>show(adjacent(-1));next.onclick=()=>show(adjacent(1));info.onclick=()=>about.showModal();document.getElementById('guideInfo').onclick=()=>about.showModal();const budgetKey='midway.points.v1';
 try{const saved=localStorage.getItem(budgetKey);if(saved!==null&&/^\d+$/.test(saved)&&Number(saved)<=146)budget=Number(saved)}catch{}
 points.value=budget;
-points.oninput=()=>{if(points.value!==''){budget=Math.min(146,Math.max(0,Math.floor(+points.value)));try{localStorage.setItem(budgetKey,String(budget))}catch{}suggest()}};points.onchange=()=>points.value=budget;window.__midwayDebug("Initial hero render starting");show(available(hero)?hero:names.find(available)||names.find(n=>owned.has(n)));window.__midwayDebug("Initial hero rendered")
+points.oninput=()=>{if(points.value!==''){budget=Math.min(146,Math.max(0,Math.floor(+points.value)));try{localStorage.setItem(budgetKey,String(budget))}catch{}suggest()}};points.onchange=()=>points.value=budget;show(available(hero)?hero:names.find(available)||names.find(n=>owned.has(n)));
 
 
 
@@ -532,9 +539,9 @@ points.oninput=()=>{if(points.value!==''){budget=Math.min(146,Math.max(0,Math.fl
 const escapeRE=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 function makeLexicon(dict){const keys=Object.keys(dict).sort((a,b)=>b.length-a.length);return new RegExp('(^|[^\\p{L}\\p{N}])('+keys.map(escapeRE).join('|')+')(?=$|[^\\p{L}\\p{N}])','gu')}
 officialIT["Aghanim’s Shard"]=officialIT["Aghanim's Shard"]||"Frammento di Aghanim";
-window.__midwayDebug("Translation patterns starting");
+
 const namesRE=makeLexicon(officialIT),effectsRE=makeLexicon(effectsIT);
-window.__midwayDebug("Translation patterns ready");
+
 function swapNames(str){return str.replace(namesRE,(_,a,b)=>a+officialIT[b])}
 function swapEffects(str){return str.replace(effectsRE,(_,a,b)=>a+effectsIT[b])}
 function translatedGame(en,node,attr){
@@ -544,7 +551,7 @@ function translatedGame(en,node,attr){
  if(el.closest('#souvenirs,#souTip,#augBody'))return en;
  if(el.closest('.itemAugTag55')&&attr==='title'){
   const lines=en.split('\n');if(itemAugEffectsIT55[lines[0]])lines[1]=itemAugEffectsIT55[lines[0]];
-  return lines.join('\n').replace('D5+ item-specific pick rate:','Utilizzo D5+ sul singolo oggetto:').replace(' item holders',' possessori').replace('Pair WR:','WR della combinazione:').replace(' wins',' vittorie').replace('All heroes','Tutti gli eroi').replace(' D5+ matches',' partite D5+').replace('Dec 2026','dic 2026').replace('Observed final inventories; not a causal win-rate estimate.','Inventari finali osservati; non è una stima causale.').replace('D5 hero-wide WR:','WR D5 generale per l’eroe:').replace('D5-normalized adjusted WR:','WR normalizzato D5 corretto:').replace('Adjusted WR:','WR corretto:').replace(' games',' partite').replace('Among the most common host items.','Tra gli oggetti che più spesso ospitano questo augment.').replace('No published socketed WR for this hero.','WR di utilizzo non pubblicato per questo eroe.').replace('Not a win rate for this item–augment pair.','Non è il win rate della coppia oggetto–augment.');
+  return lines.join('\n').replace('Preferred destination for this build.','Destinazione consigliata per questa build.').replace('Hero-specific common host rank:','Posizione tra gli item più usati per questo eroe:').replace('D5+ item-specific pick rate:','Utilizzo D5+ sul singolo oggetto:').replace(' item holders',' possessori').replace('Pair WR:','WR della combinazione:').replace(' wins',' vittorie').replace('All heroes','Tutti gli eroi').replace(' D5+ matches',' partite D5+').replace('Dec 2026','dic 2026').replace('Observed final inventories; not a causal win-rate estimate.','Inventari finali osservati; non è una stima causale.').replace('D5 hero-wide WR:','WR D5 generale per l’eroe:').replace('D5-normalized adjusted WR:','WR normalizzato D5 corretto:').replace('Adjusted WR:','WR corretto:').replace(' games',' partite').replace('Among the most common host items.','Tra gli oggetti che più spesso ospitano questo augment.').replace('No published socketed WR for this hero.','WR di utilizzo non pubblicato per questo eroe.').replace('Not a win rate for this item–augment pair.','Non è il win rate della coppia oggetto–augment.');
  }
  let out=en;
  if(el.closest('#souTip > span')){
@@ -626,10 +633,9 @@ function setLocale(lang){
  recipes();translateNode(document.body);
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{setLocale(b.dataset.lang);try{localStorage.setItem('midway.lang',locale)}catch{}});
-window.__midwayDebug("Initial language rendering starting");
+
 setLocale(locale);
-window.__midwayDebug("Initial language rendered");
+
 watch.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['title','aria-label','placeholder']});
 window.__midwayReady=true;
 const initialStatus=document.getElementById("initialStatus");if(initialStatus)initialStatus.hidden=true;
-window.__midwayDebug("Guide initialized successfully");

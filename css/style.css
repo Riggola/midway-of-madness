@@ -292,7 +292,6 @@ header #guideInfo:hover,header #guideInfo:focus-visible{color:var(--mint);text-d
 /* v57 — measured item augment pairs */
 #items .itemAugTag55{display:flex;align-items:center;justify-content:space-between;gap:.45em;text-align:left;width:100%;font-size:.76em}
 #items .itemAugTag55>span{min-width:0;overflow-wrap:normal}
-#items .itemAugPct57{white-space:nowrap;margin-left:auto;font-variant-numeric:tabular-nums;color:#effaf8;font-weight:700}
 
 /* v58 — opening souvenir priority uses both displayed metrics */
 #souvenirs .pairHead abbr:nth-child(2),#souvenirs .pairHead abbr:nth-child(3){color:var(--mint);text-decoration:underline;text-underline-offset:.2em}
@@ -323,7 +322,10 @@ header #guideInfo:hover,header #guideInfo:focus-visible{color:var(--mint);text-d
 /* V68: conditional requirement uses the existing souvenir row, no extra vertical space. */
 #middle #souvenirs .pick.required68{box-shadow:inset 2px 0 #e7ba6e;background:rgba(231,186,110,.08)}
 #middle #souvenirs .pick.required68 .num{color:#e7ba6e;font-weight:800}
-.noPair68{color:#8799aa;font-size:.85em}
 .bossRecords68{border-top:1px solid #53616c;margin-top:1em;padding-top:.7em}
 .bossRecords68 p{margin-block:.45em}
 #middle #souvenirs .pick.optional68 .num{color:#c6a674;font-weight:700}
+
+/* V69: one target per augment in the selected build; figures in tooltips only. */
+#items .itemAugTag55{width:auto;max-width:100%;text-align:right;justify-content:flex-end}
+#items .itemAug55:empty{visibility:hidden}
