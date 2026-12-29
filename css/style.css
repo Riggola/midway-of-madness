@@ -352,3 +352,12 @@ header #guideInfo:hover,header #guideInfo:focus-visible{color:var(--mint);text-d
 #heroes .heroEntry.lockedEntry .coin{flex:0 0 1.55em;width:1.55em;height:1.55em;display:grid;place-items:center;line-height:1;padding:0;cursor:pointer}
 #heroes .heroEntry.lockedEntry .coin:hover,#heroes .heroEntry.lockedEntry .coin:focus-visible{color:#fff;border-color:var(--gold);outline:1px solid var(--gold)}
 #markDone:disabled{opacity:.45;cursor:not-allowed}
+
+/* Temporary conditional build occupies the existing role row. */
+#roles .echoToggle74{color:var(--gold);border:1px solid #816438;background:#372f22;white-space:nowrap;font-size:.81em}
+#roles .echoToggle74.chosen{color:#fff;background:#604522;border-color:#ffc66b}
+#roles .echoToggle74:hover{border-color:var(--gold)}
+.echoTable74{width:100%;border-collapse:collapse;font-size:.86em}
+.echoTable74 th,.echoTable74 td{padding:.32em .45em;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+
+#roles .echoWarning74{flex:0 0 100%;color:var(--gold);font-size:.77em;line-height:1.15;padding:.12em 0;white-space:normal}
